@@ -1,0 +1,21 @@
+dados/*
+!dados/.gitkeep
+!dados/exemplo/
+
+# Backups de arquivos corrompidos
+*.bak
+
+# Relatórios e holerites gerados
+relatorios/
+holerites/
+
+# Python
+__pycache__/
+*.pyc
+
+# pytest
+.pytest_cache/
+
+# Ambiente virtual
+.venv/
+venv/

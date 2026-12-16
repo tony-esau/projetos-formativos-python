@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1380" viewBox="0 0 1920 1380" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="heranca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" orient="auto"><path d="M1,1 L15,8 L1,15 Z" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.3"/></marker><marker id="seta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2D3D" stroke-width="1.4"/></marker></defs>
+<rect width="1920" height="1380" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="20" font-weight="700" fill="#2F4A6D">Sistema de RH · Classes · Férias, ponto e afastamentos</text>
+<polygon points="436.2,140.0 445.2,145.0 454.2,140.0 445.2,135.0" fill="#1F2D3D"/>
+<polyline points="454.2,140.0 600.0,140.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="446.2" y="134.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
+<text x="592.0" y="134.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
+<polygon points="436.2,275.0 445.2,280.0 454.2,275.0 445.2,270.0" fill="#1F2D3D"/>
+<polyline points="454.2,275.0 545.0,275.0 545.0,600.0 600.0,600.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="446.2" y="269.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
+<text x="592.0" y="594.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
+<polygon points="436.2,310.0 445.2,315.0 454.2,310.0 445.2,305.0" fill="#1F2D3D"/>
+<polyline points="454.2,310.0 520.0,310.0 520.0,1000.0 600.0,1000.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="446.2" y="304.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
+<text x="592.0" y="994.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
+<polygon points="1010.6,140.0 1019.6,145.0 1028.6,140.0 1019.6,135.0" fill="#1F2D3D"/>
+<polyline points="1028.6,140.0 1130.0,140.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="1020.6" y="134.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
+<text x="1122.0" y="134.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
+<polygon points="1010.6,251.0 1019.6,256.0 1028.6,251.0 1019.6,246.0" fill="#1F2D3D"/>
+<polyline points="1028.6,251.0 1090.0,251.0 1090.0,380.0 1130.0,380.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="1020.6" y="245.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
+<text x="1122.0" y="374.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
+<polyline points="1432.3,420.0 1530.0,420.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="1673.9,224.0 1673.9,300.0 907.9,300.0 907.9,281.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="1665.9" y="292.0" text-anchor="end" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» atualiza períodos</text>
+<polygon points="981.7,757.0 990.7,762.0 999.7,757.0 990.7,752.0" fill="#1F2D3D"/>
+<polyline points="999.7,757.0 1130.0,757.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="991.7" y="751.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
+<text x="1122.0" y="751.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
+<polyline points="1190.0,804.0 1190.0,850.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="1570.0,600.0 1570.0,539.0 1432.3,539.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="1578.0" y="592.0" text-anchor="start" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» aprova</text>
+<polyline points="1530.0,660.0 1100.0,660.0 1100.0,630.0 981.7,630.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="1300.0" y="652.0" text-anchor="middle" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» justifica faltas</text>
+<polyline points="822.9,1020.0 1130.0,1020.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="832.9" y="1014.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
+<text x="1122.0" y="1014.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">0..1</text>
+<text x="976.5" y="1036.0" text-anchor="middle" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">originado por</text>
+<polyline points="1530.0,1064.5 1432.3,1064.5" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="1481.2" y="1056.5" text-anchor="middle" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» valida</text>
+<polyline points="660.0,1132.0 660.0,1190.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="80.0,653.0 58.0,653.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="80.0,705.0 58.0,705.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="80.0,757.0 58.0,757.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="80.0,809.0 58.0,809.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="58.0,809.0 58.0,610.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#heranca)"/>
+<rect x="40" y="90" width="396" height="245" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="40" y="90" width="396" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="238.1" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Funcionario</text>
+<text x="238.1" y="128" text-anchor="middle" font-size="12" font-style="italic" fill="#566475">rh.pessoas · métodos desta fase</text>
+<text x="52" y="160" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _ferias: ControleFerias</text>
+<text x="52" y="179" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _ponto: BancoDeHoras</text>
+<text x="52" y="198" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _afastamentos: list[Afastamento]</text>
+<line x1="40" y1="209" x2="436" y2="209" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="52" y="229" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ registrar_ponto(tipo: TipoRegistro)</text>
+<text x="52" y="248" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ solicitar_ferias(inicio, dias): SolicitacaoFerias</text>
+<text x="52" y="267" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ cancelar_ferias(s: SolicitacaoFerias)</text>
+<text x="52" y="286" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ enviar_atestado(inicio, dias, arquivo): Atestado</text>
+<text x="52" y="305" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ banco_de_horas(): BancoDeHoras</text>
+<text x="52" y="324" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ afastado_em(dia: date): bool</text>
+<rect x="600" y="90" width="411" height="191" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="600" y="90" width="411" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="805.3" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">ControleFerias</text>
+<text x="612" y="144" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _periodos: list[PeriodoAquisitivo]</text>
+<text x="612" y="163" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _solicitacoes: list[SolicitacaoFerias]</text>
+<line x1="600" y1="174" x2="1011" y2="174" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="612" y="194" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ saldo(hoje: date): int</text>
+<text x="612" y="213" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ solicitar(inicio, dias): SolicitacaoFerias</text>
+<text x="612" y="232" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ atualizar_periodos(admissao, hoje: date)</text>
+<text x="612" y="251" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ a_vencer(hoje, aviso_dias): list[PeriodoAquisitivo]</text>
+<text x="612" y="270" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve"># _verificar_saldo(dias: int)</text>
+<rect x="1130" y="90" width="223" height="191" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1130" y="90" width="223" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1241.5" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">PeriodoAquisitivo</text>
+<text x="1142" y="144" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ inicio: date {readOnly}</text>
+<text x="1142" y="163" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ fim: date {readOnly}</text>
+<text x="1142" y="182" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ dias_direito: int</text>
+<text x="1142" y="201" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ dias_usados: int</text>
+<line x1="1130" y1="212" x2="1353" y2="212" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1142" y="232" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ dias_disponiveis(): int</text>
+<text x="1142" y="251" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ limite_para_gozo(): date</text>
+<text x="1142" y="270" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ vencido(hoje: date): bool</text>
+<rect x="1130" y="340" width="302" height="229" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1130" y="340" width="302" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1281.2" y="362" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">SolicitacaoFerias</text>
+<text x="1142" y="394" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ inicio: date {readOnly}</text>
+<text x="1142" y="413" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ dias: int {readOnly}</text>
+<text x="1142" y="432" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ data_pedido: date {readOnly}</text>
+<text x="1142" y="451" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ status: StatusSolicitacao {readOnly}</text>
+<text x="1142" y="470" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ motivo_recusa: str | None</text>
+<line x1="1130" y1="481" x2="1432" y2="481" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1142" y="501" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ fim(): date</text>
+<text x="1142" y="520" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aprovar()</text>
+<text x="1142" y="539" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ recusar(motivo: str)</text>
+<text x="1142" y="558" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ cancelar()</text>
+<rect x="1530" y="380" width="195" height="138" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1530" y="380" width="195" height="50" rx="3" fill="#EAF4EC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1627.5" y="398" text-anchor="middle" font-size="12" fill="#566475">«enumeration»</text>
+<text x="1627.5" y="417" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">StatusSolicitacao</text>
+<text x="1542" y="450" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">PENDENTE</text>
+<text x="1542" y="469" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">APROVADA</text>
+<text x="1542" y="488" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">RECUSADA</text>
+<text x="1542" y="507" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">CANCELADA</text>
+<rect x="1530" y="90" width="288" height="134" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1530" y="90" width="288" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1673.9" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">AgendadorRotinas</text>
+<text x="1542" y="144" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _empresa: Empresa</text>
+<line x1="1530" y1="155" x2="1818" y2="155" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1542" y="175" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ executar(hoje: date): list[str]</text>
+<text x="1542" y="194" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ atualizar_saldos(hoje: date)</text>
+<text x="1542" y="213" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ alertas_de_ferias(hoje): list[str]</text>
+<rect x="600" y="560" width="382" height="229" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="600" y="560" width="382" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="790.9" y="582" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">BancoDeHoras</text>
+<text x="612" y="614" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ jornada_diaria: timedelta</text>
+<text x="612" y="633" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _registros: list[RegistroPonto]</text>
+<text x="612" y="652" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _faltas_justificadas: dict[date, str]</text>
+<line x1="600" y1="663" x2="982" y2="663" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="612" y="683" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ registrar(tipo: TipoRegistro, quando: datetime)</text>
+<text x="612" y="702" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ horas_trabalhadas(dia: date): timedelta</text>
+<text x="612" y="721" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ horas_no_mes(ano, mes): timedelta</text>
+<text x="612" y="740" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ saldo(ate: date): timedelta</text>
+<text x="612" y="759" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ faltas(ano, mes): list[date]</text>
+<text x="612" y="778" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ justificar_falta(dia: date, motivo: str)</text>
+<rect x="1130" y="710" width="252" height="94" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1130" y="710" width="252" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1255.9" y="732" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">RegistroPonto</text>
+<text x="1142" y="764" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ quando: datetime {readOnly}</text>
+<text x="1142" y="783" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ tipo: TipoRegistro {readOnly}</text>
+<line x1="1130" y1="794" x2="1382" y2="794" stroke="#2F4A6D" stroke-width="1.2"/>
+<rect x="1130" y="850" width="156" height="100" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1130" y="850" width="156" height="50" rx="3" fill="#EAF4EC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1207.9" y="868" text-anchor="middle" font-size="12" fill="#566475">«enumeration»</text>
+<text x="1207.9" y="887" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TipoRegistro</text>
+<text x="1142" y="920" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">ENTRADA</text>
+<text x="1142" y="939" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">SAIDA</text>
+<rect x="1530" y="600" width="302" height="129" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="1530" y="600" width="302" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="1681.2" y="622" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Gestor</text>
+<text x="1681.2" y="638" text-anchor="middle" font-size="12" font-style="italic" fill="#566475">rh.pessoas · métodos desta fase</text>
+<line x1="1530" y1="660" x2="1832" y2="660" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1542" y="680" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aprovar_ferias(s: SolicitacaoFerias)</text>
+<text x="1542" y="699" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ recusar_ferias(s, motivo: str)</text>
+<text x="1542" y="718" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ justificar_falta(f, dia, motivo)</text>
+<rect x="600" y="960" width="223" height="172" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="600" y="960" width="223" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="711.5" y="982" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Afastamento</text>
+<text x="612" y="1014" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ tipo: TipoAfastamento</text>
+<text x="612" y="1033" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ inicio: date</text>
+<text x="612" y="1052" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ fim: date</text>
+<text x="612" y="1071" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ atestado: Atestado | None</text>
+<line x1="600" y1="1082" x2="823" y2="1082" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="612" y="1102" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ dias(): int</text>
+<text x="612" y="1121" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ inclui(dia: date): bool</text>
+<rect x="1130" y="960" width="302" height="191" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1130" y="960" width="302" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1281.2" y="982" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Atestado</text>
+<text x="1142" y="1014" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ funcionario: Funcionario {readOnly}</text>
+<text x="1142" y="1033" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ inicio: date {readOnly}</text>
+<text x="1142" y="1052" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ dias: int {readOnly}</text>
+<text x="1142" y="1071" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ arquivo: str {readOnly}</text>
+<text x="1142" y="1090" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ status: StatusSolicitacao {readOnly}</text>
+<line x1="1130" y1="1101" x2="1432" y2="1101" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1142" y="1121" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aprovar()</text>
+<text x="1142" y="1140" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ recusar(motivo: str)</text>
+<rect x="600" y="1190" width="338" height="100" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="600" y="1190" width="338" height="50" rx="3" fill="#EAF4EC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="769.2" y="1208" text-anchor="middle" font-size="12" fill="#566475">«enumeration»</text>
+<text x="769.2" y="1227" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TipoAfastamento</text>
+<text x="612" y="1260" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">DOENCA · ACIDENTE_DE_TRABALHO · MATERNIDADE</text>
+<text x="612" y="1279" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">PATERNIDADE · OUTRO</text>
+<rect x="1530" y="1000" width="353" height="129" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="1530" y="1000" width="353" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="1706.4" y="1022" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">AnalistaRH</text>
+<text x="1706.4" y="1038" text-anchor="middle" font-size="12" font-style="italic" fill="#566475">rh.pessoas · métodos desta fase</text>
+<line x1="1530" y1="1060" x2="1883" y2="1060" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1542" y="1080" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ validar_atestado(a: Atestado): Afastamento</text>
+<text x="1542" y="1099" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ recusar_atestado(a, motivo: str)</text>
+<text x="1542" y="1118" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ registrar_afastamento(f, tipo, inicio, fim)</text>
+<rect x="40" y="560" width="110" height="50" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="40" y="560" width="110" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="94.9" y="582" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">ErroRH</text>
+<text x="94.9" y="598" text-anchor="middle" font-size="12" font-style="italic" fill="#566475">rh.excecoes</text>
+<rect x="80" y="636" width="183" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="80" y="636" width="183" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="171.5" y="658" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">FeriasSemSaldo</text>
+<rect x="80" y="688" width="255" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="80" y="688" width="255" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="207.3" y="710" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">PeriodoDeFeriasInvalido</text>
+<rect x="80" y="740" width="273" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="80" y="740" width="273" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="216.5" y="762" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TransicaoDeStatusInvalida</text>
+<rect x="80" y="792" width="259" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="80" y="792" width="259" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="209.5" y="814" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">RegistroDePontoInvalido</text>
+<path d="M40,880 H466 L480,894 V1062 H40 Z" fill="#FFF9E6" stroke="#C9B27A" stroke-width="1.2"/><path d="M466,880 V894 H480" fill="none" stroke="#C9B27A" stroke-width="1.2"/>
+<text x="52" y="904" font-size="12" font-weight="700" fill="#5B4B1F" xml:space="preserve">Regras que as classes garantem</text>
+<text x="52" y="922" font-size="12" fill="#5B4B1F" xml:space="preserve">Férias só com saldo e em períodos válidos (CLT:</text>
+<text x="52" y="940" font-size="12" fill="#5B4B1F" xml:space="preserve">um período de pelo menos 14 dias e os outros</text>
+<text x="52" y="958" font-size="12" fill="#5B4B1F" xml:space="preserve">de pelo menos 5).</text>
+<text x="52" y="976" font-size="12" fill="#5B4B1F" xml:space="preserve">Status só muda pelo caminho permitido:</text>
+<text x="52" y="994" font-size="12" fill="#5B4B1F" xml:space="preserve">PENDENTE -&gt; APROVADA, RECUSADA ou CANCELADA;</text>
+<text x="52" y="1012" font-size="12" fill="#5B4B1F" xml:space="preserve">APROVADA -&gt; CANCELADA. Fora disso:</text>
+<text x="52" y="1030" font-size="12" fill="#5B4B1F" xml:space="preserve">TransicaoDeStatusInvalida.</text>
+<text x="52" y="1048" font-size="12" fill="#5B4B1F" xml:space="preserve">Ponto: depois de uma ENTRADA vem uma SAIDA.</text>
+<path d="M40,1110 H466 L480,1124 V1184 H40 Z" fill="#FFF9E6" stroke="#C9B27A" stroke-width="1.2"/><path d="M466,1110 V1124 H480" fill="none" stroke="#C9B27A" stroke-width="1.2"/>
+<text x="52" y="1134" font-size="12" font-weight="700" fill="#5B4B1F" xml:space="preserve">Gestor e AnalistaRH herdam de Funcionario</text>
+<text x="52" y="1152" font-size="12" fill="#5B4B1F" xml:space="preserve">(veja o diagrama de pessoas). Aqui aparecem</text>
+<text x="52" y="1170" font-size="12" fill="#5B4B1F" xml:space="preserve">só os métodos que eles ganham nesta fase.</text>
+<path d="M1530,1180 H1876 L1890,1194 V1344 H1530 Z" fill="#FFF9E6" stroke="#C9B27A" stroke-width="1.2"/><path d="M1876,1180 V1194 H1890" fill="none" stroke="#C9B27A" stroke-width="1.2"/>
+<text x="1542" y="1204" font-size="12" font-weight="700" fill="#5B4B1F" xml:space="preserve">Legenda</text>
+<text x="1542" y="1222" font-size="12" fill="#5B4B1F" xml:space="preserve">+ público  ·  - privado  ·  # protegido</text>
+<text x="1542" y="1240" font-size="12" fill="#5B4B1F" xml:space="preserve">{readOnly}: property só de leitura</text>
+<text x="1542" y="1258" font-size="12" fill="#5B4B1F" xml:space="preserve">{validado}: property que valida o valor</text>
+<text x="1542" y="1276" font-size="12" fill="#5B4B1F" xml:space="preserve">◆  composição: a parte não existe sem o todo</text>
+<text x="1542" y="1294" font-size="12" fill="#5B4B1F" xml:space="preserve">△  herança  ·  →  associação</text>
+<text x="1542" y="1312" font-size="12" fill="#5B4B1F" xml:space="preserve">sublinhado: método da classe (@classmethod)</text>
+<text x="1542" y="1330" font-size="12" fill="#5B4B1F" xml:space="preserve">caixa tracejada: classe detalhada em outro diagrama</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0YmYyZTcyZC1jODI4LTRiYTctYTg4ZS1mNmRjODFiNTczNjUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDlEV6UFP9/4emL3VfqcBVsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphNDUyYTA1ZC00ODQwLTRhZjktYWY0Mi1iYzRhOTViYTI2OGVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoLtE99o3gn4x8+mApiKOI0gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghTTcoCFV06po/dNo5HwwCVF6u882iWEgL4Lj+hIJMXmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCPnt23vJ8hQRKaYy3YYMaUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDFOaptWpmdSjiX1bPH/0rPvHQPNKdiQFrIfd47Iod+hZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXikZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjRiZjJlNzJkLWM4MjgtNGJhNy1hODhlLWY2ZGM4MWI1NzM2NS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRkODc0M2U1LWJhMDktNDQwMy1hNDk4LTM2NjljZjQwYWJhN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCFNNygIVXTqmj902jkfDAJUXq7zzaJYSAvguP6EgkxeaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggGJ2CKBAzxtMJJ6V8sP9fLOywjiYVApyURJi5NoYSOkuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggXtspq11dpu5Y0FdXLH6XXiF8ZHwU9YihwEqm3Hbwoy90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEyJzgMLmtHt+ByLtgpP6traofPGv8Av2p76vMZs/KlBfgxffLt7klIv/wWz5eiJb3d9e/zTn3cHp6zew3yDDos=</c2pa:manifest></metadata></svg>

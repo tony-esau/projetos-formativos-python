@@ -1,0 +1,15 @@
+[project]
+name = "sistema-rh"
+version = "0.1.0"
+description = "Sistema de RH no terminal, feito para praticar orientação a objetos em Python."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Tony Esaú de Oliveira" }]
+
+[project.optional-dependencies]
+testes = ["pytest"]
+
+[tool.pytest.ini_options]
+# Deixa os testes em testes/ importarem o pacote rh, que fica na raiz.
+pythonpath = ["."]
+testpaths = ["testes"]
