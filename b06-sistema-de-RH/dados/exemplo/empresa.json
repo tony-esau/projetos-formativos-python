@@ -1,0 +1,236 @@
+{
+  "versao": 1,
+  "nome": "Cariri Tecnologia Ltda",
+  "setores": [
+    {
+      "nome": "Financeiro"
+    },
+    {
+      "nome": "RH"
+    },
+    {
+      "nome": "TI"
+    },
+    {
+      "nome": "Vendas"
+    }
+  ],
+  "cargos": [
+    {
+      "nome": "Analista de RH",
+      "salario_minimo": "3000",
+      "salario_maximo": "6000"
+    },
+    {
+      "nome": "Analista financeiro",
+      "salario_minimo": "3000",
+      "salario_maximo": "5500"
+    },
+    {
+      "nome": "Coordenador",
+      "salario_minimo": "6000",
+      "salario_maximo": "10000"
+    },
+    {
+      "nome": "Desenvolvedor",
+      "salario_minimo": "4000",
+      "salario_maximo": "9000"
+    },
+    {
+      "nome": "Gerente de RH",
+      "salario_minimo": "7000",
+      "salario_maximo": "12000"
+    },
+    {
+      "nome": "Vendedor",
+      "salario_minimo": "1800",
+      "salario_maximo": "3500"
+    }
+  ],
+  "funcionarios": [
+    {
+      "classe": "GerenteRH",
+      "matricula": 1,
+      "nome": "Carla Lima",
+      "cpf": "52601815906",
+      "email": "carla.lima@cariritec.com.br",
+      "telefone": null,
+      "cargo": "Gerente de RH",
+      "setor": "RH",
+      "salario": "9500",
+      "data_admissao": "2019-02-04",
+      "data_desligamento": null,
+      "senha": null,
+      "historico": [
+        {
+          "data": "2019-02-04",
+          "tipo": "ADMISSAO",
+          "descricao": "Admissão como Gerente de RH no setor RH, com salário de R$ 9.500,00"
+        }
+      ]
+    },
+    {
+      "classe": "AnalistaRH",
+      "matricula": 2,
+      "nome": "Davi Melo",
+      "cpf": "08301661305",
+      "email": null,
+      "telefone": "+5588998123456",
+      "cargo": "Analista de RH",
+      "setor": "RH",
+      "salario": "4200",
+      "data_admissao": "2021-07-12",
+      "data_desligamento": null,
+      "senha": null,
+      "historico": [
+        {
+          "data": "2021-07-12",
+          "tipo": "ADMISSAO",
+          "descricao": "Admissão como Analista de RH no setor RH, com salário de R$ 4.200,00"
+        }
+      ]
+    },
+    {
+      "classe": "Funcionario",
+      "matricula": 3,
+      "nome": "Bruno Reis",
+      "cpf": "18609139034",
+      "email": "bruno.reis@cariritec.com.br",
+      "telefone": null,
+      "cargo": "Analista financeiro",
+      "setor": "Financeiro",
+      "salario": "4100",
+      "data_admissao": "2022-03-01",
+      "data_desligamento": null,
+      "senha": null,
+      "historico": [
+        {
+          "data": "2022-03-01",
+          "tipo": "ADMISSAO",
+          "descricao": "Admissão como Analista financeiro no setor Financeiro, com salário de R$ 4.100,00"
+        }
+      ]
+    },
+    {
+      "classe": "Gestor",
+      "matricula": 4,
+      "nome": "Ana Souza",
+      "cpf": "99603082430",
+      "email": null,
+      "telefone": null,
+      "cargo": "Desenvolvedor",
+      "setor": "TI",
+      "salario": "7800",
+      "data_admissao": "2020-09-14",
+      "data_desligamento": null,
+      "senha": null,
+      "historico": [
+        {
+          "data": "2020-09-14",
+          "tipo": "ADMISSAO",
+          "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 7.800,00"
+        },
+        {
+          "data": "2026-12-16",
+          "tipo": "PROMOCAO",
+          "descricao": "Promoção a gestor(a) do setor TI"
+        }
+      ],
+      "setor_gerido": "TI"
+    },
+    {
+      "classe": "Funcionario",
+      "matricula": 5,
+      "nome": "Elias Nunes",
+      "cpf": "62819482112",
+      "email": null,
+      "telefone": null,
+      "cargo": "Desenvolvedor",
+      "setor": "TI",
+      "salario": "5200",
+      "data_admissao": "2023-01-09",
+      "data_desligamento": null,
+      "senha": null,
+      "historico": [
+        {
+          "data": "2023-01-09",
+          "tipo": "ADMISSAO",
+          "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 5.200,00"
+        }
+      ]
+    },
+    {
+      "classe": "Funcionario",
+      "matricula": 6,
+      "nome": "Fernanda Alves",
+      "cpf": "99351819019",
+      "email": null,
+      "telefone": null,
+      "cargo": "Vendedor",
+      "setor": "Vendas",
+      "salario": "2600",
+      "data_admissao": "2024-05-20",
+      "data_desligamento": null,
+      "senha": null,
+      "historico": [
+        {
+          "data": "2024-05-20",
+          "tipo": "ADMISSAO",
+          "descricao": "Admissão como Vendedor no setor Vendas, com salário de R$ 2.600,00"
+        }
+      ]
+    },
+    {
+      "classe": "Funcionario",
+      "matricula": 7,
+      "nome": "Gustavo Prado",
+      "cpf": "93786579741",
+      "email": null,
+      "telefone": null,
+      "cargo": "Vendedor",
+      "setor": "Vendas",
+      "salario": "2450",
+      "data_admissao": "2022-11-03",
+      "data_desligamento": "2026-06-30",
+      "senha": null,
+      "historico": [
+        {
+          "data": "2022-11-03",
+          "tipo": "ADMISSAO",
+          "descricao": "Admissão como Vendedor no setor Vendas, com salário de R$ 2.200,00"
+        },
+        {
+          "data": "2026-12-16",
+          "tipo": "REAJUSTE",
+          "descricao": "Salário de R$ 2.200,00 para R$ 2.450,00"
+        },
+        {
+          "data": "2026-06-30",
+          "tipo": "DESLIGAMENTO",
+          "descricao": "Desligamento do setor Vendas"
+        }
+      ]
+    },
+    {
+      "classe": "Funcionario",
+      "matricula": 8,
+      "nome": "Helena Rocha",
+      "cpf": "54323194897",
+      "email": null,
+      "telefone": null,
+      "cargo": "Desenvolvedor",
+      "setor": "TI",
+      "salario": "4500",
+      "data_admissao": "2025-02-17",
+      "data_desligamento": null,
+      "senha": null,
+      "historico": [
+        {
+          "data": "2025-02-17",
+          "tipo": "ADMISSAO",
+          "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 4.500,00"
+        }
+      ]
+    }
+  ]
+}

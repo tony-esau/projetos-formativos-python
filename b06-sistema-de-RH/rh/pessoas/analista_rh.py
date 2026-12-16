@@ -64,6 +64,15 @@ class AnalistaRH(Funcionario):
         self._empresa.conferir_funcionario(funcionario)
         funcionario._desligar(data)
 
+    def redefinir_senha(self, funcionario: Funcionario):
+        """Apaga a senha de quem esqueceu: no próximo acesso, a pessoa
+        cria uma nova.
+        """
+
+        self._empresa.conferir_funcionario(funcionario)
+        funcionario._conferir_ativo()
+        funcionario._apagar_senha()
+
     # ---------------- mudanças ----------------
     def alterar_cargo(self, funcionario: Funcionario, cargo: Cargo,
                       salario: Decimal | None = None):

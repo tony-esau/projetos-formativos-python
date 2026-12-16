@@ -60,3 +60,15 @@ class CargoNaoEncontrado(ErroRH):
 
 class PapelInvalido(ErroRH):
     """O funcionário não tem o papel que a ação exige (ex.: ser gestor)."""
+
+
+class SenhaInvalida(ErroRH):
+    """A senha nova não segue as regras (por exemplo, é curta demais)."""
+
+
+class SenhaIncorreta(ErroRH):
+    """A senha digitada não confere com a senha guardada."""
+
+
+class ArquivoInvalido(ErroRH):
+    """O arquivo de dados está corrompido ou num formato desconhecido."""

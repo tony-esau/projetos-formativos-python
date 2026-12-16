@@ -4,7 +4,7 @@ from decimal import Decimal
 import pytest
 
 from rh.excecoes import (CpfInvalido, FuncionarioDesligado,
-                         SalarioForaDaFaixa)
+                         SalarioForaDaFaixa, SenhaIncorreta, SenhaInvalida)
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.setor import Setor
 from rh.pessoas.evento_historico import TipoEvento
@@ -148,3 +148,30 @@ def test_resumo(ana):
     assert "Ana Souza · matrícula 1 · ativo" in texto
     assert "CPF: 529.982.247-25" in texto
     assert "Salário: R$ 4.000,00" in texto
+
+
+# ---------------- senha ----------------
+def test_comeca_sem_senha(ana):
+    assert not ana.tem_senha
+    assert not ana.confere_senha("qualquer")
+
+
+def test_criar_e_trocar_senha(ana):
+    ana.definir_senha("segredo1")
+    assert ana.confere_senha("segredo1")
+    with pytest.raises(SenhaIncorreta):
+        ana.definir_senha("outra123", atual="errada")
+    ana.definir_senha("outra123", atual="segredo1")
+    assert ana.confere_senha("outra123")
+
+
+def test_senha_curta(ana):
+    with pytest.raises(SenhaInvalida):
+        ana.definir_senha("123")
+    assert not ana.tem_senha
+
+
+def test_apagar_senha(ana):
+    ana.definir_senha("segredo1")
+    ana._apagar_senha()
+    assert not ana.tem_senha
