@@ -26,8 +26,14 @@ class Funcionario(Pessoa):
     def __init__(self, nome: str, cpf: str, matricula: int, cargo: Cargo,
                  setor: Setor, salario: Decimal,
                  data_admissao: date | None = None,
-                 email: str | None = None, telefone: str | None = None):
-        """Admite o funcionário, colocando-o no setor e no histórico."""
+                 email: str | None = None, telefone: str | None = None,
+                 *, registrado_por: int | None = None):
+        """Admite o funcionário, colocando-o no setor e no histórico.
+
+        O * antes de registrado_por obriga a passá-lo pelo nome
+        (registrado_por=2), e nunca pela posição. Assim ele não se
+        confunde com os outros parâmetros opcionais.
+        """
 
         # super() chama o __init__ da classe mãe, a Pessoa, que cuida do
         # nome, do CPF, do e-mail e do telefone.
@@ -54,7 +60,7 @@ class Funcionario(Pessoa):
             TipoEvento.ADMISSAO,
             f"Admissão como {cargo.nome} no setor {setor.nome}, com salário "
             f"de {formatar_moeda(salario)}",
-            self._data_admissao)
+            self._data_admissao, por=registrado_por)
 
     # ---------------- só leitura ----------------
     @property
@@ -104,6 +110,11 @@ class Funcionario(Pessoa):
     def salario(self, valor: Decimal):
         """Troca o salário, se couber na faixa do cargo, e registra."""
 
+        self._reajustar(valor)
+
+    def _reajustar(self, valor: Decimal, por: int | None = None):
+        """O reajuste em si. O RH chama este, para informar quem fez."""
+
         self._conferir_ativo()
         valor = Decimal(valor)
         if not self.cargo.aceita_salario(valor):
@@ -114,7 +125,7 @@ class Funcionario(Pessoa):
         self._registrar_evento(
             TipoEvento.REAJUSTE,
             f"Salário de {formatar_moeda(anterior)} para "
-            f"{formatar_moeda(valor)}")
+            f"{formatar_moeda(valor)}", por=por)
 
     # ---------------- métodos públicos ----------------
     def papel(self) -> str:
@@ -174,15 +185,41 @@ class Funcionario(Pessoa):
         self._conferir_ativo()
         if self.tem_senha and not self.confere_senha(atual or ""):
             raise SenhaIncorreta("A senha atual não confere.")
+        acao = "trocada" if self.tem_senha else "criada"
         self._senha = gerar_hash(nova)
+        # A senha nunca entra na descrição: só o fato de que mudou.
+        self._registrar_evento(TipoEvento.SENHA, f"Senha {acao}",
+                               por=self.matricula)
+
+    def atualizar_contato(self, email: str | None = None,
+                          telefone: str | None = None):
+        """Atualiza o contato (como na Pessoa) e registra o que mudou.
+
+        Só os nomes dos campos entram no histórico, sem os valores: o
+        registro precisa provar que houve a mudança, e não espalhar
+        dados pessoais por mais lugares.
+        """
+
+        antes = (self.email, self.telefone)
+        super().atualizar_contato(email, telefone)
+        mudou = [campo for campo, velho, novo in
+                 (("e-mail", antes[0], self.email),
+                  ("telefone", antes[1], self.telefone))
+                 if velho != novo]
+        if mudou:
+            self._registrar_evento(
+                TipoEvento.CONTATO,
+                f"Contato atualizado: {' e '.join(mudou)}",
+                por=self.matricula)
 
     # ---------------- métodos protegidos (usados pelo RH) ----------------
     def _registrar_evento(self, tipo: TipoEvento, descricao: str,
-                          data: date | None = None):
-        """Acrescenta um evento ao histórico."""
+                          data: date | None = None, por: int | None = None):
+        """Acrescenta um evento ao histórico, com quem fez a mudança."""
 
         self._historico.append(
-            EventoHistorico(data or date.today(), tipo, descricao))
+            EventoHistorico(data or date.today(), tipo, descricao,
+                            registrado_por=por))
 
     def _conferir_ativo(self):
         """Levanta FuncionarioDesligado se ele já saiu da empresa."""
@@ -190,7 +227,8 @@ class Funcionario(Pessoa):
         if not self._ativo:
             raise FuncionarioDesligado(f"{self.nome} já foi desligado(a)")
 
-    def _mudar_cargo(self, cargo: Cargo, salario: Decimal | None = None):
+    def _mudar_cargo(self, cargo: Cargo, salario: Decimal | None = None,
+                     por: int | None = None):
         """Troca o cargo e, se informado, o salário.
 
         O salário final precisa caber na faixa do novo cargo.
@@ -208,9 +246,9 @@ class Funcionario(Pessoa):
         self._registrar_evento(
             TipoEvento.MUDANCA_DE_CARGO,
             f"De {anterior.nome} para {cargo.nome}, com salário de "
-            f"{formatar_moeda(novo_salario)}")
+            f"{formatar_moeda(novo_salario)}", por=por)
 
-    def _mudar_setor(self, setor: Setor):
+    def _mudar_setor(self, setor: Setor, por: int | None = None):
         """Transfere para outro setor, atualizando os dois setores."""
 
         self._conferir_ativo()
@@ -220,12 +258,14 @@ class Funcionario(Pessoa):
         self._setor = setor
         self._registrar_evento(
             TipoEvento.TRANSFERENCIA,
-            f"Do setor {anterior.nome} para o setor {setor.nome}")
+            f"Do setor {anterior.nome} para o setor {setor.nome}", por=por)
 
-    def _apagar_senha(self):
+    def _apagar_senha(self, por: int | None = None):
         """Apaga a senha: no próximo acesso, a pessoa cria outra."""
 
         self._senha = None
+        self._registrar_evento(TipoEvento.SENHA, "Senha apagada pelo RH",
+                               por=por)
 
     def _restaurar(self, salario: Decimal, historico: list[EventoHistorico],
                    data_desligamento: date | None, senha: dict | None):
@@ -244,7 +284,7 @@ class Funcionario(Pessoa):
             self._data_desligamento = data_desligamento
             self._setor.remover(self)
 
-    def _desligar(self, data: date | None = None):
+    def _desligar(self, data: date | None = None, por: int | None = None):
         """Desliga o funcionário, sem apagar os dados nem o histórico."""
 
         self._conferir_ativo()
@@ -254,4 +294,4 @@ class Funcionario(Pessoa):
         self._setor.remover(self)
         self._registrar_evento(TipoEvento.DESLIGAMENTO,
                                f"Desligamento do setor {self._setor.nome}",
-                               data)
+                               data, por)

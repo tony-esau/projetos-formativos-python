@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import TYPE_CHECKING
 
 from rh.excecoes import (CargoNaoEncontrado, CpfDuplicado,
                          FuncionarioNaoEncontrado, MatriculaDuplicada,
                          NomeDuplicado, SetorNaoEncontrado)
+from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
 from rh.validacao import validar_cpf
 
 if TYPE_CHECKING:
@@ -30,6 +32,9 @@ class Empresa:
         self._funcionarios: dict[int, Funcionario] = {}
         self._setores: dict[str, Setor] = {}
         self._cargos: dict[str, Cargo] = {}
+        # O registro das mudanças que não são de uma pessoa só: setores,
+        # cargos, faixas salariais e gestores.
+        self._registro: list[EventoHistorico] = []
 
     @staticmethod
     def _chave(nome: str) -> str:
@@ -190,6 +195,25 @@ class Empresa:
         if novo.matricula != antigo.matricula:
             raise ValueError("O substituto precisa ter a mesma matrícula")
         self._funcionarios[novo.matricula] = novo
+
+    # ---------------- registro de mudanças ----------------
+    def registrar_evento(self, tipo: TipoEvento, descricao: str,
+                         por: int | None = None):
+        """Acrescenta uma mudança ao registro da empresa."""
+
+        self._registro.append(EventoHistorico(date.today(), tipo,
+                                              descricao, registrado_por=por))
+
+    def registro(self) -> list[EventoHistorico]:
+        """Uma cópia do registro, da mudança mais antiga à mais nova."""
+
+        return list(self._registro)
+
+    def _restaurar_registro(self, eventos: list[EventoHistorico]):
+        """Devolve o registro gravado num arquivo. Só o armazenamento usa.
+        """
+
+        self._registro = list(eventos)
 
     # ---------------- métodos especiais ----------------
     def __len__(self) -> int:

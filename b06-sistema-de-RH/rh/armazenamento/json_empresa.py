@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -26,7 +26,12 @@ from rh.pessoas.funcionario import Funcionario
 from rh.pessoas.gerente_rh import GerenteRH
 from rh.pessoas.gestor import Gestor
 
-VERSAO = 1
+VERSAO = 3
+# Arquivos que ainda sabemos ler. Os campos que surgiram depois ficam
+# desconhecidos (None ou vazios) ao ler um arquivo mais antigo:
+# - versão 1: sem o horário dos eventos;
+# - versão 2: sem quem fez cada mudança e sem o registro da empresa.
+VERSOES_ACEITAS = {1, 2, 3}
 
 # Do nome gravado no arquivo para a classe. Um dicionário assim evita
 # uma fila de if/elif e garante que só essas classes são criadas.
@@ -38,8 +43,11 @@ CLASSES = {classe.__name__: classe
 def evento_para_dict(evento: EventoHistorico) -> dict:
     """Um evento do histórico como dicionário."""
 
+    registrado = evento.registrado_em
     return {"data": evento.data.isoformat(), "tipo": evento.tipo.name,
-            "descricao": evento.descricao}
+            "descricao": evento.descricao,
+            "registrado_em": registrado.isoformat() if registrado else None,
+            "registrado_por": evento.registrado_por}
 
 
 def funcionario_para_dict(funcionario: Funcionario) -> dict:
@@ -80,6 +88,7 @@ def empresa_para_dict(empresa: Empresa) -> dict:
                    for c in empresa.cargos()],
         "funcionarios": [funcionario_para_dict(f)
                          for f in empresa.funcionarios()],
+        "registro": [evento_para_dict(e) for e in empresa.registro()],
     }
 
 
@@ -87,8 +96,13 @@ def empresa_para_dict(empresa: Empresa) -> dict:
 def evento_de_dict(dados: dict) -> EventoHistorico:
     """Recria um evento do histórico."""
 
-    return EventoHistorico(date.fromisoformat(dados["data"]),
-                           TipoEvento[dados["tipo"]], dados["descricao"])
+    # get() devolve None se a chave não existe (arquivos da versão 1).
+    registrado = dados.get("registrado_em")
+    return EventoHistorico(
+        date.fromisoformat(dados["data"]), TipoEvento[dados["tipo"]],
+        dados["descricao"],
+        datetime.fromisoformat(registrado) if registrado else None,
+        dados.get("registrado_por"))
 
 
 def funcionario_de_dict(empresa: Empresa, dados: dict) -> Funcionario:
@@ -122,7 +136,7 @@ def funcionario_de_dict(empresa: Empresa, dados: dict) -> Funcionario:
 def empresa_de_dict(dados: dict) -> Empresa:
     """Recria a empresa inteira. Erros viram ArquivoInvalido."""
 
-    if dados.get("versao") != VERSAO:
+    if dados.get("versao") not in VERSOES_ACEITAS:
         raise ArquivoInvalido(
             f"Versão de arquivo desconhecida: {dados.get('versao')!r}")
     try:
@@ -141,6 +155,8 @@ def empresa_de_dict(dados: dict) -> Empresa:
         # Os setores geridos vêm por último, com todos já carregados.
         for gestor, nome_setor in gestores:
             gestor._assumir(empresa.buscar_setor(nome_setor))
+        empresa._restaurar_registro(
+            [evento_de_dict(e) for e in dados.get("registro", [])])
     except ErroRH as e:
         raise ArquivoInvalido(f"Dado inconsistente no arquivo: {e}") from e
     except (KeyError, TypeError, ValueError) as e:

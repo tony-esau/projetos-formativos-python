@@ -38,6 +38,22 @@ def test_nao_desliga_a_si_mesmo(digitar, capsys):
     assert "a si mesmo" in capsys.readouterr().out
 
 
+def test_ficha_mostra_quem_fez(digitar, capsys):
+    empresa = empresa_de_exemplo()
+    digitar("5")                 # Elias, admitido pelo Davi
+    menu_rh.ver_ficha(empresa)
+    saida = capsys.readouterr().out
+    assert "por Davi Melo (matr. 2)" in saida
+
+
+def test_registro_da_empresa_na_tela(capsys):
+    empresa = empresa_de_exemplo()
+    menu_rh.ver_registro_da_empresa(empresa)
+    saida = capsys.readouterr().out
+    assert "Cargo Desenvolvedor cadastrado" in saida
+    assert "por Carla Lima (matr. 1)" in saida
+
+
 def test_promover_pela_interface(digitar):
     empresa = empresa_de_exemplo()
     carla = empresa.buscar_por_matricula(1)

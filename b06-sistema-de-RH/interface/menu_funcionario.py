@@ -2,6 +2,9 @@
 
 from collections.abc import Callable
 
+from rh.excecoes import FuncionarioNaoEncontrado
+from rh.organizacao.empresa import Empresa
+from rh.pessoas.evento_historico import EventoHistorico
 from rh.pessoas.funcionario import Funcionario
 from rh.pessoas.gestor import Gestor
 from rh.validacao import validar_email, validar_telefone
@@ -10,19 +13,41 @@ from interface import entrada, tela
 from interface.menu import Opcao, rodar_menu
 
 
-def mostrar_historico(funcionario: Funcionario):
-    """Mostra o histórico do funcionário, um evento por linha."""
+def autor(evento: EventoHistorico, empresa: Empresa | None = None) -> str:
+    """Quem fez a mudança: 'Davi Melo (matr. 2)', 'matr. 2' ou 'sistema'.
 
-    tela.secao("Histórico")
-    for evento in funcionario.historico():
+    Sem a empresa, não dá para achar o nome, e fica só a matrícula.
+    """
+
+    if evento.registrado_por is None:
+        return "sistema"
+    if empresa is not None:
+        try:
+            pessoa = empresa.buscar_por_matricula(evento.registrado_por)
+            return f"{pessoa.nome} (matr. {pessoa.matricula})"
+        except FuncionarioNaoEncontrado:
+            pass
+    return f"matr. {evento.registrado_por}"
+
+
+def mostrar_eventos(eventos: list[EventoHistorico],
+                    empresa: Empresa | None = None):
+    """Mostra eventos com o momento do registro e quem fez."""
+
+    for evento in eventos:
         print(f"  {evento}")
+        print(f"      registrado em {evento.momento_do_registro()} "
+              f"por {autor(evento, empresa)}")
+    if not eventos:
+        print("  (nenhum registro)")
 
 
-def mostrar_ficha(funcionario: Funcionario):
+def mostrar_ficha(funcionario: Funcionario, empresa: Empresa | None = None):
     """Mostra o resumo e o histórico do funcionário."""
 
     print(funcionario.resumo())
-    mostrar_historico(funcionario)
+    tela.secao("Histórico")
+    mostrar_eventos(funcionario.historico(), empresa)
 
 
 def atualizar_contato(funcionario: Funcionario):

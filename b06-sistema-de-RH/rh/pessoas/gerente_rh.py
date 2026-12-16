@@ -40,12 +40,14 @@ class GerenteRH(AnalistaRH):
         self._empresa.conferir_funcionario(funcionario)
         self._empresa.conferir_setor(setor)
 
+        anterior = setor.gestor
         gestor = Gestor.a_partir_de(funcionario)
         self._empresa._substituir(funcionario, gestor)
         gestor._assumir(setor)
         gestor._registrar_evento(TipoEvento.PROMOCAO,
                                  f"Promoção a gestor(a) do setor "
-                                 f"{setor.nome}")
+                                 f"{setor.nome}", por=self.matricula)
+        self._registrar_gestao(setor, gestor, anterior, "promoção")
         return gestor
 
     def definir_gestor(self, setor: Setor, gestor: Gestor):
@@ -55,7 +57,19 @@ class GerenteRH(AnalistaRH):
             raise PapelInvalido(f"{gestor} não é gestor(a)")
         self._empresa.conferir_funcionario(gestor)
         self._empresa.conferir_setor(setor)
+        anterior = setor.gestor
         gestor._assumir(setor)
+        self._registrar_gestao(setor, gestor, anterior, "definição")
+
+    def _registrar_gestao(self, setor: Setor, gestor: Gestor,
+                          anterior: Gestor | None, motivo: str):
+        """Registra na empresa quem passou a gerenciar o setor."""
+
+        troca = f", no lugar de {anterior.nome}" if anterior else ""
+        self._empresa.registrar_evento(
+            TipoEvento.GESTAO_DE_SETOR,
+            f"{gestor.nome} passou a gerenciar o setor {setor.nome}"
+            f"{troca} ({motivo})", self.matricula)
 
     def definir_faixa_salarial(self, cargo: Cargo, minimo: Decimal,
                                maximo: Decimal):
@@ -74,4 +88,11 @@ class GerenteRH(AnalistaRH):
                     f"O salário de {funcionario.nome} "
                     f"({formatar_moeda(funcionario.salario)}) ficaria "
                     f"fora da nova faixa")
+        antes = (f"{formatar_moeda(cargo.salario_minimo)} a "
+                 f"{formatar_moeda(cargo.salario_maximo)}")
         cargo.definir_faixa(minimo, maximo)
+        self._empresa.registrar_evento(
+            TipoEvento.FAIXA_SALARIAL,
+            f"Cargo {cargo.nome}: faixa de {antes} para "
+            f"{formatar_moeda(minimo)} a {formatar_moeda(maximo)}",
+            self.matricula)
