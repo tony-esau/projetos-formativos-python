@@ -115,3 +115,9 @@ def test_consultar_historico(analista, ana):
     analista.reajustar_salario(ana, Decimal("4800"))
     tipos = [e.tipo for e in analista.consultar_historico(ana)]
     assert tipos == [TipoEvento.ADMISSAO, TipoEvento.REAJUSTE]
+
+
+def test_redefinir_senha(analista, ana):
+    ana.definir_senha("segredo1")
+    analista.redefinir_senha(ana)
+    assert not ana.tem_senha

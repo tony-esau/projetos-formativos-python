@@ -5,12 +5,14 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from rh.excecoes import FuncionarioDesligado, SalarioForaDaFaixa
+from rh.excecoes import (FuncionarioDesligado, SalarioForaDaFaixa,
+                         SenhaIncorreta)
 from rh.formatacao import formatar_cpf, formatar_moeda
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.setor import Setor
 from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
 from rh.pessoas.pessoa import Pessoa
+from rh.senha import conferir_senha, gerar_hash
 
 
 class Funcionario(Pessoa):
@@ -44,6 +46,8 @@ class Funcionario(Pessoa):
         self._ativo = True
         self._data_desligamento: date | None = None
         self._historico: list[EventoHistorico] = []
+        # Só o hash da senha. None quer dizer que ainda não há senha.
+        self._senha: dict | None = None
 
         setor.adicionar(self)
         self._registrar_evento(
@@ -149,6 +153,29 @@ class Funcionario(Pessoa):
         ]
         return "\n".join(linhas)
 
+    # ---------------- senha ----------------
+    @property
+    def tem_senha(self) -> bool:
+        """False até o primeiro acesso, ou depois que o RH redefine."""
+
+        return self._senha is not None
+
+    def confere_senha(self, senha: str) -> bool:
+        """True se a senha digitada é a senha do funcionário."""
+
+        return self.tem_senha and conferir_senha(senha, self._senha)
+
+    def definir_senha(self, nova: str, atual: str | None = None):
+        """Cria a senha (primeiro acesso) ou troca a que já existe.
+
+        Para trocar, é preciso informar a senha atual.
+        """
+
+        self._conferir_ativo()
+        if self.tem_senha and not self.confere_senha(atual or ""):
+            raise SenhaIncorreta("A senha atual não confere.")
+        self._senha = gerar_hash(nova)
+
     # ---------------- métodos protegidos (usados pelo RH) ----------------
     def _registrar_evento(self, tipo: TipoEvento, descricao: str,
                           data: date | None = None):
@@ -194,6 +221,28 @@ class Funcionario(Pessoa):
         self._registrar_evento(
             TipoEvento.TRANSFERENCIA,
             f"Do setor {anterior.nome} para o setor {setor.nome}")
+
+    def _apagar_senha(self):
+        """Apaga a senha: no próximo acesso, a pessoa cria outra."""
+
+        self._senha = None
+
+    def _restaurar(self, salario: Decimal, historico: list[EventoHistorico],
+                   data_desligamento: date | None, senha: dict | None):
+        """Devolve o estado gravado num arquivo. Só o armazenamento usa.
+
+        O construtor faz uma admissão nova: confere o salário com a
+        faixa de HOJE e cria um evento de admissão. Ao carregar, o
+        salário, o histórico e a situação gravados substituem esses.
+        """
+
+        self._salario = Decimal(salario)
+        self._historico = list(historico)
+        self._senha = senha
+        if data_desligamento is not None:
+            self._ativo = False
+            self._data_desligamento = data_desligamento
+            self._setor.remover(self)
 
     def _desligar(self, data: date | None = None):
         """Desliga o funcionário, sem apagar os dados nem o histórico."""
