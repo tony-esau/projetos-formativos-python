@@ -32,8 +32,15 @@ class Cargo:
 
         return self._salario_maximo
 
-    def definir_faixa(self, minimo: Decimal, maximo: Decimal):
-        """Troca a faixa salarial, depois de conferir se ela faz sentido."""
+    @staticmethod
+    def conferir_faixa(minimo: Decimal,
+                       maximo: Decimal) -> tuple[Decimal, Decimal]:
+        """Confere se a faixa faz sentido, sem mudar nenhum cargo.
+
+        Devolve o mínimo e o máximo convertidos para Decimal. É estático
+        porque não depende de um cargo: serve para conferir uma faixa
+        antes de aplicá-la.
+        """
 
         minimo, maximo = Decimal(minimo), Decimal(maximo)
         if minimo <= 0:
@@ -43,6 +50,12 @@ class Cargo:
             raise FaixaSalarialInvalida(
                 f"o mínimo ({formatar_moeda(minimo)}) é maior que o máximo "
                 f"({formatar_moeda(maximo)})")
+        return minimo, maximo
+
+    def definir_faixa(self, minimo: Decimal, maximo: Decimal):
+        """Troca a faixa salarial, depois de conferir se ela faz sentido."""
+
+        minimo, maximo = self.conferir_faixa(minimo, maximo)
         self._salario_minimo = minimo
         self._salario_maximo = maximo
 

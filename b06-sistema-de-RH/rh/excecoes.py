@@ -40,3 +40,23 @@ class FuncionarioDesligado(ErroRH):
 
 class FuncionarioNaoEncontrado(ErroRH):
     """Nenhum funcionário tem a matrícula ou o CPF procurado."""
+
+
+class MatriculaDuplicada(ErroRH):
+    """Já existe um funcionário cadastrado com essa matrícula."""
+
+
+class NomeDuplicado(ErroRH):
+    """Já existe um setor ou um cargo cadastrado com esse nome."""
+
+
+class SetorNaoEncontrado(ErroRH):
+    """Nenhum setor cadastrado tem o nome procurado."""
+
+
+class CargoNaoEncontrado(ErroRH):
+    """Nenhum cargo cadastrado tem o nome procurado."""
+
+
+class PapelInvalido(ErroRH):
+    """O funcionário não tem o papel que a ação exige (ex.: ser gestor)."""
