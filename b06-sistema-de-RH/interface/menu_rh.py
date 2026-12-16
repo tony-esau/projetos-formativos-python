@@ -15,7 +15,8 @@ from rh.validacao import validar_cpf, validar_email, validar_telefone
 
 from interface import entrada, tela
 from interface.menu import Opcao, rodar_menu
-from interface.menu_funcionario import mostrar_ficha, opcoes_do_funcionario
+from interface.menu_funcionario import (mostrar_eventos, mostrar_ficha,
+                                        opcoes_do_funcionario)
 
 
 # ---------------- escolhas reaproveitadas ----------------
@@ -92,7 +93,7 @@ def ver_ficha(empresa: Empresa):
     matricula = entrada.ler_inteiro("\nMatrícula (0 cancela)", minimo=0)
     if matricula:
         print()
-        mostrar_ficha(empresa.buscar_por_matricula(matricula))
+        mostrar_ficha(empresa.buscar_por_matricula(matricula), empresa)
 
 
 def admitir(empresa: Empresa, usuario: AnalistaRH):
@@ -185,6 +186,12 @@ def redefinir_senha(empresa: Empresa, usuario: AnalistaRH):
         usuario.redefinir_senha(funcionario)
         tela.sucesso("Senha apagada. No próximo acesso, a pessoa cria "
                      "uma nova.")
+
+
+def ver_registro_da_empresa(empresa: Empresa):
+    """Mostra as mudanças em setores, cargos, faixas e gestores."""
+
+    mostrar_eventos(empresa.registro(), empresa)
 
 
 # ---------------- setores e cargos ----------------
@@ -280,6 +287,8 @@ def menu_organizacao(empresa: Empresa, usuario: AnalistaRH,
         Opcao("Listar cargos", lambda: listar_cargos(empresa)),
         Opcao("Cadastrar setor", lambda: cadastrar_setor(usuario)),
         Opcao("Cadastrar cargo", lambda: cadastrar_cargo(usuario)),
+        Opcao("Ver registro de mudanças da empresa",
+              lambda: ver_registro_da_empresa(empresa)),
     ], depois=salvar)
 
 

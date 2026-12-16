@@ -115,6 +115,46 @@ def test_json_quebrado(tmp_path):
         carregar(arquivo)
 
 
+def test_horario_dos_eventos_volta_igual(empresa, copia):
+    original = empresa.buscar_por_matricula(3).historico()[0]
+    carregado = copia.buscar_por_matricula(3).historico()[0]
+    assert carregado.registrado_em == original.registrado_em
+    assert carregado.registrado_em.tzinfo is not None
+
+
+def test_autor_e_registro_da_empresa_voltam(empresa, copia):
+    original = empresa.buscar_por_matricula(5).historico()[0]
+    carregado = copia.buscar_por_matricula(5).historico()[0]
+    assert carregado.registrado_por == original.registrado_por == 2
+    assert copia.registro() == empresa.registro()
+    assert len(copia.registro()) > 0
+
+
+def test_le_arquivo_da_versao_2(empresa):
+    # A versão 2 não tinha o autor nem o registro da empresa.
+    dados = empresa_para_dict(empresa)
+    dados["versao"] = 2
+    del dados["registro"]
+    for funcionario in dados["funcionarios"]:
+        for evento in funcionario["historico"]:
+            del evento["registrado_por"]
+    velha = empresa_de_dict(dados)
+    assert velha.registro() == []
+    assert velha.buscar_por_matricula(5).historico()[0].registrado_por \
+        is None
+
+
+def test_le_arquivo_da_versao_1(empresa):
+    # A versão 1 não tinha o horário: o evento volta sem ele.
+    dados = empresa_para_dict(empresa)
+    dados["versao"] = 1
+    for funcionario in dados["funcionarios"]:
+        for evento in funcionario["historico"]:
+            del evento["registrado_em"]
+    bruno = empresa_de_dict(dados).buscar_por_matricula(3)
+    assert bruno.historico()[0].registrado_em is None
+
+
 def test_versao_desconhecida(empresa):
     dados = empresa_para_dict(empresa)
     dados["versao"] = 99

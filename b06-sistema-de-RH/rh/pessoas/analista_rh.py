@@ -9,8 +9,10 @@ from typing import TYPE_CHECKING
 from rh.excecoes import CpfDuplicado
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.setor import Setor
-from rh.pessoas.evento_historico import EventoHistorico
+from rh.formatacao import formatar_moeda
+from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
 from rh.pessoas.funcionario import Funcionario
+from rh.pessoas.gestor import Gestor
 
 if TYPE_CHECKING:
     from rh.organizacao.empresa import Empresa
@@ -21,7 +23,8 @@ class AnalistaRH(Funcionario):
 
     Ele é quem chama os métodos protegidos do Funcionario. Antes de
     mudar qualquer coisa, confere se o funcionário, o setor e o cargo
-    são da empresa dele.
+    são da empresa dele. Em toda mudança, informa a própria matrícula
+    (por=self.matricula), para o registro dizer quem fez.
     """
 
     def __init__(self, empresa: Empresa, *args, **kwargs):
@@ -54,7 +57,7 @@ class AnalistaRH(Funcionario):
         funcionario = Funcionario(nome, cpf,
                                   self._empresa.proxima_matricula(), cargo,
                                   setor, salario, data_admissao, email,
-                                  telefone)
+                                  telefone, registrado_por=self.matricula)
         self._empresa.adicionar_funcionario(funcionario)
         return funcionario
 
@@ -62,7 +65,15 @@ class AnalistaRH(Funcionario):
         """Desliga o funcionário. Os dados e o histórico continuam."""
 
         self._empresa.conferir_funcionario(funcionario)
-        funcionario._desligar(data)
+        # Guardado antes: o desligamento de um gestor libera o setor.
+        gerido = (funcionario.setor_gerido
+                  if isinstance(funcionario, Gestor) else None)
+        funcionario._desligar(data, por=self.matricula)
+        if gerido is not None:
+            self._empresa.registrar_evento(
+                TipoEvento.GESTAO_DE_SETOR,
+                f"Setor {gerido.nome} ficou sem gestor: {funcionario.nome} "
+                f"foi desligado(a)", self.matricula)
 
     def redefinir_senha(self, funcionario: Funcionario):
         """Apaga a senha de quem esqueceu: no próximo acesso, a pessoa
@@ -71,7 +82,7 @@ class AnalistaRH(Funcionario):
 
         self._empresa.conferir_funcionario(funcionario)
         funcionario._conferir_ativo()
-        funcionario._apagar_senha()
+        funcionario._apagar_senha(por=self.matricula)
 
     # ---------------- mudanças ----------------
     def alterar_cargo(self, funcionario: Funcionario, cargo: Cargo,
@@ -80,20 +91,20 @@ class AnalistaRH(Funcionario):
 
         self._empresa.conferir_funcionario(funcionario)
         self._empresa.conferir_cargo(cargo)
-        funcionario._mudar_cargo(cargo, salario)
+        funcionario._mudar_cargo(cargo, salario, por=self.matricula)
 
     def transferir(self, funcionario: Funcionario, setor: Setor):
         """Muda o funcionário de setor."""
 
         self._empresa.conferir_funcionario(funcionario)
         self._empresa.conferir_setor(setor)
-        funcionario._mudar_setor(setor)
+        funcionario._mudar_setor(setor, por=self.matricula)
 
     def reajustar_salario(self, funcionario: Funcionario, valor: Decimal):
         """Troca o salário, dentro da faixa do cargo."""
 
         self._empresa.conferir_funcionario(funcionario)
-        funcionario.salario = valor
+        funcionario._reajustar(valor, por=self.matricula)
 
     # ---------------- cadastros ----------------
     def cadastrar_setor(self, nome: str) -> Setor:
@@ -101,6 +112,9 @@ class AnalistaRH(Funcionario):
 
         setor = Setor(nome)
         self._empresa.adicionar_setor(setor)
+        self._empresa.registrar_evento(TipoEvento.CADASTRO_DE_SETOR,
+                                       f"Setor {setor.nome} cadastrado",
+                                       self.matricula)
         return setor
 
     def cadastrar_cargo(self, nome: str, minimo: Decimal,
@@ -109,6 +123,11 @@ class AnalistaRH(Funcionario):
 
         cargo = Cargo(nome, minimo, maximo)
         self._empresa.adicionar_cargo(cargo)
+        self._empresa.registrar_evento(
+            TipoEvento.CADASTRO_DE_CARGO,
+            f"Cargo {cargo.nome} cadastrado, com faixa de "
+            f"{formatar_moeda(cargo.salario_minimo)} a "
+            f"{formatar_moeda(cargo.salario_maximo)}", self.matricula)
         return cargo
 
     def consultar_historico(

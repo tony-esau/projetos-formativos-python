@@ -83,12 +83,12 @@ class Gestor(Funcionario):
             self._setor_gerido.gestor = None
             self._setor_gerido = None
 
-    def _desligar(self, data: date | None = None):
+    def _desligar(self, data: date | None = None, por: int | None = None):
         """Desliga como qualquer funcionário e libera o setor gerido.
 
         Sobrescreve o método do Funcionario, mas chama o original com
         super() para não repetir o que ele já faz.
         """
 
-        super()._desligar(data)
+        super()._desligar(data, por)
         self._deixar_setor()
