@@ -52,3 +52,10 @@ def test_faixa_so_muda_por_definir_faixa(analista):
 
 def test_str(analista):
     assert str(analista) == "Analista de dados (R$ 3.000,00 a R$ 5.000,00)"
+
+
+def test_conferir_faixa_nao_precisa_de_cargo():
+    assert Cargo.conferir_faixa("1000", "2000") == (Decimal("1000"),
+                                                    Decimal("2000"))
+    with pytest.raises(FaixaSalarialInvalida):
+        Cargo.conferir_faixa(Decimal("3000"), Decimal("2000"))

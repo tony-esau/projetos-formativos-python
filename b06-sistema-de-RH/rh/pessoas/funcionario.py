@@ -1,0 +1,208 @@
+"""A classe Funcionario: uma pessoa contratada pela empresa."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+from rh.excecoes import FuncionarioDesligado, SalarioForaDaFaixa
+from rh.formatacao import formatar_cpf, formatar_moeda
+from rh.organizacao.cargo import Cargo
+from rh.organizacao.setor import Setor
+from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
+from rh.pessoas.pessoa import Pessoa
+
+
+class Funcionario(Pessoa):
+    """Uma pessoa contratada, com matrícula, cargo, setor e salário.
+
+    Cargo, setor e desligamento só mudam pelos métodos protegidos
+    (_mudar_cargo, _mudar_setor, _desligar), que o AnalistaRH chama.
+    Toda mudança fica registrada no histórico.
+    """
+
+    def __init__(self, nome: str, cpf: str, matricula: int, cargo: Cargo,
+                 setor: Setor, salario: Decimal,
+                 data_admissao: date | None = None,
+                 email: str | None = None, telefone: str | None = None):
+        """Admite o funcionário, colocando-o no setor e no histórico."""
+
+        # super() chama o __init__ da classe mãe, a Pessoa, que cuida do
+        # nome, do CPF, do e-mail e do telefone.
+        super().__init__(nome, cpf, email, telefone)
+
+        salario = Decimal(salario)
+        if not cargo.aceita_salario(salario):
+            raise SalarioForaDaFaixa(
+                f"{formatar_moeda(salario)} está fora da faixa de {cargo}")
+
+        self._matricula = matricula
+        self._data_admissao = data_admissao or date.today()
+        self._cargo = cargo
+        self._setor = setor
+        self._salario = salario
+        self._ativo = True
+        self._data_desligamento: date | None = None
+        self._historico: list[EventoHistorico] = []
+
+        setor.adicionar(self)
+        self._registrar_evento(
+            TipoEvento.ADMISSAO,
+            f"Admissão como {cargo.nome} no setor {setor.nome}, com salário "
+            f"de {formatar_moeda(salario)}",
+            self._data_admissao)
+
+    # ---------------- só leitura ----------------
+    @property
+    def matricula(self) -> int:
+        """O número único do funcionário na empresa."""
+
+        return self._matricula
+
+    @property
+    def data_admissao(self) -> date:
+        """O dia em que o funcionário foi admitido."""
+
+        return self._data_admissao
+
+    @property
+    def cargo(self) -> Cargo:
+        """O cargo atual. Muda só por _mudar_cargo."""
+
+        return self._cargo
+
+    @property
+    def setor(self) -> Setor:
+        """O setor atual. Muda só por _mudar_setor."""
+
+        return self._setor
+
+    @property
+    def ativo(self) -> bool:
+        """False depois que o funcionário é desligado."""
+
+        return self._ativo
+
+    @property
+    def data_desligamento(self) -> date | None:
+        """O dia do desligamento, ou None se ainda está na empresa."""
+
+        return self._data_desligamento
+
+    # ---------------- salário: validado e registrado ----------------
+    @property
+    def salario(self) -> Decimal:
+        """O salário atual."""
+
+        return self._salario
+
+    @salario.setter
+    def salario(self, valor: Decimal):
+        """Troca o salário, se couber na faixa do cargo, e registra."""
+
+        self._conferir_ativo()
+        valor = Decimal(valor)
+        if not self.cargo.aceita_salario(valor):
+            raise SalarioForaDaFaixa(
+                f"{formatar_moeda(valor)} está fora da faixa de {self.cargo}")
+        anterior = self._salario
+        self._salario = valor
+        self._registrar_evento(
+            TipoEvento.REAJUSTE,
+            f"Salário de {formatar_moeda(anterior)} para "
+            f"{formatar_moeda(valor)}")
+
+    # ---------------- métodos públicos ----------------
+    def papel(self) -> str:
+        """O papel no sistema. Implementa o método abstrato da Pessoa."""
+
+        return "Funcionário"
+
+    def tempo_de_casa(self, hoje: date | None = None) -> int:
+        """Anos completos desde a admissão (ou até o desligamento)."""
+
+        fim = self._data_desligamento or hoje or date.today()
+        inicio = self._data_admissao
+        anos = fim.year - inicio.year
+        # Se o aniversário de admissão ainda não chegou no ano, tira um.
+        if (fim.month, fim.day) < (inicio.month, inicio.day):
+            anos -= 1
+        return anos
+
+    def historico(self) -> list[EventoHistorico]:
+        """Uma cópia do histórico, do evento mais antigo ao mais novo."""
+
+        return list(self._historico)
+
+    def resumo(self) -> str:
+        """Os dados do funcionário em várias linhas, para mostrar na tela."""
+
+        situacao = ("ativo" if self.ativo else
+                    f"desligado em {self.data_desligamento:%d/%m/%Y}")
+        linhas = [
+            f"{self.nome} · matrícula {self.matricula} · {situacao}",
+            f"CPF: {formatar_cpf(self.cpf)}",
+            f"Cargo: {self.cargo.nome} · Setor: {self.setor.nome}",
+            f"Salário: {formatar_moeda(self.salario)}",
+            f"Admissão: {self.data_admissao:%d/%m/%Y}",
+            f"E-mail: {self.email or '-'} · Telefone: {self.telefone or '-'}",
+        ]
+        return "\n".join(linhas)
+
+    # ---------------- métodos protegidos (usados pelo RH) ----------------
+    def _registrar_evento(self, tipo: TipoEvento, descricao: str,
+                          data: date | None = None):
+        """Acrescenta um evento ao histórico."""
+
+        self._historico.append(
+            EventoHistorico(data or date.today(), tipo, descricao))
+
+    def _conferir_ativo(self):
+        """Levanta FuncionarioDesligado se ele já saiu da empresa."""
+
+        if not self._ativo:
+            raise FuncionarioDesligado(f"{self.nome} já foi desligado(a)")
+
+    def _mudar_cargo(self, cargo: Cargo, salario: Decimal | None = None):
+        """Troca o cargo e, se informado, o salário.
+
+        O salário final precisa caber na faixa do novo cargo.
+        """
+
+        self._conferir_ativo()
+        novo_salario = self._salario if salario is None else Decimal(salario)
+        if not cargo.aceita_salario(novo_salario):
+            raise SalarioForaDaFaixa(
+                f"{formatar_moeda(novo_salario)} está fora da faixa de "
+                f"{cargo}")
+        anterior = self._cargo
+        self._cargo = cargo
+        self._salario = novo_salario
+        self._registrar_evento(
+            TipoEvento.MUDANCA_DE_CARGO,
+            f"De {anterior.nome} para {cargo.nome}, com salário de "
+            f"{formatar_moeda(novo_salario)}")
+
+    def _mudar_setor(self, setor: Setor):
+        """Transfere para outro setor, atualizando os dois setores."""
+
+        self._conferir_ativo()
+        anterior = self._setor
+        anterior.remover(self)
+        setor.adicionar(self)
+        self._setor = setor
+        self._registrar_evento(
+            TipoEvento.TRANSFERENCIA,
+            f"Do setor {anterior.nome} para o setor {setor.nome}")
+
+    def _desligar(self, data: date | None = None):
+        """Desliga o funcionário, sem apagar os dados nem o histórico."""
+
+        self._conferir_ativo()
+        data = data or date.today()
+        self._ativo = False
+        self._data_desligamento = data
+        self._setor.remover(self)
+        self._registrar_evento(TipoEvento.DESLIGAMENTO,
+                               f"Desligamento do setor {self._setor.nome}",
+                               data)
