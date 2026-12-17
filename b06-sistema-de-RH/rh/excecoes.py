@@ -72,3 +72,15 @@ class SenhaIncorreta(ErroRH):
 
 class ArquivoInvalido(ErroRH):
     """O arquivo de dados está corrompido ou num formato desconhecido."""
+
+
+class TransicaoDeStatusInvalida(ErroRH):
+    """A solicitação não pode ir do status atual para o pedido."""
+
+
+class FeriasSemSaldo(ErroRH):
+    """Não há dias de férias suficientes para o pedido."""
+
+
+class PeriodoDeFeriasInvalido(ErroRH):
+    """As datas ou a divisão das férias não seguem as regras."""
