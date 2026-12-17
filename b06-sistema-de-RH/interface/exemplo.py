@@ -4,7 +4,7 @@ Os nomes são inventados, e os CPFs foram gerados só para passar na
 validação: não são de ninguém.
 """
 
-from datetime import date
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
 from rh.organizacao.cargo import Cargo
@@ -19,6 +19,7 @@ def empresa_de_exemplo() -> Empresa:
 
     Matrícula 1: gerente de RH. Matrícula 2: analista de RH.
     Matrícula 4: gestora do setor de TI. As outras são funcionários.
+    Há pedidos de férias pendentes para a gestora e para a gerente.
     """
 
     empresa = Empresa("Cariri Tecnologia Ltda")
@@ -45,29 +46,115 @@ def empresa_de_exemplo() -> Empresa:
     vendedor = gerente.cadastrar_cargo("Vendedor", 1800, 3500)
     gerente.cadastrar_cargo("Coordenador", 6000, 10000)
 
-    analista.admitir("Bruno Reis", "186.091.390-34", analista_fin,
+    bruno = analista.admitir("Bruno Reis", "186.091.390-34", analista_fin,
                      empresa.buscar_setor("Financeiro"), Decimal("4100"),
                      date(2022, 3, 1), email="bruno.reis@cariritec.com.br")
     ana = analista.admitir("Ana Souza", "996.030.824-30", dev,
                            empresa.buscar_setor("TI"), Decimal("7800"),
                            date(2020, 9, 14))
-    analista.admitir("Elias Nunes", "628.194.821-12", dev,
+    elias = analista.admitir("Elias Nunes", "628.194.821-12", dev,
                      empresa.buscar_setor("TI"), Decimal("5200"),
                      date(2023, 1, 9))
-    analista.admitir("Fernanda Alves", "993.518.190-19", vendedor,
+    fernanda = analista.admitir("Fernanda Alves", "993.518.190-19", vendedor,
                      empresa.buscar_setor("Vendas"), Decimal("2600"),
                      date(2024, 5, 20))
     gustavo = analista.admitir("Gustavo Prado", "937.865.797-41",
                                vendedor, empresa.buscar_setor("Vendas"),
                                Decimal("2200"), date(2022, 11, 3))
-    analista.admitir("Helena Rocha", "543.231.948-97", dev,
+    helena = analista.admitir("Helena Rocha", "543.231.948-97", dev,
                      empresa.buscar_setor("TI"), Decimal("4500"),
                      date(2025, 2, 17))
 
-    gerente.promover_a_gestor(ana, empresa.buscar_setor("TI"))
+    ana = gerente.promover_a_gestor(ana, empresa.buscar_setor("TI"))
     analista.reajustar_salario(gustavo, Decimal("2450"))
     analista.desligar(gustavo, date(2026, 6, 30))
+
+    # Pedidos de férias, com datas a partir de hoje para serem válidos:
+    # o do Elias espera a gestora Ana; os do Bruno e da Fernanda, que
+    # estão em setores sem gestor, esperam a gerente de RH.
+    inicio = _segunda_depois(date.today() + timedelta(days=30))
+    elias.solicitar_ferias(inicio, 20)
+    bruno.solicitar_ferias(inicio + timedelta(days=7), 15)
+    pedido = fernanda.solicitar_ferias(inicio + timedelta(days=28), 30)
+    gerente.aprovar_ferias(fernanda, pedido)
+
+    _simular_ponto(empresa)
+    # O Elias faltou na primeira quarta-feira, e a Ana justificou.
+    quarta = _quarta_da_primeira_semana()
+    ana.justificar_falta(elias, quarta, "Consulta médica com declaração")
+    # A Helena faltou na segunda da segunda semana e mandou um atestado,
+    # que espera o RH.
+    helena.enviar_atestado(_segunda_da_segunda_semana(), 1,
+                           "atestado_helena.pdf")
     return empresa
+
+
+def _segunda_da_segunda_semana() -> date:
+    """A segunda-feira da segunda semana simulada."""
+
+    return _segunda_tres_semanas_atras() + timedelta(weeks=1)
+
+
+def _segunda_tres_semanas_atras() -> date:
+    """O começo do ponto simulado: a segunda-feira de 3 semanas atrás."""
+
+    dia = date.today() - timedelta(weeks=3)
+    return dia - timedelta(days=dia.weekday())
+
+
+def _quarta_da_primeira_semana() -> date:
+    """A quarta-feira da primeira semana simulada."""
+
+    return _segunda_tres_semanas_atras() + timedelta(days=2)
+
+
+def _simular_ponto(empresa: Empresa):
+    """Cria 3 semanas de batidas de ponto, até ontem, para cada ativo.
+
+    Todos fazem das 8h às 12h e das 13h às 17h, com quatro exceções: a
+    Helena fica até as 18h às terças, o Bruno sai às 16h30 às sextas, o
+    Elias falta na primeira quarta-feira e a Helena, na segunda segunda.
+    """
+
+    inicio = _segunda_tres_semanas_atras()
+    ontem = date.today() - timedelta(days=1)
+    for funcionario in empresa.funcionarios_ativos():
+        # Em vez de esperar semanas de uso, o controle de ponto do
+        # exemplo começa 3 semanas atrás, como se viesse de um arquivo.
+        funcionario._ponto._restaurar(inicio, [], {})
+        dia = inicio
+        while dia <= ontem:
+            if dia.weekday() < 5 and not _faltou(funcionario.nome, dia):
+                for hora in _horarios(funcionario.nome, dia):
+                    funcionario.bater_ponto(
+                        datetime.combine(dia, hora).astimezone())
+            dia += timedelta(days=1)
+
+
+def _faltou(nome: str, dia: date) -> bool:
+    """As duas faltas simuladas: Elias e Helena."""
+
+    return ((nome == "Elias Nunes" and dia == _quarta_da_primeira_semana())
+            or (nome == "Helena Rocha"
+                and dia == _segunda_da_segunda_semana()))
+
+
+def _horarios(nome: str, dia: date) -> list[time]:
+    """As quatro batidas de um dia: entrada, almoço, volta e saída."""
+
+    saida = time(17)
+    if nome == "Helena Rocha" and dia.weekday() == 1:
+        saida = time(18)
+    elif nome == "Bruno Reis" and dia.weekday() == 4:
+        saida = time(16, 30)
+    return [time(8), time(12), time(13), saida]
+
+
+def _segunda_depois(dia: date) -> date:
+    """A primeira segunda-feira a partir do dia (o próprio, se for)."""
+
+    # weekday(): segunda é 0. (7 - 0) % 7 = 0, então segunda fica igual.
+    return dia + timedelta(days=(7 - dia.weekday()) % 7)
 
 
 def _cargo(empresa: Empresa, nome: str, minimo: int,

@@ -11,6 +11,7 @@ from rh.excecoes import ArquivoInvalido
 from rh.pessoas.analista_rh import AnalistaRH
 from rh.pessoas.gerente_rh import GerenteRH
 from rh.pessoas.gestor import Gestor
+from rh.ponto.afastamento import TipoAfastamento
 
 
 @pytest.fixture
@@ -130,6 +131,104 @@ def test_autor_e_registro_da_empresa_voltam(empresa, copia):
     assert len(copia.registro()) > 0
 
 
+def test_ferias_voltam_com_status_e_decisao(empresa, copia):
+    # No exemplo, a Fernanda (6) tem férias aprovadas pela Carla (1), e
+    # o Elias (5) tem um pedido pendente.
+    original = empresa.buscar_por_matricula(6).solicitacoes_ferias()[0]
+    [pedido] = copia.buscar_por_matricula(6).solicitacoes_ferias()
+    assert str(pedido) == str(original)
+    assert pedido.decidido_por == 1
+    assert pedido.decidido_em == original.decidido_em
+    assert pedido.periodo.inicio == original.periodo.inicio
+    elias = copia.buscar_por_matricula(5)
+    assert elias.saldo_ferias() == \
+        empresa.buscar_por_matricula(5).saldo_ferias()
+    assert copia.buscar_por_matricula(4).ferias_pendentes()[0][0] is elias
+
+
+def test_ferias_recusadas_guardam_o_motivo(empresa, tmp_path):
+    ana = empresa.buscar_por_matricula(4)
+    elias = empresa.buscar_por_matricula(5)
+    [pedido] = elias.solicitacoes_ferias()
+    ana.recusar_ferias(elias, pedido, "Entrega do projeto")
+    arquivo = tmp_path / "empresa.json"
+    salvar(empresa, arquivo)
+    [volta] = carregar(arquivo).buscar_por_matricula(5) \
+        .solicitacoes_ferias()
+    assert volta.motivo_recusa == "Entrega do projeto"
+
+
+def test_ponto_volta_igual(empresa, copia):
+    for matricula in (3, 5, 8):
+        original = empresa.buscar_por_matricula(matricula)
+        carregado = copia.buscar_por_matricula(matricula)
+        assert carregado.registros_ponto() == original.registros_ponto()
+        assert carregado._ponto.inicio == original._ponto.inicio
+        assert carregado.saldo_banco_de_horas() == \
+            original.saldo_banco_de_horas()
+    elias = copia.buscar_por_matricula(5)
+    assert list(elias._ponto.justificativas().values()) == [
+        "Consulta médica com declaração"]
+    assert elias.faltas() == []
+
+
+def test_atestado_e_afastamento_voltam_ligados(empresa, tmp_path):
+    davi = empresa.buscar_por_matricula(2)
+    helena = empresa.buscar_por_matricula(8)
+    [(_, atestado)] = davi.atestados_pendentes()
+    davi.validar_atestado(helena, atestado)
+    davi.registrar_afastamento(helena, TipoAfastamento.OUTRO,
+                               date(2027, 2, 1), date(2027, 2, 3))
+    arquivo = tmp_path / "empresa.json"
+    salvar(empresa, arquivo)
+    volta = carregar(arquivo).buscar_por_matricula(8)
+    [atestado_lido] = volta.atestados()
+    com_atestado, sem_atestado = volta.afastamentos()
+    # O afastamento aponta para o MESMO objeto da lista de atestados.
+    assert com_atestado.atestado is atestado_lido
+    assert atestado_lido.decidido_por == 2
+    assert sem_atestado.atestado is None
+    assert volta.faltas() == []
+
+
+def test_atestado_pendente_volta_pendente(copia):
+    [(helena, atestado)] = copia.buscar_por_matricula(2) \
+        .atestados_pendentes()
+    assert helena.nome == "Helena Rocha"
+    assert atestado.arquivo == "atestado_helena.pdf"
+
+
+def test_le_arquivo_da_versao_5(empresa):
+    # A versão 5 não tinha atestados nem afastamentos.
+    dados = empresa_para_dict(empresa)
+    dados["versao"] = 5
+    for funcionario in dados["funcionarios"]:
+        del funcionario["atestados"], funcionario["afastamentos"]
+    helena = empresa_de_dict(dados).buscar_por_matricula(8)
+    assert helena.atestados() == [] and helena.afastamentos() == []
+
+
+def test_le_arquivo_da_versao_4(empresa):
+    # A versão 4 não tinha ponto: o controle começa no dia da leitura.
+    dados = empresa_para_dict(empresa)
+    dados["versao"] = 4
+    for funcionario in dados["funcionarios"]:
+        del funcionario["ponto"]
+    bruno = empresa_de_dict(dados).buscar_por_matricula(3)
+    assert bruno.registros_ponto() == []
+    assert bruno.faltas() == []
+
+
+def test_le_arquivo_da_versao_3(empresa):
+    # A versão 3 não tinha férias.
+    dados = empresa_para_dict(empresa)
+    dados["versao"] = 3
+    for funcionario in dados["funcionarios"]:
+        del funcionario["ferias"]
+    velha = empresa_de_dict(dados)
+    assert velha.buscar_por_matricula(5).solicitacoes_ferias() == []
+
+
 def test_le_arquivo_da_versao_2(empresa):
     # A versão 2 não tinha o autor nem o registro da empresa.
     dados = empresa_para_dict(empresa)
@@ -169,6 +268,10 @@ def test_versao_desconhecida(empresa):
     lambda d: d["funcionarios"][0].update(setor="Marketing"),
     lambda d: d["funcionarios"][0].update(data_admissao="ontem"),
     lambda d: d["funcionarios"][1].update(matricula=1),
+    lambda d: d["funcionarios"][4]["ferias"][0].update(periodo="1999-01-01"),
+    lambda d: d["funcionarios"][4]["ferias"][0].update(status="TALVEZ"),
+    lambda d: d["funcionarios"][2]["ponto"]["registros"][0].update(
+        tipo="PAUSA"),
 ])
 def test_dados_estragados_viram_arquivo_invalido(empresa, estragar):
     dados = empresa_para_dict(empresa)

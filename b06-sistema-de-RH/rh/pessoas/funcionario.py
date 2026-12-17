@@ -2,17 +2,28 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 
-from rh.excecoes import (FuncionarioDesligado, SalarioForaDaFaixa,
-                         SenhaIncorreta)
+from rh.excecoes import (AfastamentoInvalido, FuncionarioDesligado,
+                         RegistroDePontoInvalido, SalarioForaDaFaixa,
+                         SenhaIncorreta, SolicitacaoNaoEncontrada)
+from rh.ferias.controle_ferias import ControleFerias
+from rh.ferias.solicitacao_ferias import SolicitacaoFerias
 from rh.formatacao import formatar_cpf, formatar_moeda
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.setor import Setor
 from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
 from rh.pessoas.pessoa import Pessoa
+from rh.ponto.afastamento import Afastamento, TipoAfastamento
+from rh.ponto.atestado import Atestado
+from rh.ponto.banco_de_horas import BancoDeHoras
+from rh.ponto.registro_ponto import RegistroPonto
 from rh.senha import conferir_senha, gerar_hash
+
+# Política desta empresa: até quantos dias depois do início do
+# atestado ele ainda pode ser enviado.
+PRAZO_DO_ATESTADO_EM_DIAS = 30
 
 
 class Funcionario(Pessoa):
@@ -54,6 +65,16 @@ class Funcionario(Pessoa):
         self._historico: list[EventoHistorico] = []
         # Só o hash da senha. None quer dizer que ainda não há senha.
         self._senha: dict | None = None
+        # Composição: o ponto e as férias nascem com o funcionário. O
+        # ponto é controlado a partir do cadastro: uma admissão lançada
+        # com data passada não gera faltas antes de existir no sistema.
+        self._ponto = BancoDeHoras(max(self._data_admissao, date.today()))
+        # O controle de férias recebe um método deste objeto, para
+        # contar as faltas de cada período aquisitivo.
+        self._ferias = ControleFerias(self._data_admissao,
+                                      self._contar_faltas)
+        self._atestados: list[Atestado] = []
+        self._afastamentos: list[Afastamento] = []
 
         setor.adicionar(self)
         self._registrar_evento(
@@ -164,6 +185,236 @@ class Funcionario(Pessoa):
         ]
         return "\n".join(linhas)
 
+    # ---------------- férias ----------------
+    def saldo_ferias(self, hoje: date | None = None) -> int:
+        """Dias de férias que ainda podem ser pedidos."""
+
+        return self._ferias.saldo(hoje)
+
+    def periodos_aquisitivos(self, hoje: date | None = None) -> list:
+        """Os períodos aquisitivos completos até hoje."""
+
+        self._ferias.atualizar_periodos(hoje or date.today())
+        return self._ferias.periodos()
+
+    def solicitacoes_ferias(self) -> list[SolicitacaoFerias]:
+        """Todos os pedidos de férias, por data de início."""
+
+        return self._ferias.solicitacoes()
+
+    def em_ferias(self, dia: date | None = None) -> bool:
+        """True se há férias aprovadas que incluem o dia."""
+
+        return self._ferias.em_ferias(dia or date.today())
+
+    def solicitar_ferias(self, inicio: date, dias: int,
+                         hoje: date | None = None) -> SolicitacaoFerias:
+        """Pede férias. O pedido fica pendente até o gestor decidir."""
+
+        self._conferir_ativo()
+        solicitacao = self._ferias.solicitar(inicio, dias, hoje)
+        self._registrar_evento(TipoEvento.FERIAS,
+                               f"Férias pedidas: {solicitacao}",
+                               por=self.matricula)
+        return solicitacao
+
+    def cancelar_ferias(self, solicitacao: SolicitacaoFerias,
+                        hoje: date | None = None):
+        """Desiste de um pedido, pendente ou aprovado, que não começou."""
+
+        self._conferir_ativo()
+        self._conferir_solicitacao(solicitacao)
+        solicitacao.cancelar(self.matricula, hoje)
+        self._registrar_evento(TipoEvento.FERIAS,
+                               f"Férias canceladas: {solicitacao}",
+                               por=self.matricula)
+
+    # ---------------- ponto ----------------
+    def bater_ponto(self, quando: datetime | None = None) -> RegistroPonto:
+        """Registra a próxima batida: entrada, saída, entrada, saída...
+        """
+
+        self._conferir_ativo()
+        dia = (quando or datetime.now()).date()
+        if self.em_ferias(dia):
+            raise RegistroDePontoInvalido(
+                f"{self.nome} está de férias em {dia:%d/%m/%Y}.")
+        if self.afastado_em(dia):
+            raise RegistroDePontoInvalido(
+                f"{self.nome} está afastado(a) em {dia:%d/%m/%Y}.")
+        return self._ponto.registrar(quando)
+
+    def registros_ponto(self, dia: date | None = None
+                        ) -> list[RegistroPonto]:
+        """As batidas de um dia (ou todas)."""
+
+        return self._ponto.registros(dia)
+
+    def horas_trabalhadas(self, dia: date) -> timedelta:
+        """As horas trabalhadas num dia."""
+
+        return self._ponto.horas_trabalhadas(dia)
+
+    def dispensado(self, dia: date) -> bool:
+        """True se a pessoa não precisava trabalhar no dia: férias ou
+        afastamento.
+
+        É esta função que o banco de horas recebe para não cobrar
+        jornada nesses dias. Quando os afastamentos surgiram, só ela
+        mudou: o BancoDeHoras continuou igual.
+        """
+
+        return self.em_ferias(dia) or self.afastado_em(dia)
+
+    def faltas(self, inicio: date | None = None,
+               fim: date | None = None) -> list[date]:
+        """Dias sem batida e sem justificativa, até ontem (padrão)."""
+
+        inicio = inicio or self._ponto.inicio
+        fim = self._ultimo_dia_contado(fim)
+        return self._ponto.faltas(inicio, fim, self.dispensado)
+
+    def saldo_banco_de_horas(self, fim: date | None = None) -> timedelta:
+        """Horas a mais (positivo) ou a menos (negativo), até ontem."""
+
+        return self._ponto.saldo(self._ponto.inicio,
+                                 self._ultimo_dia_contado(fim),
+                                 self.dispensado)
+
+    def _ultimo_dia_contado(self, fim: date | None) -> date:
+        """O dia pedido, sem passar de ontem nem do desligamento.
+
+        Hoje não conta, porque o dia ainda não acabou. Dias futuros
+        também não: não dá para faltar num dia que não chegou.
+        """
+
+        ontem = date.today() - timedelta(days=1)
+        fim = min(fim or ontem, ontem)
+        if self._data_desligamento:
+            fim = min(fim, self._data_desligamento)
+        return fim
+
+    def _contar_faltas(self, inicio: date, fim: date) -> int:
+        """Quantas faltas houve entre dois dias (para as férias)."""
+
+        return len(self.faltas(inicio, fim))
+
+    def _justificar_falta(self, dia: date, motivo: str,
+                          por: int | None = None):
+        """Justifica uma falta e registra no histórico."""
+
+        self._ponto.justificar_falta(dia, motivo)
+        self._registrar_evento(TipoEvento.PONTO,
+                               f"Falta de {dia:%d/%m/%Y} justificada: "
+                               f"{motivo.strip()}", por=por)
+
+    # ---------------- atestados e afastamentos ----------------
+    def atestados(self) -> list[Atestado]:
+        """Os atestados enviados, do mais antigo ao mais novo."""
+
+        return list(self._atestados)
+
+    def afastamentos(self) -> list[Afastamento]:
+        """Os afastamentos, por data de início."""
+
+        return sorted(self._afastamentos, key=lambda a: a.inicio)
+
+    def afastado_em(self, dia: date | None = None) -> bool:
+        """True se há um afastamento que inclui o dia."""
+
+        dia = dia or date.today()
+        return any(a.inclui(dia) for a in self._afastamentos)
+
+    def enviar_atestado(self, inicio: date, dias: int, arquivo: str,
+                        hoje: date | None = None) -> Atestado:
+        """Envia um atestado. Ele fica pendente até o RH validar."""
+
+        self._conferir_ativo()
+        hoje = hoje or date.today()
+        if dias < 1:
+            raise AfastamentoInvalido("O atestado cobre pelo menos 1 dia.")
+        if inicio > hoje:
+            raise AfastamentoInvalido(
+                "O atestado não pode começar depois de hoje.")
+        if (hoje - inicio).days > PRAZO_DO_ATESTADO_EM_DIAS:
+            raise AfastamentoInvalido(
+                f"O atestado precisa ser enviado em até "
+                f"{PRAZO_DO_ATESTADO_EM_DIAS} dias.")
+        if not arquivo or not arquivo.strip():
+            raise AfastamentoInvalido("Informe o arquivo do atestado.")
+        atestado = Atestado(inicio, dias, arquivo.strip(), hoje)
+        self._atestados.append(atestado)
+        self._registrar_evento(TipoEvento.ATESTADO,
+                               f"Atestado enviado: {atestado}",
+                               por=self.matricula)
+        return atestado
+
+    def _conferir_atestado(self, atestado: Atestado):
+        """Levanta SolicitacaoNaoEncontrada se o atestado não é dele."""
+
+        if atestado not in self._atestados:
+            raise SolicitacaoNaoEncontrada(
+                f"Este atestado não é de {self.nome}.")
+
+    def _afastar(self, tipo: TipoAfastamento, inicio: date, fim: date,
+                 atestado: Atestado | None = None,
+                 por: int | None = None) -> Afastamento:
+        """Cria um afastamento, se ele não se cruzar com outro."""
+
+        self._conferir_ativo()
+        # Criar o objeto já valida as datas (no __post_init__).
+        afastamento = Afastamento(tipo, inicio, fim, atestado, por)
+        self._conferir_datas_livres(inicio, fim)
+        self._afastamentos.append(afastamento)
+        self._registrar_evento(TipoEvento.AFASTAMENTO,
+                               f"Afastamento: {afastamento}", por=por)
+        return afastamento
+
+    def _restaurar_afastamentos(self, atestados: list[Atestado],
+                                afastamentos: list[Afastamento]):
+        """Devolve os atestados e afastamentos gravados. Só o
+        armazenamento usa.
+        """
+
+        self._atestados = list(atestados)
+        self._afastamentos = list(afastamentos)
+
+    def _conferir_datas_livres(self, inicio: date, fim: date):
+        """Levanta AfastamentoInvalido se as datas se cruzam com um
+        afastamento que já existe.
+        """
+
+        for outro in self._afastamentos:
+            if outro.sobrepoe(inicio, fim):
+                raise AfastamentoInvalido(
+                    f"Estas datas se cruzam com o afastamento {outro}.")
+
+    def _decidir_atestado(self, atestado: Atestado, aprovar: bool,
+                          tipo: TipoAfastamento = TipoAfastamento.DOENCA,
+                          motivo: str | None = None,
+                          por: int | None = None) -> Afastamento | None:
+        """Valida (vira afastamento) ou recusa um atestado.
+
+        Na validação, o afastamento é conferido ANTES de o status do
+        atestado mudar: se as datas se cruzarem, nada muda.
+        """
+
+        self._conferir_ativo()
+        self._conferir_atestado(atestado)
+        if not aprovar:
+            atestado.recusar(motivo, por)
+            self._registrar_evento(
+                TipoEvento.ATESTADO,
+                f"Atestado recusado: {atestado}. Motivo: "
+                f"{atestado.motivo_recusa}", por=por)
+            return None
+        self._conferir_datas_livres(atestado.inicio, atestado.fim())
+        atestado.aprovar(por)
+        self._registrar_evento(TipoEvento.ATESTADO,
+                               f"Atestado validado: {atestado}", por=por)
+        return self._afastar(tipo, atestado.inicio, atestado.fim(),
+                             atestado, por)
+
     # ---------------- senha ----------------
     @property
     def tem_senha(self) -> bool:
@@ -220,6 +471,33 @@ class Funcionario(Pessoa):
         self._historico.append(
             EventoHistorico(data or date.today(), tipo, descricao,
                             registrado_por=por))
+
+    def _conferir_solicitacao(self, solicitacao: SolicitacaoFerias):
+        """Levanta SolicitacaoNaoEncontrada se o pedido não é deste
+        funcionário.
+        """
+
+        # 'in' numa lista compara com ==, que nestas classes é 'is'.
+        if solicitacao not in self._ferias.solicitacoes():
+            raise SolicitacaoNaoEncontrada(
+                f"Este pedido de férias não é de {self.nome}.")
+
+    def _decidir_ferias(self, solicitacao: SolicitacaoFerias,
+                        aprovar: bool, motivo: str | None = None,
+                        por: int | None = None):
+        """Aprova ou recusa um pedido. Quem decide confere a permissão.
+        """
+
+        self._conferir_ativo()
+        self._conferir_solicitacao(solicitacao)
+        if aprovar:
+            solicitacao.aprovar(por)
+            descricao = f"Férias aprovadas: {solicitacao}"
+        else:
+            solicitacao.recusar(motivo, por)
+            descricao = (f"Férias recusadas: {solicitacao}. Motivo: "
+                         f"{solicitacao.motivo_recusa}")
+        self._registrar_evento(TipoEvento.FERIAS, descricao, por=por)
 
     def _conferir_ativo(self):
         """Levanta FuncionarioDesligado se ele já saiu da empresa."""
@@ -289,6 +567,14 @@ class Funcionario(Pessoa):
 
         self._conferir_ativo()
         data = data or date.today()
+        # Férias que ainda não começaram deixam de valer.
+        for solicitacao in self._ferias.solicitacoes():
+            if solicitacao.ativa and solicitacao.inicio > data:
+                solicitacao.cancelar(por, hoje=data)
+                self._registrar_evento(
+                    TipoEvento.FERIAS,
+                    f"Férias canceladas pelo desligamento: {solicitacao}",
+                    data, por)
         self._ativo = False
         self._data_desligamento = data
         self._setor.remover(self)

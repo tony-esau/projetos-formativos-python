@@ -1,12 +1,14 @@
 import pytest
 
-from rh.excecoes import (ArquivoInvalido, CargoNaoEncontrado, CpfDuplicado,
-                         CpfInvalido, EmailInvalido, ErroRH,
-                         FaixaSalarialInvalida, FeriasSemSaldo,
-                         FuncionarioDesligado, FuncionarioNaoEncontrado,
-                         MatriculaDuplicada, NomeDuplicado, PapelInvalido,
-                         PeriodoDeFeriasInvalido, SalarioForaDaFaixa,
-                         SenhaIncorreta, SenhaInvalida, SetorNaoEncontrado,
+from rh.excecoes import (AfastamentoInvalido, ArquivoInvalido,
+                         CargoNaoEncontrado, CpfDuplicado, CpfInvalido,
+                         EmailInvalido, ErroRH, FaixaSalarialInvalida,
+                         FeriasSemSaldo, FuncionarioDesligado,
+                         FuncionarioNaoEncontrado, MatriculaDuplicada,
+                         NomeDuplicado, PapelInvalido,
+                         PeriodoDeFeriasInvalido, RegistroDePontoInvalido,
+                         SalarioForaDaFaixa, SenhaIncorreta, SenhaInvalida,
+                         SetorNaoEncontrado, SolicitacaoNaoEncontrada,
                          TelefoneInvalido, TransicaoDeStatusInvalida)
 
 EXCECOES = [CpfInvalido, EmailInvalido, TelefoneInvalido, CpfDuplicado,
@@ -14,8 +16,9 @@ EXCECOES = [CpfInvalido, EmailInvalido, TelefoneInvalido, CpfDuplicado,
             FuncionarioNaoEncontrado, MatriculaDuplicada, NomeDuplicado,
             SetorNaoEncontrado, CargoNaoEncontrado, PapelInvalido,
             SenhaInvalida, SenhaIncorreta, ArquivoInvalido,
-            TransicaoDeStatusInvalida, FeriasSemSaldo,
-            PeriodoDeFeriasInvalido]
+            TransicaoDeStatusInvalida, SolicitacaoNaoEncontrada,
+            FeriasSemSaldo, PeriodoDeFeriasInvalido,
+            RegistroDePontoInvalido, AfastamentoInvalido]
 
 
 @pytest.mark.parametrize("excecao", EXCECOES)

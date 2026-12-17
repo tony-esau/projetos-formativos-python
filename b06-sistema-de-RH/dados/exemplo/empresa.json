@@ -1,5 +1,5 @@
 {
-  "versao": 1,
+  "versao": 6,
   "nome": "Cariri Tecnologia Ltda",
   "setores": [
     {
@@ -65,9 +65,308 @@
         {
           "data": "2019-02-04",
           "tipo": "ADMISSAO",
-          "descricao": "Admissão como Gerente de RH no setor RH, com salário de R$ 9.500,00"
+          "descricao": "Admissão como Gerente de RH no setor RH, com salário de R$ 9.500,00",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": null
         }
-      ]
+      ],
+      "ferias": [],
+      "ponto": {
+        "inicio": "2026-11-23",
+        "registros": [
+          {
+            "quando": "2026-11-23T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-23T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T17:00:00-03:00",
+            "tipo": "SAIDA"
+          }
+        ],
+        "justificativas": {}
+      },
+      "atestados": [],
+      "afastamentos": []
     },
     {
       "classe": "AnalistaRH",
@@ -86,9 +385,308 @@
         {
           "data": "2021-07-12",
           "tipo": "ADMISSAO",
-          "descricao": "Admissão como Analista de RH no setor RH, com salário de R$ 4.200,00"
+          "descricao": "Admissão como Analista de RH no setor RH, com salário de R$ 4.200,00",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": null
         }
-      ]
+      ],
+      "ferias": [],
+      "ponto": {
+        "inicio": "2026-11-23",
+        "registros": [
+          {
+            "quando": "2026-11-23T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-23T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T17:00:00-03:00",
+            "tipo": "SAIDA"
+          }
+        ],
+        "justificativas": {}
+      },
+      "atestados": [],
+      "afastamentos": []
     },
     {
       "classe": "Funcionario",
@@ -107,9 +705,326 @@
         {
           "data": "2022-03-01",
           "tipo": "ADMISSAO",
-          "descricao": "Admissão como Analista financeiro no setor Financeiro, com salário de R$ 4.100,00"
+          "descricao": "Admissão como Analista financeiro no setor Financeiro, com salário de R$ 4.100,00",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 2
+        },
+        {
+          "data": "2026-12-17",
+          "tipo": "FERIAS",
+          "descricao": "Férias pedidas: 25/01/2027 a 08/02/2027 (15 dias) · Pendente",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 3
         }
-      ]
+      ],
+      "ferias": [
+        {
+          "periodo": "2022-03-01",
+          "inicio": "2027-01-25",
+          "dias": 15,
+          "data_pedido": "2026-12-17",
+          "status": "PENDENTE",
+          "motivo_recusa": null,
+          "decidido_por": null,
+          "decidido_em": null
+        }
+      ],
+      "ponto": {
+        "inicio": "2026-11-23",
+        "registros": [
+          {
+            "quando": "2026-11-23T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-23T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T16:30:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T16:30:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T16:30:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T17:00:00-03:00",
+            "tipo": "SAIDA"
+          }
+        ],
+        "justificativas": {}
+      },
+      "atestados": [],
+      "afastamentos": []
     },
     {
       "classe": "Gestor",
@@ -128,14 +1043,315 @@
         {
           "data": "2020-09-14",
           "tipo": "ADMISSAO",
-          "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 7.800,00"
+          "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 7.800,00",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 2
         },
         {
-          "data": "2026-12-16",
+          "data": "2026-12-17",
           "tipo": "PROMOCAO",
-          "descricao": "Promoção a gestor(a) do setor TI"
+          "descricao": "Promoção a gestor(a) do setor TI",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 1
         }
       ],
+      "ferias": [],
+      "ponto": {
+        "inicio": "2026-11-23",
+        "registros": [
+          {
+            "quando": "2026-11-23T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-23T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T17:00:00-03:00",
+            "tipo": "SAIDA"
+          }
+        ],
+        "justificativas": {}
+      },
+      "atestados": [],
+      "afastamentos": [],
       "setor_gerido": "TI"
     },
     {
@@ -155,9 +1371,319 @@
         {
           "data": "2023-01-09",
           "tipo": "ADMISSAO",
-          "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 5.200,00"
+          "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 5.200,00",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 2
+        },
+        {
+          "data": "2026-12-17",
+          "tipo": "FERIAS",
+          "descricao": "Férias pedidas: 18/01/2027 a 06/02/2027 (20 dias) · Pendente",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 5
+        },
+        {
+          "data": "2026-12-17",
+          "tipo": "PONTO",
+          "descricao": "Falta de 25/11/2026 justificada: Consulta médica com declaração",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 4
         }
-      ]
+      ],
+      "ferias": [
+        {
+          "periodo": "2023-01-09",
+          "inicio": "2027-01-18",
+          "dias": 20,
+          "data_pedido": "2026-12-17",
+          "status": "PENDENTE",
+          "motivo_recusa": null,
+          "decidido_por": null,
+          "decidido_em": null
+        }
+      ],
+      "ponto": {
+        "inicio": "2026-11-23",
+        "registros": [
+          {
+            "quando": "2026-11-23T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-23T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T17:00:00-03:00",
+            "tipo": "SAIDA"
+          }
+        ],
+        "justificativas": {
+          "2026-11-25": "Consulta médica com declaração"
+        }
+      },
+      "atestados": [],
+      "afastamentos": []
     },
     {
       "classe": "Funcionario",
@@ -176,9 +1702,333 @@
         {
           "data": "2024-05-20",
           "tipo": "ADMISSAO",
-          "descricao": "Admissão como Vendedor no setor Vendas, com salário de R$ 2.600,00"
+          "descricao": "Admissão como Vendedor no setor Vendas, com salário de R$ 2.600,00",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 2
+        },
+        {
+          "data": "2026-12-17",
+          "tipo": "FERIAS",
+          "descricao": "Férias pedidas: 15/02/2027 a 16/03/2027 (30 dias) · Pendente",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 6
+        },
+        {
+          "data": "2026-12-17",
+          "tipo": "FERIAS",
+          "descricao": "Férias aprovadas: 15/02/2027 a 16/03/2027 (30 dias) · Aprovada",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 1
         }
-      ]
+      ],
+      "ferias": [
+        {
+          "periodo": "2024-05-20",
+          "inicio": "2027-02-15",
+          "dias": 30,
+          "data_pedido": "2026-12-17",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": "2026-12-17T08:29:59-03:00"
+        }
+      ],
+      "ponto": {
+        "inicio": "2026-11-23",
+        "registros": [
+          {
+            "quando": "2026-11-23T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-23T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-30T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-30T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T17:00:00-03:00",
+            "tipo": "SAIDA"
+          }
+        ],
+        "justificativas": {}
+      },
+      "atestados": [],
+      "afastamentos": []
     },
     {
       "classe": "Funcionario",
@@ -197,19 +2047,33 @@
         {
           "data": "2022-11-03",
           "tipo": "ADMISSAO",
-          "descricao": "Admissão como Vendedor no setor Vendas, com salário de R$ 2.200,00"
+          "descricao": "Admissão como Vendedor no setor Vendas, com salário de R$ 2.200,00",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 2
         },
         {
-          "data": "2026-12-16",
+          "data": "2026-12-17",
           "tipo": "REAJUSTE",
-          "descricao": "Salário de R$ 2.200,00 para R$ 2.450,00"
+          "descricao": "Salário de R$ 2.200,00 para R$ 2.450,00",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 2
         },
         {
           "data": "2026-06-30",
           "tipo": "DESLIGAMENTO",
-          "descricao": "Desligamento do setor Vendas"
+          "descricao": "Desligamento do setor Vendas",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 2
         }
-      ]
+      ],
+      "ferias": [],
+      "ponto": {
+        "inicio": "2026-12-17",
+        "registros": [],
+        "justificativas": {}
+      },
+      "atestados": [],
+      "afastamentos": []
     },
     {
       "classe": "Funcionario",
@@ -228,9 +2092,347 @@
         {
           "data": "2025-02-17",
           "tipo": "ADMISSAO",
-          "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 4.500,00"
+          "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 4.500,00",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 2
+        },
+        {
+          "data": "2026-12-17",
+          "tipo": "ATESTADO",
+          "descricao": "Atestado enviado: 30/11/2026 a 30/11/2026 (1 dia(s)) · Pendente",
+          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_por": 8
         }
-      ]
+      ],
+      "ferias": [],
+      "ponto": {
+        "inicio": "2026-11-23",
+        "registros": [
+          {
+            "quando": "2026-11-23T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-23T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-23T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-24T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-24T18:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-25T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-25T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-26T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-26T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-11-27T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-11-27T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-01T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-01T18:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-02T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-02T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-03T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-03T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-04T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-04T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-07T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-07T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-08T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-08T18:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-09T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-09T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-10T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-10T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-11T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-11T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-14T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-14T17:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-15T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-15T18:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T08:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T12:00:00-03:00",
+            "tipo": "SAIDA"
+          },
+          {
+            "quando": "2026-12-16T13:00:00-03:00",
+            "tipo": "ENTRADA"
+          },
+          {
+            "quando": "2026-12-16T17:00:00-03:00",
+            "tipo": "SAIDA"
+          }
+        ],
+        "justificativas": {}
+      },
+      "atestados": [
+        {
+          "inicio": "2026-11-30",
+          "dias": 1,
+          "arquivo": "atestado_helena.pdf",
+          "data_envio": "2026-12-17",
+          "status": "PENDENTE",
+          "motivo_recusa": null,
+          "decidido_por": null,
+          "decidido_em": null
+        }
+      ],
+      "afastamentos": []
+    }
+  ],
+  "registro": [
+    {
+      "data": "2026-12-17",
+      "tipo": "CADASTRO_DE_CARGO",
+      "descricao": "Cargo Analista financeiro cadastrado, com faixa de R$ 3.000,00 a R$ 5.500,00",
+      "registrado_em": "2026-12-17T08:29:59-03:00",
+      "registrado_por": 1
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "CADASTRO_DE_CARGO",
+      "descricao": "Cargo Desenvolvedor cadastrado, com faixa de R$ 4.000,00 a R$ 9.000,00",
+      "registrado_em": "2026-12-17T08:29:59-03:00",
+      "registrado_por": 1
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "CADASTRO_DE_CARGO",
+      "descricao": "Cargo Vendedor cadastrado, com faixa de R$ 1.800,00 a R$ 3.500,00",
+      "registrado_em": "2026-12-17T08:29:59-03:00",
+      "registrado_por": 1
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "CADASTRO_DE_CARGO",
+      "descricao": "Cargo Coordenador cadastrado, com faixa de R$ 6.000,00 a R$ 10.000,00",
+      "registrado_em": "2026-12-17T08:29:59-03:00",
+      "registrado_por": 1
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "GESTAO_DE_SETOR",
+      "descricao": "Ana Souza passou a gerenciar o setor TI (promoção)",
+      "registrado_em": "2026-12-17T08:29:59-03:00",
+      "registrado_por": 1
     }
   ]
 }

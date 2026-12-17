@@ -6,7 +6,7 @@ from datetime import date, timedelta
 
 from rh.datas import somar_anos
 from rh.excecoes import FeriasSemSaldo, PeriodoDeFeriasInvalido
-from rh.ferias.periodo_aquisitivo import PeriodoAquisitivo
+from rh.ferias.periodo_aquisitivo import ContadorDeFaltas, PeriodoAquisitivo
 from rh.ferias.solicitacao_ferias import SolicitacaoFerias
 from rh.solicitacao import StatusSolicitacao
 
@@ -24,10 +24,12 @@ class ControleFerias:
     passa: só um período completo dá direito a férias.
     """
 
-    def __init__(self, data_admissao: date):
+    def __init__(self, data_admissao: date,
+                 contar_faltas: ContadorDeFaltas | None = None):
         """Começa sem períodos: ninguém tem férias no primeiro ano."""
 
         self._admissao = data_admissao
+        self._contar_faltas = contar_faltas
         self._periodos: list[PeriodoAquisitivo] = []
 
     def atualizar_periodos(self, hoje: date):
@@ -38,7 +40,8 @@ class ControleFerias:
             # Um período está completo quando o seguinte já começou.
             if somar_anos(inicio, 1) > hoje:
                 return
-            self._periodos.append(PeriodoAquisitivo(inicio))
+            self._periodos.append(
+                PeriodoAquisitivo(inicio, self._contar_faltas))
 
     def periodos(self) -> list[PeriodoAquisitivo]:
         """Uma cópia dos períodos, do mais antigo ao mais novo."""
@@ -107,6 +110,34 @@ class ControleFerias:
         return any(s.inclui(dia)
                    and s.status is StatusSolicitacao.APROVADA
                    for s in self.solicitacoes())
+
+    def _trocar_contador(self, contar_faltas: ContadorDeFaltas):
+        """Passa a contar as faltas com outra função, nos períodos
+        existentes e nos futuros. Usado na promoção, quando o objeto do
+        funcionário é trocado.
+        """
+
+        self._contar_faltas = contar_faltas
+        for periodo in self._periodos:
+            periodo._contar_faltas = contar_faltas
+
+    def _restaurar(self, periodo_inicio: date, inicio: date, dias: int,
+                   data_pedido: date) -> SolicitacaoFerias:
+        """Recria um pedido gravado, sem conferir as regras de novo.
+
+        Só o armazenamento usa: um pedido antigo pode ter começado no
+        passado, e isso já foi conferido quando ele foi feito.
+        """
+
+        self.atualizar_periodos(max(date.today(), data_pedido))
+        periodo = next((p for p in self._periodos
+                        if p.inicio == periodo_inicio), None)
+        if periodo is None:
+            raise ValueError(f"Período aquisitivo inexistente: "
+                             f"{periodo_inicio}")
+        solicitacao = SolicitacaoFerias(periodo, inicio, dias, data_pedido)
+        periodo._adicionar(solicitacao)
+        return solicitacao
 
     def _conferir_datas(self, inicio: date, dias: int, hoje: date):
         """Confere as datas do pedido, antes de olhar o saldo."""

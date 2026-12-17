@@ -1,8 +1,10 @@
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
 
-from rh.formatacao import formatar_cpf, formatar_moeda
+from rh.formatacao import (formatar_cpf, formatar_dia, formatar_horas,
+                           formatar_moeda)
 
 
 def test_formatar_cpf():
@@ -15,3 +17,20 @@ def test_formatar_cpf():
 ])
 def test_formatar_moeda(valor, esperado):
     assert formatar_moeda(Decimal(valor)) == esperado
+
+
+@pytest.mark.parametrize("duracao, sinal, texto", [
+    (timedelta(hours=3, minutes=20), False, "3h20"),
+    (timedelta(hours=3, minutes=20), True, "+3h20"),
+    (timedelta(minutes=-45), True, "-0h45"),
+    (timedelta(), True, "+0h00"),
+    (timedelta(hours=26, minutes=5), False, "26h05"),
+])
+def test_formatar_horas(duracao, sinal, texto):
+    assert formatar_horas(duracao, sinal) == texto
+
+
+def test_formatar_dia():
+    assert formatar_dia(date(2026, 12, 15)) == "ter 15/12"
+    assert formatar_dia(date(2026, 12, 19), com_ano=True) == \
+        "sáb 19/12/2026"

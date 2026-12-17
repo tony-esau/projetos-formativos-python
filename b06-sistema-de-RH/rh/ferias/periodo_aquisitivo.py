@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
@@ -16,6 +17,9 @@ MAXIMO_DE_PARTES = 3
 MINIMO_POR_PARTE = 5
 MINIMO_DA_MAIOR_PARTE = 14
 
+# Uma função que conta as faltas sem justificativa entre dois dias.
+ContadorDeFaltas = Callable[[date, date], int]
+
 # Faltas sem justificativa no período → dias de férias (CLT, art. 130).
 # Cada par é (até quantas faltas, quantos dias).
 TABELA_DE_FALTAS = [(5, 30), (14, 24), (23, 18), (32, 12)]
@@ -29,12 +33,17 @@ class PeriodoAquisitivo:
     vencido: a pessoa ainda tem direito, mas a empresa paga em dobro.
     """
 
-    def __init__(self, inicio: date, dias_direito: int = DIAS_POR_PERIODO):
-        """Cria o período de 12 meses que começa em inicio."""
+    def __init__(self, inicio: date,
+                 contar_faltas: ContadorDeFaltas | None = None):
+        """Cria o período de 12 meses que começa em inicio.
+
+        contar_faltas é uma função que o funcionário entrega para o
+        período saber quantas faltas houve nele. Sem ela, não há faltas.
+        """
 
         self._inicio = inicio
         self._fim = somar_anos(inicio, 1) - timedelta(days=1)
-        self._dias_direito = dias_direito
+        self._contar_faltas = contar_faltas
         self._solicitacoes: list[SolicitacaoFerias] = []
 
     @staticmethod
@@ -58,11 +67,22 @@ class PeriodoAquisitivo:
 
         return self._fim
 
+    def faltas(self) -> int:
+        """As faltas sem justificativa dentro do período."""
+
+        if self._contar_faltas is None:
+            return 0
+        return self._contar_faltas(self._inicio, self._fim)
+
     @property
     def dias_direito(self) -> int:
-        """Quantos dias de férias o período dá."""
+        """Quantos dias de férias o período dá, conforme as faltas.
 
-        return self._dias_direito
+        É calculado na hora: se uma falta for justificada depois, os
+        dias voltam sozinhos.
+        """
+
+        return self.dias_de_direito(self.faltas())
 
     def limite_para_gozo(self) -> date:
         """O último dia para as férias deste período terminarem."""
@@ -87,7 +107,7 @@ class PeriodoAquisitivo:
     def dias_disponiveis(self) -> int:
         """Dias que ainda podem ser pedidos."""
 
-        return self._dias_direito - self.dias_usados()
+        return self.dias_direito - self.dias_usados()
 
     def conferir_divisao(self, dias: int):
         """Confere se mais uma parte de dias respeita a divisão da CLT.
@@ -97,7 +117,7 @@ class PeriodoAquisitivo:
         """
 
         partes = [s.dias for s in self._solicitacoes if s.ativa] + [dias]
-        restante = self._dias_direito - sum(partes)
+        restante = self.dias_direito - sum(partes)
         cabe_outra = len(partes) < MAXIMO_DE_PARTES
 
         if dias < MINIMO_POR_PARTE:
@@ -128,5 +148,5 @@ class PeriodoAquisitivo:
         """'10/03/2024 a 09/03/2025 (30 dias, 30 disponíveis)'."""
 
         return (f"{self._inicio:%d/%m/%Y} a {self._fim:%d/%m/%Y} "
-                f"({self._dias_direito} dias, {self.dias_disponiveis()} "
+                f"({self.dias_direito} dias, {self.dias_disponiveis()} "
                 f"disponíveis)")

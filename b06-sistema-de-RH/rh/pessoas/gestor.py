@@ -4,8 +4,11 @@ from __future__ import annotations
 
 from datetime import date
 
+from rh.excecoes import PapelInvalido
+from rh.ferias.solicitacao_ferias import SolicitacaoFerias
 from rh.organizacao.setor import Setor
 from rh.pessoas.funcionario import Funcionario
+from rh.solicitacao import StatusSolicitacao
 
 
 class Gestor(Funcionario):
@@ -43,8 +46,16 @@ class Gestor(Funcionario):
                      funcionario.telefone)
         # O __init__ já colocou o gestor no setor; agora sai o antigo.
         funcionario.setor.remover(funcionario)
-        # O histórico continua o mesmo, e não começa do zero.
+        # O histórico, a senha e as férias continuam os mesmos: o objeto
+        # é novo, mas a pessoa é a mesma.
         gestor._historico = funcionario.historico()
+        gestor._senha = funcionario._senha
+        gestor._ferias = funcionario._ferias
+        gestor._ponto = funcionario._ponto
+        gestor._atestados = funcionario._atestados
+        gestor._afastamentos = funcionario._afastamentos
+        # As faltas passam a ser contadas pelo objeto novo.
+        gestor._ferias._trocar_contador(gestor._contar_faltas)
         return gestor
 
     @property
@@ -65,6 +76,48 @@ class Gestor(Funcionario):
             return []
         return [f for f in self._setor_gerido.funcionarios()
                 if f is not self]
+
+    def ferias_pendentes(self) -> list[tuple[Funcionario,
+                                             SolicitacaoFerias]]:
+        """Os pedidos de férias da equipe que esperam decisão.
+
+        Cada item é um par (funcionário, pedido): uma tupla.
+        """
+
+        return [(f, s) for f in self.consultar_equipe()
+                for s in f.solicitacoes_ferias()
+                if s.status is StatusSolicitacao.PENDENTE]
+
+    def aprovar_ferias(self, funcionario: Funcionario,
+                       solicitacao: SolicitacaoFerias):
+        """Aprova as férias de alguém da equipe."""
+
+        self._conferir_equipe(funcionario)
+        funcionario._decidir_ferias(solicitacao, True, por=self.matricula)
+
+    def recusar_ferias(self, funcionario: Funcionario,
+                       solicitacao: SolicitacaoFerias, motivo: str):
+        """Recusa as férias de alguém da equipe, com o motivo."""
+
+        self._conferir_equipe(funcionario)
+        funcionario._decidir_ferias(solicitacao, False, motivo,
+                                    por=self.matricula)
+
+    def justificar_falta(self, funcionario: Funcionario, dia: date,
+                         motivo: str):
+        """Justifica a falta de alguém da equipe (atestado, por exemplo).
+        """
+
+        self._conferir_equipe(funcionario)
+        funcionario._justificar_falta(dia, motivo, por=self.matricula)
+
+    def _conferir_equipe(self, funcionario: Funcionario):
+        """Levanta PapelInvalido se a pessoa não é da equipe dele."""
+
+        self._conferir_ativo()
+        if funcionario not in self.consultar_equipe():
+            raise PapelInvalido(
+                f"{funcionario.nome} não é da equipe de {self.nome}.")
 
     def _assumir(self, setor: Setor):
         """Passa a gerenciar o setor, atualizando os dois lados."""
