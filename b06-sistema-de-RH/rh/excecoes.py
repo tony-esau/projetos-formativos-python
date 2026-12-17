@@ -108,3 +108,47 @@ class FolhaJaAprovada(ErroRH):
 
 class CompetenciaInvalida(ErroRH):
     """O mês pedido para a folha não existe ou ainda não pode ser usado."""
+
+
+class BeneficioInvalido(ErroRH):
+    """O benefício não vale para esse funcionário ou tem valores errados."""
+
+
+class ReajusteInvalido(ErroRH):
+    """O pedido de reajuste não pode ser feito ou aplicado."""
+
+
+class PeriodoInvalido(ErroRH):
+    """O período pedido para um relatório termina antes de começar."""
+
+
+class AvaliacaoInvalida(ErroRH):
+    """A avaliação não segue as regras (nota, comentário, prazo)."""
+
+
+class MetaInvalida(ErroRH):
+    """A meta não tem descrição ou o prazo não faz sentido."""
+
+
+class TreinamentoInvalido(ErroRH):
+    """O treinamento tem nome, carga horária ou data errados."""
+
+
+class VagaNaoEncontrada(ErroRH):
+    """Não há vaga com esse código."""
+
+
+class VagaFechada(ErroRH):
+    """A vaga não está aberta para receber candidaturas."""
+
+
+class CandidaturaDuplicada(ErroRH):
+    """A pessoa já se candidatou a essa vaga."""
+
+
+class CandidaturaInvalida(ErroRH):
+    """A candidatura ou o candidato não seguem as regras da vaga."""
+
+
+class CandidatoNaoAprovado(ErroRH):
+    """Só quem foi aprovado no processo seletivo pode ser contratado."""

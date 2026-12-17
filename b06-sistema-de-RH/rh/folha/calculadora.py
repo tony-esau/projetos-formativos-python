@@ -22,7 +22,8 @@ class CalculadoraFolha:
     Os passos de cada holerite:
     1. o valor do mês, proporcional se a pessoa entrou ou saiu no meio;
     2. o desconto das faltas sem justificativa (se o vínculo desconta);
-    3. os tributos do vínculo, sobre o que sobrou.
+    3. os tributos do vínculo, sobre o que sobrou;
+    4. a parte do funcionário nos benefícios, que não muda os tributos.
     """
 
     def __init__(self, tabelas: TabelasFiscais):
@@ -70,6 +71,8 @@ class CalculadoraFolha:
                     for i in itens), Decimal("0"))
         itens += vinculo.descontos(base, self._tabelas,
                                    funcionario.dependentes_ir)
+        for beneficio in funcionario.beneficios():
+            itens += beneficio.descontos(funcionario.salario)
         for item in itens:
             holerite.adicionar(item)
         return holerite

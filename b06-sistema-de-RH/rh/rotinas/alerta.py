@@ -16,6 +16,20 @@ class TipoAlerta(Enum):
     ATESTADO_PENDENTE = "Atestado pendente"
     FERIAS_A_VENCER = "Férias a vencer"
     FALTAS = "Faltas sem justificativa"
+    META_ATRASADA = "Meta atrasada"
+    VAGA_SOLICITADA = "Vaga esperando o RH"
+    # Avisos pessoais: novidades que só a própria pessoa vê.
+    NOVA_META = "Meta nova"
+    META_CONCLUIDA = "Meta concluída"
+    NOVA_AVALIACAO = "Avaliação recebida"
+    CANDIDATURA = "Candidatura"
+
+
+# Os tipos que são novidade para a própria pessoa, e não pendência para
+# o RH ou para o gestor resolver. Um frozenset é um conjunto que não
+# muda: serve bem para uma constante.
+PESSOAIS = frozenset({TipoAlerta.NOVA_META, TipoAlerta.META_CONCLUIDA,
+                      TipoAlerta.NOVA_AVALIACAO, TipoAlerta.CANDIDATURA})
 
 
 @dataclass(frozen=True)

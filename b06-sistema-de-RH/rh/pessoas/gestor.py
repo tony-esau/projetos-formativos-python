@@ -4,18 +4,28 @@ from __future__ import annotations
 
 from datetime import date
 
+from typing import TYPE_CHECKING
+
 from rh.excecoes import PapelInvalido
 from rh.ferias.solicitacao_ferias import SolicitacaoFerias
+from rh.organizacao.cargo import Cargo
 from rh.organizacao.setor import Setor
 from rh.pessoas.funcionario import Funcionario
+from rh.pessoas.evento_historico import TipoEvento
+from rh.pessoas.lider import Lider
+from rh.recrutamento.vaga import Vaga
 from rh.solicitacao import StatusSolicitacao
 
+if TYPE_CHECKING:
+    from rh.organizacao.empresa import Empresa
 
-class Gestor(Funcionario):
+
+class Gestor(Funcionario, Lider):
     """Um funcionário que gerencia um setor e vê a equipe dele.
 
     Herda tudo do Funcionario e acrescenta o setor gerido. O setor em
     que ele está lotado e o setor que ele gerencia podem ser diferentes.
+    De Lider, herda avaliar, definir_meta e concluir_meta.
     """
 
     def __init__(self, *args, **kwargs):
@@ -54,8 +64,12 @@ class Gestor(Funcionario):
         gestor._ponto = funcionario._ponto
         gestor._vinculo = funcionario._vinculo
         gestor._dependentes_ir = funcionario._dependentes_ir
+        gestor._beneficios = funcionario._beneficios
         gestor._atestados = funcionario._atestados
         gestor._afastamentos = funcionario._afastamentos
+        gestor._avaliacoes = funcionario._avaliacoes
+        gestor._metas = funcionario._metas
+        gestor._treinamentos = funcionario._treinamentos
         # As faltas passam a ser contadas pelo objeto novo.
         gestor._ferias._trocar_contador(gestor._contar_faltas)
         return gestor
@@ -112,6 +126,38 @@ class Gestor(Funcionario):
 
         self._conferir_equipe(funcionario)
         funcionario._justificar_falta(dia, motivo, por=self.matricula)
+
+    def solicitar_vaga(self, empresa: Empresa, cargo: Cargo,
+                       descricao: str, interna: bool = False,
+                       hoje: date | None = None) -> Vaga:
+        """Pede ao RH uma vaga para o setor que gerencia.
+
+        O gestor não guarda a empresa, então ela vem como parâmetro:
+        o pedido é feito à empresa, que dá o código da vaga.
+        """
+
+        empresa.conferir_funcionario(self)
+        self._conferir_ativo()
+        if self._setor_gerido is None:
+            raise PapelInvalido("Você ainda não gerencia nenhum setor.")
+        empresa.conferir_cargo(cargo)
+        vaga = Vaga(empresa.proximo_codigo_de_vaga(), cargo,
+                    self._setor_gerido, descricao, interna,
+                    hoje or date.today(), self.matricula)
+        empresa.adicionar_vaga(vaga)
+        empresa.registrar_evento(TipoEvento.VAGA,
+                                 f"Vaga pedida: {vaga}", self.matricula)
+        return vaga
+
+    def liderados(self) -> list[Funcionario]:
+        """Quem ele avalia: a equipe do setor gerido."""
+
+        return self.consultar_equipe()
+
+    def _conferir_liderado(self, funcionario: Funcionario):
+        """Para o Lider: só a equipe dele."""
+
+        self._conferir_equipe(funcionario)
 
     def _conferir_equipe(self, funcionario: Funcionario):
         """Levanta PapelInvalido se a pessoa não é da equipe dele."""

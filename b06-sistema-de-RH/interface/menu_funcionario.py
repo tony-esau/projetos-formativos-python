@@ -15,6 +15,9 @@ from interface.menu_afastamentos import (enviar_atestado,
                                          mostrar_afastamentos,
                                          resumo_afastamentos)
 from interface.menu_avisos import mostrar_avisos, texto_da_opcao
+from interface.menu_beneficios import mostrar_beneficios, resumo_beneficios
+from interface.menu_desempenho import mostrar_desempenho, opcoes_de_lider
+from interface.menu_recrutamento import opcoes_de_gestor, opcoes_de_vagas
 from interface.menu_ferias import (cancelar_ferias, decidir_ferias,
                                    mostrar_ferias, pedir_ferias,
                                    resumo_ferias)
@@ -59,6 +62,7 @@ def mostrar_ficha(funcionario: Funcionario, empresa: Empresa | None = None):
     print(resumo_ferias(funcionario))
     print(resumo_ponto(funcionario))
     print(resumo_afastamentos(funcionario))
+    print(resumo_beneficios(funcionario))
     tela.secao("Histórico")
     mostrar_eventos(funcionario.historico(), empresa)
 
@@ -101,9 +105,26 @@ def mostrar_equipe(gestor: Gestor):
     tela.tabela([("Matr.", 5), ("Nome", 26), ("Cargo", 22)], linhas)
 
 
+def menu_equipe(gestor: Gestor, empresa: Empresa | None = None,
+                salvar: Callable[[], None] | None = None):
+    """O submenu do gestor: a equipe, as férias, as faltas e o
+    desempenho dela."""
+
+    rodar_menu("Minha equipe", [
+        Opcao("Ver minha equipe", lambda: mostrar_equipe(gestor)),
+        Opcao("Decidir férias da equipe", lambda: decidir_ferias(gestor)),
+        Opcao("Justificar falta da equipe",
+              lambda: justificar_falta(gestor)),
+        *opcoes_de_lider(gestor, empresa),
+        *(opcoes_de_gestor(empresa, gestor) if empresa else []),
+    ], depois=salvar)
+
+
 def opcoes_do_funcionario(usuario: Funcionario, avisos: list | None = None,
-                          empresa: Empresa | None = None) -> list[Opcao]:
-    """As opções do menu pessoal. O gestor ganha uma a mais.
+                          empresa: Empresa | None = None,
+                          salvar: Callable[[], None] | None = None
+                          ) -> list[Opcao]:
+    """As opções do menu pessoal. O gestor ganha o submenu da equipe.
 
     lambda cria uma função pequena, sem nome. Aqui ela guarda o usuário
     para a função ser chamada depois, sem argumentos, pelo rodar_menu.
@@ -116,6 +137,7 @@ def opcoes_do_funcionario(usuario: Funcionario, avisos: list | None = None,
         Opcao("Ver meus dados", lambda: mostrar_ficha(usuario)),
         Opcao("Estimar meu salário líquido",
               lambda: simular_liquido(usuario)),
+        Opcao("Meus benefícios", lambda: mostrar_beneficios(usuario)),
         Opcao("Atualizar e-mail e telefone",
               lambda: atualizar_contato(usuario)),
         Opcao("Trocar senha", lambda: trocar_senha(usuario)),
@@ -126,21 +148,28 @@ def opcoes_do_funcionario(usuario: Funcionario, avisos: list | None = None,
         Opcao("Enviar atestado", lambda: enviar_atestado(usuario)),
         Opcao("Meus atestados e afastamentos",
               lambda: mostrar_afastamentos(usuario)),
+        Opcao("Meu desempenho",
+              lambda: mostrar_desempenho(usuario, empresa)),
     ]
     if empresa is not None:
         opcoes.insert(3, Opcao("Meus holerites",
                                lambda: meus_holerites(empresa, usuario)))
+        # Com a empresa, o desempenho vira um submenu junto das vagas.
+        opcoes[-1] = Opcao(
+            "Desempenho e vagas",
+            lambda: rodar_menu("Desempenho e vagas", [
+                Opcao("Meu desempenho",
+                      lambda: mostrar_desempenho(usuario, empresa)),
+                *opcoes_de_vagas(empresa, usuario)], depois=salvar),
+            submenu=True)
     # O RH mostra os avisos no menu principal; aqui, só se vierem.
     if avisos is not None:
         opcoes.insert(0, Opcao(texto_da_opcao(avisos),
                                lambda: mostrar_avisos(avisos)))
     if isinstance(usuario, Gestor):
-        opcoes.append(Opcao("Ver minha equipe",
-                            lambda: mostrar_equipe(usuario)))
-        opcoes.append(Opcao("Decidir férias da equipe",
-                            lambda: decidir_ferias(usuario)))
-        opcoes.append(Opcao("Justificar falta da equipe",
-                            lambda: justificar_falta(usuario)))
+        opcoes.append(Opcao("Minha equipe",
+                            lambda: menu_equipe(usuario, empresa, salvar),
+                            submenu=True))
     return opcoes
 
 
@@ -150,5 +179,6 @@ def menu_funcionario(usuario: Funcionario, salvar: Callable[[], None],
     """O menu pessoal de qualquer funcionário."""
 
     rodar_menu(f"{usuario.nome} · {usuario.papel()}",
-               opcoes_do_funcionario(usuario, avisos or [], empresa),
+               opcoes_do_funcionario(usuario, avisos or [], empresa,
+                                     salvar),
                "Sair", salvar)

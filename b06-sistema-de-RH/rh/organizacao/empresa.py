@@ -7,15 +7,20 @@ from typing import TYPE_CHECKING
 
 from rh.excecoes import (CargoNaoEncontrado, CpfDuplicado,
                          FuncionarioNaoEncontrado, MatriculaDuplicada,
-                         NomeDuplicado, SetorNaoEncontrado)
+                         NomeDuplicado, SetorNaoEncontrado,
+                         VagaNaoEncontrada)
 from rh.folha.folha_pagamento import StatusFolha
 from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
+from rh.solicitacao import StatusSolicitacao
 from rh.validacao import validar_cpf
 
 if TYPE_CHECKING:
     from rh.folha.competencia import Competencia
     from rh.folha.folha_pagamento import FolhaDePagamento
     from rh.folha.holerite import Holerite
+    from rh.folha.reajuste import SolicitacaoReajuste
+    from rh.pessoas.candidato import Candidato
+    from rh.recrutamento.vaga import StatusVaga, Vaga
     from rh.organizacao.cargo import Cargo
     from rh.organizacao.setor import Setor
     from rh.pessoas.funcionario import Funcionario
@@ -41,6 +46,11 @@ class Empresa:
         self._registro: list[EventoHistorico] = []
         # As folhas de pagamento, uma por competência.
         self._folhas: dict[Competencia, FolhaDePagamento] = {}
+        self._reajustes: list[SolicitacaoReajuste] = []
+        # O recrutamento: as vagas pelo código e os candidatos de fora
+        # pelo CPF.
+        self._vagas: dict[int, Vaga] = {}
+        self._candidatos: dict[str, Candidato] = {}
 
     @staticmethod
     def _chave(nome: str) -> str:
@@ -201,6 +211,12 @@ class Empresa:
         if novo.matricula != antigo.matricula:
             raise ValueError("O substituto precisa ter a mesma matrícula")
         self._funcionarios[novo.matricula] = novo
+        # As candidaturas internas passam a apontar para o objeto novo:
+        # a pessoa é a mesma.
+        for vaga in self._vagas.values():
+            for candidatura in vaga.candidaturas():
+                if candidatura.candidato is antigo:
+                    candidatura._candidato = novo
 
     # ---------------- folhas de pagamento ----------------
     def guardar_folha(self, folha: FolhaDePagamento):
@@ -240,6 +256,71 @@ class Empresa:
             if holerite is not None:
                 holerites.append(holerite)
         return holerites
+
+    # ---------------- pedidos de reajuste ----------------
+    def adicionar_reajuste(self, pedido: SolicitacaoReajuste):
+        """Guarda um pedido de reajuste."""
+
+        self._reajustes.append(pedido)
+
+    def reajustes(self) -> list[SolicitacaoReajuste]:
+        """Todos os pedidos, do mais antigo ao mais novo."""
+
+        return list(self._reajustes)
+
+    def reajustes_pendentes(self) -> list[SolicitacaoReajuste]:
+        """Os pedidos que esperam a gerência."""
+
+        return [r for r in self._reajustes
+                if r.status is StatusSolicitacao.PENDENTE]
+
+    # ---------------- vagas e candidatos ----------------
+    def proximo_codigo_de_vaga(self) -> int:
+        """O código livre seguinte."""
+
+        return max(self._vagas, default=0) + 1
+
+    def adicionar_vaga(self, vaga: Vaga):
+        """Guarda uma vaga. O cargo e o setor precisam ser daqui."""
+
+        if vaga.codigo in self._vagas:
+            raise ValueError(f"Já existe a vaga {vaga.codigo}")
+        self.conferir_cargo(vaga.cargo)
+        self.conferir_setor(vaga.setor)
+        self._vagas[vaga.codigo] = vaga
+
+    def vagas(self, status: StatusVaga | None = None) -> list[Vaga]:
+        """As vagas pelo código; só as de um status, se pedido."""
+
+        return [self._vagas[c] for c in sorted(self._vagas)
+                if status is None or self._vagas[c].status is status]
+
+    def buscar_vaga(self, codigo: int) -> Vaga:
+        """A vaga com esse código, ou VagaNaoEncontrada."""
+
+        try:
+            return self._vagas[codigo]
+        except KeyError:
+            raise VagaNaoEncontrada(
+                f"Nenhuma vaga tem o código {codigo}") from None
+
+    def adicionar_candidato(self, candidato: Candidato):
+        """Guarda um candidato de fora. O CPF não pode se repetir."""
+
+        if candidato.cpf in self._candidatos:
+            raise CpfDuplicado(
+                f"Já há um candidato com o CPF de {candidato.nome}")
+        self._candidatos[candidato.cpf] = candidato
+
+    def candidatos(self) -> list[Candidato]:
+        """Os candidatos de fora, pela ordem do nome."""
+
+        return sorted(self._candidatos.values(), key=lambda c: c.nome)
+
+    def buscar_candidato(self, cpf: str) -> Candidato | None:
+        """O candidato com esse CPF, ou None."""
+
+        return self._candidatos.get(validar_cpf(cpf))
 
     # ---------------- registro de mudanças ----------------
     def registrar_evento(self, tipo: TipoEvento, descricao: str,

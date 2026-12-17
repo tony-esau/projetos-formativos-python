@@ -167,3 +167,94 @@ def test_quem_ve_o_que(empresa, davi, antiga, novata):
 def test_alerta_em_texto():
     alerta = Alerta(TipoAlerta.FALTAS, 3, "Bruno: 1 falta(s)")
     assert str(alerta) == "[Faltas sem justificativa] Bruno: 1 falta(s)"
+
+
+def test_meta_atrasada(empresa, davi, antiga):
+    gerente = GerenteRH(empresa, "Carla Lima", "111.444.777-35", 9,
+                        empresa.buscar_cargo("Analista"),
+                        empresa.buscar_setor("RH"), Decimal("7000"),
+                        date(2020, 1, 6))
+    empresa.adicionar_funcionario(gerente)
+    gerente.definir_meta(antiga, "Entregar o painel", ONTEM,
+                         HOJE - timedelta(days=30))
+    gerente.definir_meta(antiga, "Outra, no prazo", HOJE,
+                         HOJE - timedelta(days=30))
+    metas = [a for a in AgendadorRotinas(empresa).executar(HOJE)
+             if a.tipo is TipoAlerta.META_ATRASADA]
+    assert len(metas) == 1
+    assert "Entregar o painel" in metas[0].mensagem
+
+
+@pytest.fixture
+def carla(empresa):
+    """Uma gerente de RH, para avaliar e definir metas."""
+
+    carla = GerenteRH(empresa, "Carla Lima", "111.444.777-35", 9,
+                      empresa.buscar_cargo("Analista"),
+                      empresa.buscar_setor("RH"), Decimal("7000"),
+                      date(2020, 1, 6))
+    empresa.adicionar_funcionario(carla)
+    return carla
+
+
+def test_novidades_de_desempenho(empresa, davi, antiga, carla):
+    carla.definir_meta(antiga, "Entregar o painel",
+                       HOJE + timedelta(days=30), HOJE)
+    carla.avaliar(antiga, 4, hoje=HOJE)
+    meta = carla.definir_meta(antiga, "Outra", HOJE + timedelta(days=9),
+                              HOJE - timedelta(days=3))
+    carla.concluir_meta(antiga, meta, True, HOJE)
+    alertas = AgendadorRotinas(empresa).executar(HOJE)
+    novidades = [a for a in alertas if a.tipo in (
+        TipoAlerta.NOVA_META, TipoAlerta.META_CONCLUIDA,
+        TipoAlerta.NOVA_AVALIACAO)]
+    assert tipos(novidades) == [TipoAlerta.NOVA_META,
+                                TipoAlerta.META_CONCLUIDA,
+                                TipoAlerta.NOVA_AVALIACAO]
+    assert "Carla Lima definiu a meta" in novidades[0].mensagem
+    assert "concluída como atingida" in novidades[1].mensagem
+    assert "nota 4" in novidades[2].mensagem
+
+
+def test_novidade_some_depois_de_uma_semana(empresa, davi, antiga, carla):
+    carla.avaliar(antiga, 3, hoje=HOJE - timedelta(days=8))
+    alertas = AgendadorRotinas(empresa).executar(HOJE)
+    assert TipoAlerta.NOVA_AVALIACAO not in tipos(alertas)
+
+
+def test_novidade_so_para_a_propria_pessoa(empresa, davi, antiga, carla):
+    carla.avaliar(antiga, 4, hoje=HOJE)
+    alertas = AgendadorRotinas(empresa).executar(HOJE)
+    ve = AgendadorRotinas.visiveis_para
+    assert TipoAlerta.NOVA_AVALIACAO in tipos(ve(antiga, alertas))
+    # Nem o RH vê a novidade dos outros: ela não é uma pendência.
+    assert TipoAlerta.NOVA_AVALIACAO not in tipos(ve(davi, alertas))
+    assert TipoAlerta.NOVA_AVALIACAO not in tipos(ve(carla, alertas))
+
+
+def test_vaga_pedida_espera_o_rh(empresa, davi, antiga, carla):
+    gestora = carla.promover_a_gestor(antiga, empresa.buscar_setor("TI"))
+    vaga = gestora.solicitar_vaga(empresa, empresa.buscar_cargo("Analista"),
+                                  "Ajudar no suporte", hoje=HOJE)
+    ve = AgendadorRotinas.visiveis_para
+    alertas = AgendadorRotinas(empresa).executar(HOJE)
+    assert TipoAlerta.VAGA_SOLICITADA in tipos(ve(davi, alertas))
+    assert TipoAlerta.VAGA_SOLICITADA in tipos(ve(gestora, alertas))
+    davi.abrir_vaga(vaga, HOJE)
+    alertas = AgendadorRotinas(empresa).executar(HOJE)
+    assert TipoAlerta.VAGA_SOLICITADA not in tipos(alertas)
+
+
+def test_novidade_da_candidatura(empresa, davi, antiga):
+    from rh.recrutamento.candidatura import EtapaSeletiva
+    vaga = davi.criar_vaga(empresa.buscar_cargo("Analista"),
+                           empresa.buscar_setor("RH"), "Apoio", hoje=HOJE)
+    c = antiga.candidatar(vaga, HOJE)
+    alertas = AgendadorRotinas(empresa).executar(HOJE)
+    # Inscrever-se não é novidade: a pessoa mesma fez.
+    assert TipoAlerta.CANDIDATURA not in tipos(alertas)
+    davi.mover_candidatura(c, EtapaSeletiva.TRIAGEM, "Currículo ok", HOJE)
+    ve = AgendadorRotinas.visiveis_para
+    [alerta] = [a for a in ve(antiga, AgendadorRotinas(empresa).executar(
+        HOJE)) if a.tipo is TipoAlerta.CANDIDATURA]
+    assert "está em triagem (Currículo ok)" in alerta.mensagem

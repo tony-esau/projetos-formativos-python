@@ -7,6 +7,7 @@ validação: não são de ninguém.
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
+from rh.beneficios.beneficio import BeneficioFixo, ValeTransporte
 from rh.folha.competencia import Competencia
 from rh.folha.vinculo import VinculoPJ
 from rh.organizacao.cargo import Cargo
@@ -14,6 +15,7 @@ from rh.organizacao.empresa import Empresa
 from rh.organizacao.setor import Setor
 from rh.pessoas.analista_rh import AnalistaRH
 from rh.pessoas.gerente_rh import GerenteRH
+from rh.recrutamento.candidatura import EtapaSeletiva
 from rh.solicitacao import StatusSolicitacao
 
 
@@ -95,6 +97,14 @@ def empresa_de_exemplo() -> Empresa:
     # A Helena declarou um dependente para o IRRF.
     analista.definir_dependentes(helena, 1)
 
+    # Benefícios: vale-transporte para quem pediu, e plano de saúde com
+    # coparticipação para quatro pessoas.
+    analista.conceder_beneficio(bruno, ValeTransporte(Decimal("12"), 22))
+    analista.conceder_beneficio(fernanda, ValeTransporte(Decimal("9"), 22))
+    for pessoa in (gerente, analista, ana, helena):
+        analista.conceder_beneficio(pessoa, BeneficioFixo(
+            "Plano de saúde", Decimal("450"), Decimal("80")))
+
     # A folha do mês passado: gerada pelo Davi, aprovada pela Carla e
     # paga. Assim, todos já têm um holerite para ver.
     mes_passado = Competencia.de_data(date.today().replace(day=1)
@@ -102,7 +112,104 @@ def empresa_de_exemplo() -> Empresa:
     analista.gerar_folha(mes_passado)
     gerente.aprovar_folha(mes_passado)
     analista.marcar_folha_como_paga(mes_passado)
+
+    # Um pedido de reajuste da Helena, esperando a gerente.
+    analista.solicitar_reajuste(helena, Decimal("5000"),
+                                "Entregas acima do esperado no semestre")
+
+    _desempenho(gerente, analista, ana, bruno, elias, fernanda, helena)
+    _recrutamento(empresa, analista, ana, fernanda)
     return empresa
+
+
+def _recrutamento(empresa: Empresa, analista: AnalistaRH, ana, fernanda):
+    """Três vagas em momentos diferentes da seleção.
+
+    1. Desenvolvedor no TI, pedida pela Ana e aberta pelo Davi, com três
+       candidatos de fora: um na entrevista, uma na triagem e um
+       reprovado.
+    2. Coordenador em Vendas, interna, com a Fernanda concorrendo.
+    3. Outra vaga pedida pela Ana, esperando o RH abrir (gera aviso).
+    """
+
+    hoje = date.today()
+
+    def dia(dias_atras: int) -> date:
+        """A data de alguns dias atrás."""
+
+        return hoje - timedelta(days=dias_atras)
+
+    dev = empresa.buscar_cargo("Desenvolvedor")
+    vaga = ana.solicitar_vaga(empresa, dev, "Desenvolver e manter as APIs "
+                              "de pagamento em Python", hoje=dia(20))
+    analista.abrir_vaga(vaga, dia(18))
+    joao = analista.cadastrar_candidato("João Pedro Alves",
+                                        "418.273.650-80",
+                                        "joao.alves@email.com", hoje=dia(17))
+    marina = analista.cadastrar_candidato("Marina Costa", "305.918.264-70",
+                                          telefone="(88) 99876-5432",
+                                          hoje=dia(16))
+    rafael = analista.cadastrar_candidato("Rafael Moura", "872.146.395-64",
+                                          "rafael.moura@email.com",
+                                          hoje=dia(16))
+    e = EtapaSeletiva
+    c = analista.inscrever(joao, vaga, dia(17))
+    analista.mover_candidatura(c, e.TRIAGEM, hoje=dia(15))
+    analista.mover_candidatura(c, e.ENTREVISTA, "Entrevista com a Ana",
+                               dia(8))
+    c = analista.inscrever(marina, vaga, dia(16))
+    analista.mover_candidatura(c, e.TRIAGEM, hoje=dia(3))
+    c = analista.inscrever(rafael, vaga, dia(16))
+    analista.mover_candidatura(c, e.REPROVADA,
+                               "Ainda sem experiência com Python", dia(14))
+
+    interna = analista.criar_vaga(
+        empresa.buscar_cargo("Coordenador"), empresa.buscar_setor("Vendas"),
+        "Coordenar a equipe de vendas e as metas do trimestre", True,
+        dia(10))
+    c = fernanda.candidatar(interna, dia(6))
+    analista.mover_candidatura(c, e.TRIAGEM, "Currículo aprovado", dia(1))
+
+    ana.solicitar_vaga(empresa, dev, "Cuidar dos testes automatizados",
+                       hoje=dia(2))
+
+
+def _desempenho(gerente: GerenteRH, analista: AnalistaRH, ana, bruno,
+                elias, fernanda, helena):
+    """Avaliações do ano passado e deste, metas e treinamentos.
+
+    A Ana avalia a equipe de TI; a Carla avalia quem está em setor sem
+    gestor (Bruno e Fernanda) e os gestores (a Ana) e quem é do RH.
+    """
+
+    hoje = date.today()
+    ano_passado = date(hoje.year - 1, 12, 10)
+    ana.avaliar(elias, 4, "Boas entregas na API", ano_passado)
+    ana.avaliar(helena, 3, hoje=ano_passado)
+    gerente.avaliar(bruno, 5, "Fechou o ano sem nenhuma pendência",
+                    ano_passado)
+    gerente.avaliar(fernanda, 3, hoje=ano_passado)
+    gerente.avaliar(ana, 4, "Montou a equipe de TI", ano_passado)
+    gerente.avaliar(analista, 4, hoje=ano_passado)
+    # Neste ano, só o Elias já foi avaliado: os outros estão pendentes.
+    ana.avaliar(elias, 4, hoje=hoje)
+
+    # Metas: uma em andamento, uma atrasada (gera aviso) e uma atingida.
+    ana.definir_meta(helena, "Migrar os relatórios para o novo banco",
+                     hoje + timedelta(days=90), hoje - timedelta(days=2))
+    ana.definir_meta(elias, "Documentar a API de pagamentos",
+                     hoje - timedelta(days=5), hoje - timedelta(days=60))
+    meta = gerente.definir_meta(bruno, "Fechar a conciliação até o dia 5",
+                                hoje - timedelta(days=60),
+                                hoje - timedelta(days=120))
+    gerente.concluir_meta(bruno, meta, True, hoje - timedelta(days=58))
+
+    analista.registrar_treinamento(helena, "Python para análise de dados",
+                                   40, hoje - timedelta(days=45))
+    analista.registrar_treinamento(analista, "LGPD para o RH", 8,
+                                   hoje - timedelta(days=100))
+    analista.registrar_treinamento(fernanda, "Técnicas de negociação", 16,
+                                   hoje - timedelta(days=20))
 
 
 def _segunda_da_segunda_semana() -> date:
