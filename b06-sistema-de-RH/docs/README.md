@@ -38,9 +38,9 @@ Comece pela visão geral: ela mostra os pacotes do código e como eles dependem 
 | `{readOnly}` | só pode ser lido | `@property` sem setter |
 | `{validado}` | confere o valor antes de guardar | `@property` com setter |
 | nome em *itálico* | classe ou método abstrato | `ABC` e `@abstractmethod` |
-| método sublinhado | método da classe | `@classmethod` |
+| método sublinhado | método da classe, ou que não usa nem o objeto nem a classe | `@classmethod` ou `@staticmethod` |
 | `«enumeration»` | lista fechada de valores | `Enum` |
-| caixa tracejada | classe detalhada em outro diagrama | — |
+| caixa tracejada | classe detalhada em outro diagrama | não se aplica |
 | △ | herança | `class Gestor(Funcionario):` |
 | ◆ | composição: a parte não existe sem o todo | o objeto é criado e guardado pelo dono |
 | → | associação: um objeto conhece o outro | um atributo aponta para o outro objeto |
@@ -52,4 +52,8 @@ Comece pela visão geral: ela mostra os pacotes do código e como eles dependem 
 - **Vínculos por composição (padrão Strategy).** O funcionário **tem** um vínculo (CLT, estágio ou PJ), em vez de **ser** um. Assim, um gestor pode ser CLT ou PJ sem criar uma classe para cada combinação, e a folha calcula qualquer vínculo do mesmo jeito.
 - **Status com regras de transição.** Solicitações de férias, atestados e reajustes só mudam de status pelos caminhos permitidos, por exemplo, uma solicitação recusada não pode ser aprovada depois.
 - **Desligar não apaga.** O funcionário desligado fica com `ativo = False` e a data do desligamento, para o histórico continuar existindo.
-- **Regras separadas do armazenamento.** Nenhuma classe de regra sabe que os dados vão para JSON. Isso fica em `rh.armazenamento`.
+- **Regras separadas do armazenamento.** Nenhuma classe de regra sabe que os dados vão para JSON. Isso fica em `rh.armazenamento`. Ao carregar, os objetos são recriados pelos construtores normais, então os dados do arquivo passam pelas mesmas validações.
+- **Arquivo com versão.** O JSON guarda o número da versão do formato. Quando um campo novo surge, os arquivos antigos continuam sendo lidos, e o campo que faltava fica como desconhecido (`None`), sem valor inventado.
+- **Trilha de auditoria.** Cada evento guarda duas datas: quando o fato vale e o momento exato em que foi registrado, com fuso. Guarda também a matrícula de quem fez a mudança. Mudanças de uma pessoa vão para o histórico dela, e mudanças de setores, cargos, faixas e gestores vão para o registro da empresa.
+- **Registrar o fato, não o dado.** Na troca de contato, o registro guarda só o nome do campo que mudou, e na troca de senha, só que ela mudou. O log prova a mudança sem espalhar dados pessoais por mais lugares.
+- **Senha só como hash.** A senha é guardada como hash PBKDF2 com sal aleatório e 600 mil iterações, e conferida com comparação em tempo constante. No primeiro acesso, a pessoa cria a própria senha, e o RH pode apagar a senha de quem esqueceu.
