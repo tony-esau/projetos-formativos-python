@@ -28,8 +28,11 @@ def itens_do_mes(funcionario: Funcionario,
     vinculo = funcionario.vinculo
     proventos = vinculo.proventos(funcionario.salario)
     bruto = sum((i.valor for i in proventos), Decimal("0"))
-    return proventos + vinculo.descontos(bruto, tabelas,
-                                         funcionario.dependentes_ir)
+    itens = proventos + vinculo.descontos(bruto, tabelas,
+                                          funcionario.dependentes_ir)
+    for beneficio in funcionario.beneficios():
+        itens += beneficio.descontos(funcionario.salario)
+    return itens
 
 
 def mostrar_itens(itens: list[ItemHolerite]):
@@ -57,7 +60,7 @@ def simular_liquido(funcionario: Funcionario, ano: int | None = None):
     print(f"{funcionario.nome} · vínculo {funcionario.vinculo} · "
           f"tabelas de {tabelas.ano}\n")
     mostrar_itens(itens_do_mes(funcionario, tabelas))
-    print(f"\nEstimativa de um mês cheio, sem faltas e sem benefícios, com "
+    print(f"\nEstimativa de um mês cheio, sem faltas, com "
           f"{funcionario.dependentes_ir} dependente(s) para o IRRF.")
 
 

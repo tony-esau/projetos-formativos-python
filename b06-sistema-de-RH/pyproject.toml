@@ -10,6 +10,6 @@ authors = [{ name = "Tony Esaú de Oliveira" }]
 testes = ["pytest"]
 
 [tool.pytest.ini_options]
-# Deixa os testes em testes/ importarem o pacote rh, que fica na raiz.
+# Deixa os testes em tests/ importarem o pacote rh, que fica na raiz.
 pythonpath = ["."]
 testpaths = ["testes"]

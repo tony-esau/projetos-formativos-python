@@ -12,7 +12,7 @@ def test_itens_do_mes_dependem_do_vinculo():
     tabelas = TabelasFiscais.do_ano(2026)
     bruno, elias = (empresa.buscar_por_matricula(m) for m in (3, 5))
     assert [i.descricao for i in menu_folha.itens_do_mes(bruno, tabelas)] \
-        == ["Salário", "INSS"]
+        == ["Salário", "INSS", "Vale-transporte"]
     assert [i.descricao for i in menu_folha.itens_do_mes(elias, tabelas)] \
         == ["Valor do contrato"]
 

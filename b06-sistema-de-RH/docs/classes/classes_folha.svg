@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2190" height="1640" viewBox="0 0 2190 1640" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="2190" height="2250" viewBox="0 0 2190 2250" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
 <defs><marker id="heranca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" orient="auto"><path d="M1,1 L15,8 L1,15 Z" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.3"/></marker><marker id="seta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2D3D" stroke-width="1.4"/></marker></defs>
-<rect width="2190" height="1640" fill="#FFFFFF"/>
+<rect width="2190" height="2250" fill="#FFFFFF"/>
 <text x="40" y="44" font-size="20" font-weight="700" fill="#2F4A6D">Sistema de RH · Classes · Folha, benefícios e reajustes</text>
 <polygon points="421.7,140.0 430.7,145.0 439.7,140.0 430.7,135.0" fill="#1F2D3D"/>
 <polyline points="439.7,140.0 620.0,140.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
@@ -23,43 +23,58 @@
 <polyline points="1951.4,460.0 1990.0,460.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
 <text x="1943.4" y="454.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
 <text x="1982.0" y="454.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
-<polyline points="1744.2,660.0 1744.2,600.0 1796.7,600.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
-<polyline points="2008.7,660.0 2008.7,600.0 1796.7,600.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="1744.2,860.0 1744.2,600.0 1796.7,600.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="2008.7,860.0 2008.7,600.0 1796.7,600.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
 <polyline points="1796.7,600.0 1796.7,570.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#heranca)"/>
-<polyline points="100.0,278.0 100.0,330.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
-<text x="108.0" y="294.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
+<polygon points="100.0,278.0 95.0,287.0 100.0,296.0 105.0,287.0" fill="#1F2D3D"/>
+<polyline points="100.0,296.0 100.0,330.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="108.0" y="294.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
 <text x="108.0" y="324.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
 <text x="120.0" y="308.0" text-anchor="start" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">recebe</text>
-<polyline points="963.4,570.0 1643.0,570.0 1643.0,318.0 1660.0,318.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
-<text x="973.4" y="564.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
+<polyline points="220.0,600.0 220.0,548.0 198.4,548.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="570.3,600.0 570.3,548.0 198.4,548.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="198.4,548.0 198.4,518.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#heranca)"/>
+<polyline points="963.4,770.0 1643.0,770.0 1643.0,318.0 1660.0,318.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="973.4" y="764.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
 <text x="1652.0" y="312.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
-<polyline points="1464.5,880.0 1620.0,880.0 1620.0,970.0 1660.0,970.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
-<polyline points="1090.0,640.0 963.4,640.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
-<text x="1026.7" y="632.0" text-anchor="middle" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use»</text>
-<polygon points="1150.0,905.0 1145.0,914.0 1150.0,923.0 1155.0,914.0" fill="#1F2D3D"/>
-<polyline points="1150.0,923.0 1150.0,1090.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
-<text x="1158.0" y="921.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
-<text x="1158.0" y="1084.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
-<polyline points="1464.5,815.0 1660.0,815.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
-<polyline points="923.4,712.0 923.4,1130.0 1090.0,1130.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
-<text x="931.4" y="872.0" text-anchor="start" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«create»</text>
-<polygon points="1406.8,1210.0 1415.8,1215.0 1424.8,1210.0 1415.8,1205.0" fill="#1F2D3D"/>
-<polyline points="1424.8,1210.0 1900.0,1210.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
-<text x="1416.8" y="1204.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
-<text x="1892.0" y="1204.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
-<polyline points="1940.0,1320.0 1940.0,1370.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
-<polyline points="522.8,775.0 1090.0,775.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
-<text x="682.8" y="767.0" text-anchor="start" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» gera a folha</text>
-<polyline points="100.0,805.0 100.0,935.0 440.0,935.0 440.0,980.0 470.0,980.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
-<text x="110.0" y="928.0" text-anchor="start" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» solicita</text>
-<polyline points="371.2,1091.0 470.0,1091.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
-<text x="420.6" y="1083.0" text-anchor="middle" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» aprova</text>
-<polyline points="100.0,1129.0 100.0,1235.0 1060.0,1235.0 1060.0,875.0 1090.0,875.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
-<text x="110.0" y="1228.0" text-anchor="start" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» aprova a folha</text>
-<polyline points="80.0,1353.0 58.0,1353.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
-<polyline points="80.0,1405.0 58.0,1405.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
-<polyline points="80.0,1457.0 58.0,1457.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
-<polyline points="58.0,1457.0 58.0,1310.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#heranca)"/>
+<polyline points="1464.5,1080.0 1620.0,1080.0 1620.0,1170.0 1660.0,1170.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="1090.0,840.0 963.4,840.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="1026.7" y="832.0" text-anchor="middle" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use»</text>
+<polygon points="1150.0,1105.0 1145.0,1114.0 1150.0,1123.0 1155.0,1114.0" fill="#1F2D3D"/>
+<polyline points="1150.0,1123.0 1150.0,1290.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="1158.0" y="1121.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
+<text x="1158.0" y="1284.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
+<polyline points="1464.5,1015.0 1660.0,1015.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="923.4,912.0 923.4,1330.0 1090.0,1330.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="931.4" y="1072.0" text-anchor="start" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«create»</text>
+<polygon points="1406.8,1410.0 1415.8,1415.0 1424.8,1410.0 1415.8,1405.0" fill="#1F2D3D"/>
+<polyline points="1424.8,1410.0 1900.0,1410.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="1416.8" y="1404.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
+<text x="1892.0" y="1404.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
+<polyline points="1940.0,1520.0 1940.0,1570.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="522.8,975.0 1090.0,975.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="682.8" y="967.0" text-anchor="start" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» gera a folha</text>
+<polyline points="100.0,1005.0 100.0,1135.0 440.0,1135.0 440.0,1180.0 470.0,1180.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="110.0" y="1128.0" text-anchor="start" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» solicita</text>
+<polyline points="371.2,1348.0 470.0,1348.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="420.6" y="1340.0" text-anchor="middle" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» aprova</text>
+<polyline points="100.0,1367.0 100.0,1425.0 1060.0,1425.0 1060.0,1075.0 1090.0,1075.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="110.0" y="1418.0" text-anchor="start" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«use» aprova a folha</text>
+<polyline points="530.0,1879.0 530.0,2000.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="540.0" y="1943.5" text-anchor="start" font-size="12" font-style="italic" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">«create»</text>
+<polygon points="707.3,2040.0 716.3,2045.0 725.3,2040.0 716.3,2035.0" fill="#1F2D3D"/>
+<polyline points="725.3,2040.0 880.0,2040.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="717.3" y="2034.0" text-anchor="start" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">1</text>
+<text x="872.0" y="2034.0" text-anchor="end" font-size="12" fill="#566475" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">*</text>
+<polyline points="1066.8,2040.0 1130.0,2040.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="550.0,1388.0 550.0,1460.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#heranca)"/>
+<polyline points="80.0,1623.0 58.0,1623.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="80.0,1675.0 58.0,1675.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="80.0,1727.0 58.0,1727.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="80.0,1779.0 58.0,1779.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="80.0,1831.0 58.0,1831.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="80.0,1883.0 58.0,1883.0" fill="none" stroke="#1F2D3D" stroke-width="1.4"/>
+<polyline points="58.0,1883.0 58.0,1580.0" fill="none" stroke="#1F2D3D" stroke-width="1.4" marker-end="url(#heranca)"/>
 <rect x="40" y="90" width="382" height="188" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
 <rect x="40" y="90" width="382" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
 <text x="230.9" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Funcionario</text>
@@ -130,59 +145,79 @@
 <text x="1162" y="241" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ fator: Decimal</text>
 <line x1="1150" y1="252" x2="1474" y2="252" stroke="#2F4A6D" stroke-width="1.2"/>
 <text x="1162" y="272" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ calcular(rendimentos, imposto): Decimal</text>
-<rect x="40" y="330" width="252" height="113" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="40" y="330" width="252" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="165.9" y="352" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Beneficio</text>
-<text x="52" y="384" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ nome: str</text>
-<text x="52" y="403" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ valor: Decimal</text>
-<text x="52" y="422" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ desconto_funcionario: Decimal</text>
-<line x1="40" y1="433" x2="292" y2="433" stroke="#2F4A6D" stroke-width="1.2"/>
-<rect x="560" y="540" width="403" height="172" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="560" y="540" width="403" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="761.7" y="562" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">CalculadoraFolha</text>
-<text x="572" y="594" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _tabelas: TabelasFiscais</text>
-<line x1="560" y1="605" x2="963" y2="605" stroke="#2F4A6D" stroke-width="1.2"/>
-<text x="572" y="625" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" text-decoration="underline">+ para(competencia): CalculadoraFolha</text>
-<text x="572" y="644" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" text-decoration="underline">+ periodo_trabalhado(f, competencia): tuple | None</text>
-<text x="572" y="663" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ calcular_holerite(f, competencia): Holerite | None</text>
-<text x="572" y="682" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _dias(inicio, fim, competencia): int</text>
-<text x="572" y="701" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _faltas(f, inicio, fim): list[ItemHolerite]</text>
-<rect x="1090" y="600" width="374" height="305" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="1090" y="600" width="374" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="1277.2" y="622" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">FolhaDePagamento</text>
-<text x="1102" y="654" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ competencia: Competencia</text>
-<text x="1102" y="673" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ status: StatusFolha {readOnly}</text>
-<text x="1102" y="692" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ gerada_por, aprovada_por, paga_por: int | None</text>
-<text x="1102" y="711" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _holerites: dict[int, Holerite]</text>
-<line x1="1090" y1="722" x2="1464" y2="722" stroke="#2F4A6D" stroke-width="1.2"/>
-<text x="1102" y="742" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" text-decoration="underline">+ gerar(empresa, competencia, calculadora)</text>
-<text x="1102" y="761" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ holerites(): list[Holerite]</text>
-<text x="1102" y="780" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ holerite_de(matricula: int): Holerite | None</text>
-<text x="1102" y="799" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ total_proventos(), total_descontos(): Decimal</text>
-<text x="1102" y="818" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ total_liquido(): Decimal</text>
-<text x="1102" y="837" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ total_por_setor(): dict[str, Decimal]</text>
-<text x="1102" y="856" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ conferir_rascunho()</text>
-<text x="1102" y="875" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aprovar(por: int)</text>
-<text x="1102" y="894" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ marcar_como_paga(por: int)</text>
-<rect x="1660" y="930" width="187" height="207" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="1660" y="930" width="187" height="50" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="1753.4" y="948" text-anchor="middle" font-size="12" fill="#566475">«dataclass(order=True)»</text>
-<text x="1753.4" y="966" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Competencia</text>
-<text x="1672" y="1000" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ ano: int</text>
-<text x="1672" y="1019" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ mes: int</text>
-<line x1="1660" y1="1030" x2="1847" y2="1030" stroke="#2F4A6D" stroke-width="1.2"/>
-<text x="1672" y="1050" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" text-decoration="underline">+ de_data(dia: date)</text>
-<text x="1672" y="1069" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" text-decoration="underline">+ de_texto(texto: str)</text>
-<text x="1672" y="1088" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ primeiro_dia(): date</text>
-<text x="1672" y="1107" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ ultimo_dia(): date</text>
-<text x="1672" y="1126" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ chave(): str</text>
-<rect x="1660" y="775" width="149" height="119" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="1660" y="775" width="149" height="50" rx="3" fill="#EAF4EC" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="1734.4" y="793" text-anchor="middle" font-size="12" fill="#566475">«enumeration»</text>
-<text x="1734.4" y="812" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">StatusFolha</text>
-<text x="1672" y="845" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">RASCUNHO</text>
-<text x="1672" y="864" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">APROVADA</text>
-<text x="1672" y="883" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">PAGA</text>
+<rect x="40" y="330" width="317" height="188" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="40" y="330" width="317" height="50" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="198.4" y="352" text-anchor="middle" font-size="15" font-weight="700" font-style="italic" fill="#1F2D3D">Beneficio</text>
+<text x="198.4" y="368" text-anchor="middle" font-size="12" fill="#566475">{abstract}</text>
+<text x="52" y="400" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ nome: str {readOnly}</text>
+<line x1="40" y1="411" x2="357" y2="411" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="52" y="431" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" font-style="italic">+ custo_mensal(): Decimal</text>
+<text x="52" y="450" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" font-style="italic">+ desconto_funcionario(salario): Decimal</text>
+<text x="52" y="469" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ custo_empresa(salario): Decimal</text>
+<text x="52" y="488" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ descontos(salario): list[ItemHolerite]</text>
+<text x="52" y="507" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" font-style="italic">+ para_dict(): dict</text>
+<rect x="40" y="600" width="360" height="134" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="40" y="600" width="360" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="220.0" y="622" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">ValeTransporte</text>
+<text x="52" y="654" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ valor_diario: Decimal</text>
+<text x="52" y="673" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ dias: int</text>
+<line x1="40" y1="684" x2="400" y2="684" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="52" y="704" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ custo_mensal(): valor_diario × dias</text>
+<text x="52" y="723" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ desconto_funcionario(s): mín(6% de s, custo)</text>
+<rect x="430" y="600" width="281" height="134" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="430" y="600" width="281" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="570.3" y="622" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">BeneficioFixo</text>
+<text x="442" y="654" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ valor: Decimal</text>
+<text x="442" y="673" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ desconto: Decimal</text>
+<line x1="430" y1="684" x2="711" y2="684" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="442" y="704" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ custo_mensal(): valor</text>
+<text x="442" y="723" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ desconto_funcionario(s): desconto</text>
+<rect x="560" y="740" width="403" height="172" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="560" y="740" width="403" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="761.7" y="762" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">CalculadoraFolha</text>
+<text x="572" y="794" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _tabelas: TabelasFiscais</text>
+<line x1="560" y1="805" x2="963" y2="805" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="572" y="825" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" text-decoration="underline">+ para(competencia): CalculadoraFolha</text>
+<text x="572" y="844" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" text-decoration="underline">+ periodo_trabalhado(f, competencia): tuple | None</text>
+<text x="572" y="863" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ calcular_holerite(f, competencia): Holerite | None</text>
+<text x="572" y="882" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _dias(inicio, fim, competencia): int</text>
+<text x="572" y="901" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _faltas(f, inicio, fim): list[ItemHolerite]</text>
+<rect x="1090" y="800" width="374" height="305" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1090" y="800" width="374" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1277.2" y="822" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">FolhaDePagamento</text>
+<text x="1102" y="854" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ competencia: Competencia</text>
+<text x="1102" y="873" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ status: StatusFolha {readOnly}</text>
+<text x="1102" y="892" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ gerada_por, aprovada_por, paga_por: int | None</text>
+<text x="1102" y="911" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _holerites: dict[int, Holerite]</text>
+<line x1="1090" y1="922" x2="1464" y2="922" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1102" y="942" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" text-decoration="underline">+ gerar(empresa, competencia, calculadora)</text>
+<text x="1102" y="961" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ holerites(): list[Holerite]</text>
+<text x="1102" y="980" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ holerite_de(matricula: int): Holerite | None</text>
+<text x="1102" y="999" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ total_proventos(), total_descontos(): Decimal</text>
+<text x="1102" y="1018" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ total_liquido(): Decimal</text>
+<text x="1102" y="1037" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ total_por_setor(): dict[str, Decimal]</text>
+<text x="1102" y="1056" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ conferir_rascunho()</text>
+<text x="1102" y="1075" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aprovar(por: int)</text>
+<text x="1102" y="1094" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ marcar_como_paga(por: int)</text>
+<rect x="1660" y="1130" width="187" height="207" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1660" y="1130" width="187" height="50" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1753.4" y="1148" text-anchor="middle" font-size="12" fill="#566475">«dataclass(order=True)»</text>
+<text x="1753.4" y="1166" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Competencia</text>
+<text x="1672" y="1200" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ ano: int</text>
+<text x="1672" y="1219" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ mes: int</text>
+<line x1="1660" y1="1230" x2="1847" y2="1230" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1672" y="1250" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" text-decoration="underline">+ de_data(dia: date)</text>
+<text x="1672" y="1269" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" text-decoration="underline">+ de_texto(texto: str)</text>
+<text x="1672" y="1288" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ primeiro_dia(): date</text>
+<text x="1672" y="1307" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ ultimo_dia(): date</text>
+<text x="1672" y="1326" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ chave(): str</text>
+<rect x="1660" y="975" width="149" height="119" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1660" y="975" width="149" height="50" rx="3" fill="#EAF4EC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1734.4" y="993" text-anchor="middle" font-size="12" fill="#566475">«enumeration»</text>
+<text x="1734.4" y="1012" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">StatusFolha</text>
+<text x="1672" y="1045" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">RASCUNHO</text>
+<text x="1672" y="1064" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">APROVADA</text>
+<text x="1672" y="1083" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">PAGA</text>
 <rect x="1660" y="420" width="273" height="150" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
 <rect x="1660" y="420" width="273" height="50" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
 <text x="1796.7" y="442" text-anchor="middle" font-size="15" font-weight="700" font-style="italic" fill="#1F2D3D">TabelaProgressiva</text>
@@ -192,18 +227,18 @@
 <line x1="1660" y1="520" x2="1933" y2="520" stroke="#2F4A6D" stroke-width="1.2"/>
 <text x="1672" y="540" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ faixas(): list[FaixaTabela]</text>
 <text x="1672" y="559" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" font-style="italic">+ calcular(base: Decimal): Decimal</text>
-<rect x="1640" y="660" width="208" height="94" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="1640" y="660" width="208" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="1744.2" y="682" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TabelaPorFaixas</text>
-<line x1="1640" y1="704" x2="1848" y2="704" stroke="#2F4A6D" stroke-width="1.2"/>
-<text x="1652" y="724" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ calcular(base): Decimal</text>
-<text x="1652" y="743" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ teto(): Decimal | None</text>
-<rect x="1890" y="660" width="237" height="94" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="1890" y="660" width="237" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="2008.7" y="682" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TabelaComDeducao</text>
-<line x1="1890" y1="704" x2="2127" y2="704" stroke="#2F4A6D" stroke-width="1.2"/>
-<text x="1902" y="724" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ faixa_de(base): FaixaTabela</text>
-<text x="1902" y="743" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ calcular(base): Decimal</text>
+<rect x="1640" y="860" width="208" height="94" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1640" y="860" width="208" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1744.2" y="882" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TabelaPorFaixas</text>
+<line x1="1640" y1="904" x2="1848" y2="904" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1652" y="924" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ calcular(base): Decimal</text>
+<text x="1652" y="943" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ teto(): Decimal | None</text>
+<rect x="1890" y="860" width="237" height="94" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1890" y="860" width="237" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="2008.7" y="882" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TabelaComDeducao</text>
+<line x1="1890" y1="904" x2="2127" y2="904" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1902" y="924" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ faixa_de(base): FaixaTabela</text>
+<text x="1902" y="943" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ calcular(base): Decimal</text>
 <rect x="1990" y="420" width="187" height="150" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
 <rect x="1990" y="420" width="187" height="50" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
 <text x="2083.4" y="438" text-anchor="middle" font-size="12" fill="#566475">«dataclass»</text>
@@ -213,102 +248,168 @@
 <text x="2002" y="528" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ deducao: Decimal</text>
 <line x1="1990" y1="539" x2="2177" y2="539" stroke="#2F4A6D" stroke-width="1.2"/>
 <text x="2002" y="559" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve" text-decoration="underline">+ de_dict(dados: dict)</text>
-<rect x="1090" y="1090" width="317" height="229" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="1090" y="1090" width="317" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="1248.4" y="1112" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Holerite</text>
-<text x="1102" y="1144" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ competencia: Competencia</text>
-<text x="1102" y="1163" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ matricula, nome, cargo, setor, vinculo</text>
-<text x="1102" y="1182" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _itens: list[ItemHolerite]</text>
-<line x1="1090" y1="1193" x2="1407" y2="1193" stroke="#2F4A6D" stroke-width="1.2"/>
-<text x="1102" y="1213" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ adicionar(item: ItemHolerite)</text>
-<text x="1102" y="1232" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ itens(): list[ItemHolerite]</text>
-<text x="1102" y="1251" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ total_proventos(): Decimal</text>
-<text x="1102" y="1270" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ total_descontos(): Decimal</text>
-<text x="1102" y="1289" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ liquido(): Decimal</text>
-<text x="1102" y="1308" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ __str__(): str</text>
-<rect x="1900" y="1170" width="223" height="150" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="1900" y="1170" width="223" height="50" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="2011.5" y="1188" text-anchor="middle" font-size="12" fill="#566475">«dataclass»</text>
-<text x="2011.5" y="1206" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">ItemHolerite</text>
-<text x="1912" y="1240" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ descricao: str {readOnly}</text>
-<text x="1912" y="1259" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ tipo: TipoItem {readOnly}</text>
-<text x="1912" y="1278" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ valor: Decimal {readOnly}</text>
-<line x1="1900" y1="1289" x2="2123" y2="1289" stroke="#2F4A6D" stroke-width="1.2"/>
-<text x="1912" y="1309" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- __post_init__()</text>
-<rect x="1940" y="1370" width="123" height="100" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="1940" y="1370" width="123" height="50" rx="3" fill="#EAF4EC" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="2001.5" y="1388" text-anchor="middle" font-size="12" fill="#566475">«enumeration»</text>
-<text x="2001.5" y="1407" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TipoItem</text>
-<text x="1952" y="1440" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">PROVENTO</text>
-<text x="1952" y="1459" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">DESCONTO</text>
-<rect x="40" y="600" width="483" height="205" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
-<rect x="40" y="600" width="483" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="281.4" y="622" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">AnalistaRH</text>
-<text x="281.4" y="638" text-anchor="middle" font-size="12" font-style="italic" fill="#566475">rh.pessoas · métodos desta fase</text>
-<line x1="40" y1="660" x2="523" y2="660" stroke="#2F4A6D" stroke-width="1.2"/>
-<text x="52" y="680" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ gerar_folha(competencia, calculadora, hoje): FolhaDePagamento</text>
-<text x="52" y="699" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ marcar_folha_como_paga(competencia)</text>
-<text x="52" y="718" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ definir_dependentes(f, quantidade: int)</text>
-<text x="52" y="737" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ solicitar_reajuste(f, valor, cargo, motivo)</text>
-<text x="52" y="756" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ conceder_beneficio(f: Funcionario, b: Beneficio)</text>
-<text x="52" y="775" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ retirar_beneficio(f: Funcionario, b: Beneficio)</text>
-<text x="52" y="794" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ relatorios(): RelatoriosRH</text>
-<rect x="470" y="940" width="302" height="191" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="470" y="940" width="302" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="621.2" y="962" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">SolicitacaoReajuste</text>
-<text x="482" y="994" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ funcionario: Funcionario {readOnly}</text>
-<text x="482" y="1013" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ novo_salario: Decimal {readOnly}</text>
-<text x="482" y="1032" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ novo_cargo: Cargo | None {readOnly}</text>
-<text x="482" y="1051" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ justificativa: str {readOnly}</text>
-<text x="482" y="1070" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ status: StatusSolicitacao {readOnly}</text>
-<line x1="470" y1="1081" x2="772" y2="1081" stroke="#2F4A6D" stroke-width="1.2"/>
-<text x="482" y="1101" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aprovar()</text>
-<text x="482" y="1120" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ recusar(motivo: str)</text>
-<rect x="40" y="1000" width="331" height="129" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
-<rect x="40" y="1000" width="331" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="205.6" y="1022" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">GerenteRH</text>
-<text x="205.6" y="1038" text-anchor="middle" font-size="12" font-style="italic" fill="#566475">rh.pessoas · métodos desta fase</text>
-<line x1="40" y1="1060" x2="371" y2="1060" stroke="#2F4A6D" stroke-width="1.2"/>
-<text x="52" y="1080" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aprovar_folha(competencia: Competencia)</text>
-<text x="52" y="1099" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aprovar_reajuste(s: SolicitacaoReajuste)</text>
-<text x="52" y="1118" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ recusar_reajuste(s, motivo: str)</text>
-<rect x="470" y="1260" width="382" height="153" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="470" y="1260" width="382" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="660.9" y="1282" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">RelatoriosRH</text>
-<text x="482" y="1314" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _empresa: Empresa</text>
-<line x1="470" y1="1325" x2="852" y2="1325" stroke="#2F4A6D" stroke-width="1.2"/>
-<text x="482" y="1345" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ custo_da_folha(competencia): dict[str, Decimal]</text>
-<text x="482" y="1364" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ funcionarios_por_setor(): dict[str, int]</text>
-<text x="482" y="1383" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ rotatividade(inicio, fim: date): Decimal</text>
-<text x="482" y="1402" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ ferias_a_vencer(hoje: date): list[Funcionario]</text>
-<rect x="40" y="1260" width="110" height="50" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
-<rect x="40" y="1260" width="110" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="94.9" y="1282" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">ErroRH</text>
-<text x="94.9" y="1298" text-anchor="middle" font-size="12" font-style="italic" fill="#566475">rh.excecoes</text>
-<rect x="80" y="1336" width="190" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="80" y="1336" width="190" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="175.2" y="1358" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">FolhaJaAprovada</text>
-<rect x="80" y="1388" width="280" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="80" y="1388" width="280" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="220.2" y="1410" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TabelaFiscalNaoEncontrada</text>
-<rect x="80" y="1440" width="225" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
-<rect x="80" y="1440" width="225" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
-<text x="192.7" y="1462" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">CompetenciaInvalida</text>
-<path d="M1090,1350 H1546 L1560,1364 V1532 H1090 Z" fill="#FFF9E6" stroke="#C9B27A" stroke-width="1.2"/><path d="M1546,1350 V1364 H1560" fill="none" stroke="#C9B27A" stroke-width="1.2"/>
-<text x="1102" y="1374" font-size="12" font-weight="700" fill="#5B4B1F" xml:space="preserve">Padrão Strategy</text>
-<text x="1102" y="1392" font-size="12" fill="#5B4B1F" xml:space="preserve">O Funcionario TEM um Vinculo (composição), em vez de</text>
-<text x="1102" y="1410" font-size="12" fill="#5B4B1F" xml:space="preserve">SER CLT ou PJ (herança). Assim, um Gestor pode ser CLT</text>
-<text x="1102" y="1428" font-size="12" fill="#5B4B1F" xml:space="preserve">ou PJ sem criar GestorCLT, GestorPJ, AnalistaCLT...</text>
-<text x="1102" y="1446" font-size="12" fill="#5B4B1F" xml:space="preserve">A folha chama vinculo.proventos() e vinculo.descontos()</text>
-<text x="1102" y="1464" font-size="12" fill="#5B4B1F" xml:space="preserve">sem saber qual vínculo é: isso é polimorfismo.</text>
-<text x="1102" y="1482" font-size="12" fill="#5B4B1F" xml:space="preserve">Quem gera a folha não pode aprová-la (segregação de</text>
-<text x="1102" y="1500" font-size="12" fill="#5B4B1F" xml:space="preserve">funções). A Empresa guarda as folhas: guardar_folha,</text>
-<text x="1102" y="1518" font-size="12" fill="#5B4B1F" xml:space="preserve">folha_de, folhas e holerites_de.</text>
-<path d="M1600,1420 H1886 L1900,1434 V1548 H1600 Z" fill="#FFF9E6" stroke="#C9B27A" stroke-width="1.2"/><path d="M1886,1420 V1434 H1900" fill="none" stroke="#C9B27A" stroke-width="1.2"/>
-<text x="1612" y="1444" font-size="12" font-weight="700" fill="#5B4B1F" xml:space="preserve">Tabelas do INSS e do IRRF</text>
-<text x="1612" y="1462" font-size="12" fill="#5B4B1F" xml:space="preserve">Mudam todo ano, então ficam em</text>
-<text x="1612" y="1480" font-size="12" fill="#5B4B1F" xml:space="preserve">arquivos JSON (rh/folha/tabelas/),</text>
-<text x="1612" y="1498" font-size="12" fill="#5B4B1F" xml:space="preserve">um por ano, e não no código. 2026:</text>
-<text x="1612" y="1516" font-size="12" fill="#5B4B1F" xml:space="preserve">Portaria MPS/MF 13/2026 (INSS) e</text>
-<text x="1612" y="1534" font-size="12" fill="#5B4B1F" xml:space="preserve">Lei 15.270/2025 (redução do IRRF).</text>
-</svg>
+<rect x="1090" y="1290" width="317" height="229" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1090" y="1290" width="317" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1248.4" y="1312" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Holerite</text>
+<text x="1102" y="1344" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ competencia: Competencia</text>
+<text x="1102" y="1363" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ matricula, nome, cargo, setor, vinculo</text>
+<text x="1102" y="1382" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _itens: list[ItemHolerite]</text>
+<line x1="1090" y1="1393" x2="1407" y2="1393" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1102" y="1413" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ adicionar(item: ItemHolerite)</text>
+<text x="1102" y="1432" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ itens(): list[ItemHolerite]</text>
+<text x="1102" y="1451" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ total_proventos(): Decimal</text>
+<text x="1102" y="1470" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ total_descontos(): Decimal</text>
+<text x="1102" y="1489" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ liquido(): Decimal</text>
+<text x="1102" y="1508" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ __str__(): str</text>
+<rect x="1900" y="1370" width="223" height="150" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1900" y="1370" width="223" height="50" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="2011.5" y="1388" text-anchor="middle" font-size="12" fill="#566475">«dataclass»</text>
+<text x="2011.5" y="1406" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">ItemHolerite</text>
+<text x="1912" y="1440" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ descricao: str {readOnly}</text>
+<text x="1912" y="1459" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ tipo: TipoItem {readOnly}</text>
+<text x="1912" y="1478" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ valor: Decimal {readOnly}</text>
+<line x1="1900" y1="1489" x2="2123" y2="1489" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="1912" y="1509" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- __post_init__()</text>
+<rect x="1940" y="1570" width="123" height="100" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1940" y="1570" width="123" height="50" rx="3" fill="#EAF4EC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="2001.5" y="1588" text-anchor="middle" font-size="12" fill="#566475">«enumeration»</text>
+<text x="2001.5" y="1607" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TipoItem</text>
+<text x="1952" y="1640" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">PROVENTO</text>
+<text x="1952" y="1659" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">DESCONTO</text>
+<rect x="40" y="800" width="483" height="205" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="40" y="800" width="483" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="281.4" y="822" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">AnalistaRH</text>
+<text x="281.4" y="838" text-anchor="middle" font-size="12" font-style="italic" fill="#566475">rh.pessoas · métodos desta fase</text>
+<line x1="40" y1="860" x2="523" y2="860" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="52" y="880" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ gerar_folha(competencia, calculadora, hoje): FolhaDePagamento</text>
+<text x="52" y="899" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ marcar_folha_como_paga(competencia)</text>
+<text x="52" y="918" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ definir_dependentes(f, quantidade: int)</text>
+<text x="52" y="937" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ solicitar_reajuste(f, novo_salario, justificativa,</text>
+<text x="52" y="956" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">      novo_cargo, hoje): SolicitacaoReajuste</text>
+<text x="52" y="975" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ conceder_beneficio(f: Funcionario, b: Beneficio)</text>
+<text x="52" y="994" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ retirar_beneficio(f: Funcionario, nome: str)</text>
+<rect x="470" y="1140" width="216" height="248" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="470" y="1140" width="216" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="577.8" y="1162" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">SolicitacaoReajuste</text>
+<text x="482" y="1194" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ matricula: int</text>
+<text x="482" y="1213" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ nome: str</text>
+<text x="482" y="1232" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ salario_atual: Decimal</text>
+<text x="482" y="1251" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ novo_salario: Decimal</text>
+<text x="482" y="1270" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ justificativa: str</text>
+<text x="482" y="1289" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ novo_cargo: Cargo | None</text>
+<text x="482" y="1308" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ data_pedido: date</text>
+<text x="482" y="1327" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ solicitado_por: int</text>
+<line x1="470" y1="1338" x2="686" y2="1338" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="482" y="1358" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ percentual(): Decimal</text>
+<text x="482" y="1377" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ __str__(): str</text>
+<rect x="470" y="1460" width="302" height="150" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="470" y="1460" width="302" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="621.2" y="1482" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Solicitacao</text>
+<text x="621.2" y="1498" text-anchor="middle" font-size="12" font-style="italic" fill="#566475">rh.solicitacao</text>
+<text x="482" y="1530" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ status: StatusSolicitacao {readOnly}</text>
+<line x1="470" y1="1541" x2="772" y2="1541" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="482" y="1561" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aprovar(por)</text>
+<text x="482" y="1580" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ recusar(motivo, por)</text>
+<text x="482" y="1599" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ cancelar()</text>
+<rect x="40" y="1200" width="331" height="167" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="40" y="1200" width="331" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="205.6" y="1222" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">GerenteRH</text>
+<text x="205.6" y="1238" text-anchor="middle" font-size="12" font-style="italic" fill="#566475">rh.pessoas · métodos desta fase</text>
+<line x1="40" y1="1260" x2="371" y2="1260" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="52" y="1280" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aprovar_folha(competencia: Competencia)</text>
+<text x="52" y="1299" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aprovar_reajuste(s: SolicitacaoReajuste)</text>
+<text x="52" y="1318" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ recusar_reajuste(s, motivo: str)</text>
+<text x="52" y="1337" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ aplicar_reajuste_coletivo(percentual,</text>
+<text x="52" y="1356" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">      justificativa): int</text>
+<rect x="470" y="1650" width="396" height="229" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="470" y="1650" width="396" height="34" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="668.1" y="1672" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">RelatoriosRH</text>
+<text x="482" y="1704" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">- _empresa: Empresa</text>
+<line x1="470" y1="1715" x2="866" y2="1715" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="482" y="1735" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ quadro_de_pessoal(): Relatorio</text>
+<text x="482" y="1754" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ salarios_por_cargo(): Relatorio</text>
+<text x="482" y="1773" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ rotatividade(inicio, fim: date): Relatorio</text>
+<text x="482" y="1792" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ faltas_por_setor(inicio, fim: date): Relatorio</text>
+<text x="482" y="1811" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ ferias_a_vencer(hoje: date, dias: int): Relatorio</text>
+<text x="482" y="1830" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ custo_por_setor(competencia): Relatorio</text>
+<text x="482" y="1849" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ evolucao_da_folha(): Relatorio</text>
+<text x="482" y="1868" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ custo_dos_beneficios(): Relatorio</text>
+<rect x="470" y="2000" width="237" height="207" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="470" y="2000" width="237" height="50" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="588.7" y="2018" text-anchor="middle" font-size="12" fill="#566475">«dataclass»</text>
+<text x="588.7" y="2036" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Relatorio</text>
+<text x="482" y="2070" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ titulo: str</text>
+<text x="482" y="2089" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ colunas: tuple[Coluna, ...]</text>
+<text x="482" y="2108" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ linhas: list[tuple]</text>
+<text x="482" y="2127" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ observacao: str</text>
+<line x1="470" y1="2138" x2="707" y2="2138" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="482" y="2158" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ titulos(): list[str]</text>
+<text x="482" y="2177" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ textos(): list[list[str]]</text>
+<text x="482" y="2196" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ coluna(titulo: str): list</text>
+<rect x="880" y="2000" width="187" height="131" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="880" y="2000" width="187" height="50" rx="3" fill="#E6EDF5" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="973.4" y="2018" text-anchor="middle" font-size="12" fill="#566475">«dataclass(frozen=True)»</text>
+<text x="973.4" y="2036" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Coluna</text>
+<text x="892" y="2070" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ titulo: str</text>
+<text x="892" y="2089" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ tipo: TipoColuna</text>
+<line x1="880" y1="2100" x2="1067" y2="2100" stroke="#2F4A6D" stroke-width="1.2"/>
+<text x="892" y="2120" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D" xml:space="preserve">+ formatar(valor): str</text>
+<rect x="1130" y="2000" width="142" height="176" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="1130" y="2000" width="142" height="50" rx="3" fill="#EAF4EC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="1201.2" y="2018" text-anchor="middle" font-size="12" fill="#566475">«enumeration»</text>
+<text x="1201.2" y="2037" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TipoColuna</text>
+<text x="1142" y="2070" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">TEXTO</text>
+<text x="1142" y="2089" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">INTEIRO</text>
+<text x="1142" y="2108" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">DECIMAL</text>
+<text x="1142" y="2127" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">DINHEIRO</text>
+<text x="1142" y="2146" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">PERCENTUAL</text>
+<text x="1142" y="2165" font-family="'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1F2D3D">DATA</text>
+<rect x="40" y="1530" width="110" height="50" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="40" y="1530" width="110" height="50" rx="3" fill="#F4F5F7" stroke="#2F4A6D" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="94.9" y="1552" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">ErroRH</text>
+<text x="94.9" y="1568" text-anchor="middle" font-size="12" font-style="italic" fill="#566475">rh.excecoes</text>
+<rect x="80" y="1606" width="190" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="80" y="1606" width="190" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="175.2" y="1628" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">FolhaJaAprovada</text>
+<rect x="80" y="1658" width="280" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="80" y="1658" width="280" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="220.2" y="1680" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">TabelaFiscalNaoEncontrada</text>
+<rect x="80" y="1710" width="225" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="80" y="1710" width="225" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="192.7" y="1732" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">CompetenciaInvalida</text>
+<rect x="80" y="1762" width="193" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="80" y="1762" width="193" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="176.7" y="1784" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">BeneficioInvalido</text>
+<rect x="80" y="1814" width="189" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="80" y="1814" width="189" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="174.7" y="1836" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">ReajusteInvalido</text>
+<rect x="80" y="1866" width="181" height="34" rx="3" fill="#FFFFFF" stroke="#2F4A6D" stroke-width="1.5"/>
+<rect x="80" y="1866" width="181" height="34" rx="3" fill="#FBEDEC" stroke="#2F4A6D" stroke-width="1.5"/>
+<text x="170.3" y="1888" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">PeriodoInvalido</text>
+<path d="M1090,1550 H1546 L1560,1564 V1732 H1090 Z" fill="#FFF9E6" stroke="#C9B27A" stroke-width="1.2"/><path d="M1546,1550 V1564 H1560" fill="none" stroke="#C9B27A" stroke-width="1.2"/>
+<text x="1102" y="1574" font-size="12" font-weight="700" fill="#5B4B1F" xml:space="preserve">Padrão Strategy</text>
+<text x="1102" y="1592" font-size="12" fill="#5B4B1F" xml:space="preserve">O Funcionario TEM um Vinculo (composição), em vez de</text>
+<text x="1102" y="1610" font-size="12" fill="#5B4B1F" xml:space="preserve">SER CLT ou PJ (herança). Assim, um Gestor pode ser CLT</text>
+<text x="1102" y="1628" font-size="12" fill="#5B4B1F" xml:space="preserve">ou PJ sem criar GestorCLT, GestorPJ, AnalistaCLT...</text>
+<text x="1102" y="1646" font-size="12" fill="#5B4B1F" xml:space="preserve">A folha chama vinculo.proventos() e vinculo.descontos()</text>
+<text x="1102" y="1664" font-size="12" fill="#5B4B1F" xml:space="preserve">sem saber qual vínculo é: isso é polimorfismo.</text>
+<text x="1102" y="1682" font-size="12" fill="#5B4B1F" xml:space="preserve">Quem gera a folha não pode aprová-la (segregação de</text>
+<text x="1102" y="1700" font-size="12" fill="#5B4B1F" xml:space="preserve">funções). A Empresa guarda as folhas: guardar_folha,</text>
+<text x="1102" y="1718" font-size="12" fill="#5B4B1F" xml:space="preserve">folha_de, folhas e holerites_de.</text>
+<path d="M1600,1620 H1886 L1900,1634 V1748 H1600 Z" fill="#FFF9E6" stroke="#C9B27A" stroke-width="1.2"/><path d="M1886,1620 V1634 H1900" fill="none" stroke="#C9B27A" stroke-width="1.2"/>
+<text x="1612" y="1644" font-size="12" font-weight="700" fill="#5B4B1F" xml:space="preserve">Tabelas do INSS e do IRRF</text>
+<text x="1612" y="1662" font-size="12" fill="#5B4B1F" xml:space="preserve">Mudam todo ano, então ficam em</text>
+<text x="1612" y="1680" font-size="12" fill="#5B4B1F" xml:space="preserve">arquivos JSON (rh/folha/tabelas/),</text>
+<text x="1612" y="1698" font-size="12" fill="#5B4B1F" xml:space="preserve">um por ano, e não no código. 2026:</text>
+<text x="1612" y="1716" font-size="12" fill="#5B4B1F" xml:space="preserve">Portaria MPS/MF 13/2026 (INSS) e</text>
+<text x="1612" y="1734" font-size="12" fill="#5B4B1F" xml:space="preserve">Lei 15.270/2025 (redução do IRRF).</text>
+<path d="M1090,1760 H1546 L1560,1774 V1924 H1090 Z" fill="#FFF9E6" stroke="#C9B27A" stroke-width="1.2"/><path d="M1546,1760 V1774 H1560" fill="none" stroke="#C9B27A" stroke-width="1.2"/>
+<text x="1102" y="1784" font-size="12" font-weight="700" fill="#5B4B1F" xml:space="preserve">Benefícios e reajustes</text>
+<text x="1102" y="1802" font-size="12" fill="#5B4B1F" xml:space="preserve">Vale-transporte: a pessoa paga até 6% do salário,</text>
+<text x="1102" y="1820" font-size="12" fill="#5B4B1F" xml:space="preserve">nunca mais que o custo (Lei 7.418/1985). Os benefícios</text>
+<text x="1102" y="1838" font-size="12" fill="#5B4B1F" xml:space="preserve">entram no holerite depois do INSS e do IRRF.</text>
+<text x="1102" y="1856" font-size="12" fill="#5B4B1F" xml:space="preserve">Reajuste: o analista pede, a gerente aprova ou recusa;</text>
+<text x="1102" y="1874" font-size="12" fill="#5B4B1F" xml:space="preserve">quem pediu não decide. O coletivo vale só para os</text>
+<text x="1102" y="1892" font-size="12" fill="#5B4B1F" xml:space="preserve">ativos CLT e é tudo ou nada (se alguém sai da faixa,</text>
+<text x="1102" y="1910" font-size="12" fill="#5B4B1F" xml:space="preserve">ninguém é reajustado).</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4ZWViOTY3Mi05YmUwLTQzNjItOTBjMi05ZTI1MWZiYTkxNTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOQV73akp3VNWZLAU9GCVUUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyMDM5MjYxZi1lYWM3LTQ2YmMtYTQzZi04MmJmYjczYjc4MmNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNovlEzIN5Gbq4RkWX3itFhuQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggrqKgyVapiFIVddu2yvqONhMpUmwHcDVHPKXVOTWJa/WkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJoylqpRcb2izNT5Gqt8Si4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJrw4iCJ9UHROQl9FZ/Dv+AsB6bGOotwGzIrhi1ze9x/ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GeYtZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjhlZWI5NjcyLTliZTAtNDM2Mi05MGMyLTllMjUxZmJhOTE1MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjUzMjNiZTRhLTNkYmMtNDkzMy05MzY3LWM3NWZmYjgwNGE1NXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCuoqDJVqmIUhV127bK+o42EylSbAdwNUc8pdU5NYlr9aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgglp8+v/2Fktq6CI5V+Qi+dZ5uuA7uivmWxViM/LtagcOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggLYXYZqz69XN+UaoNrRcbd0ZroyskspINwrekN1oVmvR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQM+nXr08wrIVJs12IYiMIagPlleKLyg2uakotO0tx5m9mfQsMZrvlKUG6bfqN3H3yaaepf1ah7hjvOZ7+yDvNpI=</c2pa:manifest></metadata></svg>

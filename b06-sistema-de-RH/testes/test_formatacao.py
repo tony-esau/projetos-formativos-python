@@ -3,8 +3,9 @@ from decimal import Decimal
 
 import pytest
 
-from rh.formatacao import (formatar_cpf, formatar_dia, formatar_horas,
-                           formatar_moeda)
+from rh.formatacao import (formatar_cpf, formatar_data, formatar_decimal,
+                           formatar_dia, formatar_horas, formatar_moeda,
+                           formatar_percentual)
 
 
 def test_formatar_cpf():
@@ -34,3 +35,16 @@ def test_formatar_dia():
     assert formatar_dia(date(2026, 12, 15)) == "ter 15/12"
     assert formatar_dia(date(2026, 12, 19), com_ano=True) == \
         "sáb 19/12/2026"
+
+
+@pytest.mark.parametrize("valor, casas, esperado", [
+    (Decimal("12.345"), 1, "12,3%"), (Decimal("100"), 1, "100,0%"),
+    (Decimal("-8.16"), 2, "-8,16%"),
+])
+def test_formatar_percentual(valor, casas, esperado):
+    assert formatar_percentual(valor, casas) == esperado
+
+
+def test_formatar_decimal_e_data():
+    assert formatar_decimal(Decimal("0.333")) == "0,33"
+    assert formatar_data(date(2027, 1, 8)) == "08/01/2027"

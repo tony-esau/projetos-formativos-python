@@ -5,7 +5,15 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 
-from rh.excecoes import (AfastamentoInvalido, FuncionarioDesligado,
+from rh.beneficios.beneficio import Beneficio, ValeTransporte
+from rh.desempenho.avaliacao import Avaliacao
+from rh.desempenho.meta import Meta, StatusMeta
+from rh.desempenho.treinamento import Treinamento
+from rh.excecoes import (AfastamentoInvalido, AvaliacaoInvalida,
+                         BeneficioInvalido, CandidaturaInvalida,
+                         MetaInvalida,
+                         TreinamentoInvalido,
+                         FuncionarioDesligado,
                          RegistroDePontoInvalido, SalarioForaDaFaixa,
                          SenhaIncorreta, SolicitacaoNaoEncontrada)
 from rh.ferias.controle_ferias import ControleFerias
@@ -20,11 +28,17 @@ from rh.ponto.afastamento import Afastamento, TipoAfastamento
 from rh.ponto.atestado import Atestado
 from rh.ponto.banco_de_horas import BancoDeHoras
 from rh.ponto.registro_ponto import RegistroPonto
+from rh.recrutamento.candidatura import Candidatura, EtapaSeletiva
+from rh.recrutamento.vaga import Vaga
 from rh.senha import conferir_senha, gerar_hash
 
 # Política desta empresa: até quantos dias depois do início do
 # atestado ele ainda pode ser enviado.
 PRAZO_DO_ATESTADO_EM_DIAS = 30
+
+# O contrato de experiência da CLT dura até 90 dias (art. 445): antes
+# disso, a pessoa ainda não passa pela avaliação anual.
+DIAS_DE_EXPERIENCIA = 90
 
 
 class Funcionario(Pessoa):
@@ -67,6 +81,7 @@ class Funcionario(Pessoa):
         self._vinculo = vinculo or VinculoCLT()
         # Quantos dependentes a pessoa declarou para o IRRF.
         self._dependentes_ir = 0
+        self._beneficios: list[Beneficio] = []
         self._ativo = True
         self._data_desligamento: date | None = None
         self._historico: list[EventoHistorico] = []
@@ -82,6 +97,9 @@ class Funcionario(Pessoa):
                                       self._contar_faltas)
         self._atestados: list[Atestado] = []
         self._afastamentos: list[Afastamento] = []
+        self._avaliacoes: list[Avaliacao] = []
+        self._metas: list[Meta] = []
+        self._treinamentos: list[Treinamento] = []
 
         setor.adicionar(self)
         self._registrar_evento(
@@ -565,11 +583,48 @@ class Funcionario(Pessoa):
         self._conferir_ativo()
         if vinculo == self._vinculo:
             return
+        if not isinstance(vinculo, VinculoCLT) and any(
+                isinstance(b, ValeTransporte) for b in self._beneficios):
+            raise BeneficioInvalido(
+                "Retire o vale-transporte antes de sair da CLT.")
         anterior = self._vinculo
         self._vinculo = vinculo
         self._registrar_evento(TipoEvento.VINCULO,
                                f"Vínculo de {anterior} para {vinculo}",
                                por=por)
+
+    def beneficios(self) -> list[Beneficio]:
+        """Os benefícios que a pessoa recebe."""
+
+        return list(self._beneficios)
+
+    def _conceder_beneficio(self, beneficio: Beneficio,
+                            por: int | None = None):
+        """Acrescenta um benefício, se ele ainda não existir."""
+
+        self._conferir_ativo()
+        if any(b.nome == beneficio.nome for b in self._beneficios):
+            raise BeneficioInvalido(
+                f"{self.nome} já recebe {beneficio.nome}.")
+        if isinstance(beneficio, ValeTransporte) and \
+                not isinstance(self._vinculo, VinculoCLT):
+            raise BeneficioInvalido(
+                "O vale-transporte com desconto de 6% é só para CLT.")
+        self._beneficios.append(beneficio)
+        self._registrar_evento(TipoEvento.BENEFICIO,
+                               f"Benefício concedido: {beneficio}", por=por)
+
+    def _retirar_beneficio(self, nome: str, por: int | None = None):
+        """Tira o benefício com esse nome."""
+
+        self._conferir_ativo()
+        beneficio = next((b for b in self._beneficios if b.nome == nome),
+                         None)
+        if beneficio is None:
+            raise BeneficioInvalido(f"{self.nome} não recebe {nome}.")
+        self._beneficios.remove(beneficio)
+        self._registrar_evento(TipoEvento.BENEFICIO,
+                               f"Benefício retirado: {beneficio}", por=por)
 
     def _definir_dependentes(self, quantidade: int, por: int | None = None):
         """Troca a quantidade de dependentes do IRRF e registra."""
@@ -604,9 +659,130 @@ class Funcionario(Pessoa):
         self._registrar_evento(TipoEvento.SENHA, "Senha apagada pelo RH",
                                por=por)
 
+    # ---------------- desempenho ----------------
+    def avaliacoes(self) -> list[Avaliacao]:
+        """As avaliações recebidas, da mais antiga para a mais nova."""
+
+        return sorted(self._avaliacoes, key=lambda a: a.data)
+
+    def avaliacao_do_ano(self, ano: int) -> Avaliacao | None:
+        """A avaliação de um ano, ou None se ainda não houve."""
+
+        return next((a for a in self._avaliacoes if a.ano == ano), None)
+
+    def metas(self) -> list[Meta]:
+        """Todas as metas, pela ordem do prazo."""
+
+        return sorted(self._metas, key=lambda m: m.prazo)
+
+    def metas_em_andamento(self) -> list[Meta]:
+        """Só as metas que ainda não foram concluídas."""
+
+        return [m for m in self.metas()
+                if m.status is StatusMeta.EM_ANDAMENTO]
+
+    def treinamentos(self) -> list[Treinamento]:
+        """Os treinamentos concluídos, do mais antigo ao mais novo."""
+
+        return sorted(self._treinamentos, key=lambda t: t.concluido_em)
+
+    def horas_de_treinamento(self, ano: int | None = None) -> int:
+        """O total de horas, de um ano ou de todos."""
+
+        return sum(t.carga_horaria for t in self._treinamentos
+                   if ano is None or t.concluido_em.year == ano)
+
+    def _receber_avaliacao(self, avaliacao: Avaliacao):
+        """Guarda a avaliação. Quem avalia é um líder (rh.pessoas.lider).
+        """
+
+        self._conferir_ativo()
+        dias = (avaliacao.data - self._data_admissao).days
+        if dias < DIAS_DE_EXPERIENCIA:
+            raise AvaliacaoInvalida(
+                f"{self.nome} ainda está no período de experiência "
+                f"({DIAS_DE_EXPERIENCIA} dias depois da admissão).")
+        if self.avaliacao_do_ano(avaliacao.ano) is not None:
+            raise AvaliacaoInvalida(
+                f"{self.nome} já foi avaliado(a) em {avaliacao.ano}.")
+        self._avaliacoes.append(avaliacao)
+        # O comentário fica na avaliação, e não no histórico: o
+        # histórico registra que houve a avaliação e a nota.
+        self._registrar_evento(TipoEvento.AVALIACAO,
+                               f"Avaliação de {avaliacao.ano}: nota "
+                               f"{avaliacao.nota.value} "
+                               f"({avaliacao.nota.descricao.lower()})",
+                               avaliacao.data, avaliacao.avaliador)
+
+    def _receber_meta(self, meta: Meta):
+        """Guarda uma meta nova."""
+
+        self._conferir_ativo()
+        self._metas.append(meta)
+        self._registrar_evento(TipoEvento.META, f"Meta definida: {meta}",
+                               meta.criada_em, meta.definida_por)
+
+    def _concluir_meta(self, meta: Meta, atingida: bool, hoje: date,
+                       por: int | None = None):
+        """Conclui uma meta desta pessoa."""
+
+        if not any(m is meta for m in self._metas):
+            raise MetaInvalida(f"Essa meta não é de {self.nome}.")
+        meta.concluir(atingida, hoje, por)
+        self._registrar_evento(TipoEvento.META,
+                               f"Meta concluída: {meta}", hoje, por)
+
+    def _registrar_treinamento(self, treinamento: Treinamento):
+        """Guarda um treinamento concluído."""
+
+        self._conferir_ativo()
+        if treinamento.concluido_em < self._data_admissao:
+            raise TreinamentoInvalido(
+                "O treinamento é de antes da admissão.")
+        self._treinamentos.append(treinamento)
+        self._registrar_evento(TipoEvento.TREINAMENTO,
+                               f"Treinamento: {treinamento}",
+                               treinamento.concluido_em,
+                               treinamento.registrado_por)
+
+    # ---------------- candidaturas internas ----------------
+    def candidatar(self, vaga: Vaga, hoje: date | None = None
+                   ) -> Candidatura:
+        """Concorre a uma vaga aberta (interna ou não)."""
+
+        self._conferir_ativo()
+        if vaga.cargo is self._cargo and vaga.setor is self._setor:
+            raise CandidaturaInvalida(
+                "Você já ocupa esse cargo nesse setor.")
+        candidatura = Candidatura(self, hoje or date.today(),
+                                  self._matricula)
+        vaga.receber(candidatura)
+        self._registrar_evento(TipoEvento.CANDIDATURA,
+                               f"Candidatura à vaga {vaga.codigo} "
+                               f"({vaga.cargo.nome}, {vaga.setor.nome})",
+                               candidatura.data_inscricao, self._matricula)
+        return candidatura
+
+    def desistir(self, candidatura: Candidatura,
+                 hoje: date | None = None):
+        """Desiste de uma candidatura própria."""
+
+        if candidatura.candidato is not self:
+            raise CandidaturaInvalida("Essa candidatura não é sua.")
+        candidatura.avancar(EtapaSeletiva.DESISTIU, "Desistência",
+                            self._matricula, hoje)
+        self._registrar_evento(TipoEvento.CANDIDATURA,
+                               f"Desistência da vaga "
+                               f"{candidatura.vaga.codigo}",
+                               hoje, self._matricula)
+
     def _restaurar(self, salario: Decimal, historico: list[EventoHistorico],
                    data_desligamento: date | None, senha: dict | None,
-                   dependentes_ir: int = 0):
+                   dependentes_ir: int = 0,
+                   beneficios: list[Beneficio] | None = None,
+                   avaliacoes: list[Avaliacao] | None = None,
+                   metas: list[Meta] | None = None,
+                   treinamentos: list[Treinamento] | None = None):
         """Devolve o estado gravado num arquivo. Só o armazenamento usa.
 
         O construtor faz uma admissão nova: confere o salário com a
@@ -618,6 +794,10 @@ class Funcionario(Pessoa):
         self._historico = list(historico)
         self._senha = senha
         self._dependentes_ir = dependentes_ir
+        self._beneficios = list(beneficios or [])
+        self._avaliacoes = list(avaliacoes or [])
+        self._metas = list(metas or [])
+        self._treinamentos = list(treinamentos or [])
         if data_desligamento is not None:
             self._ativo = False
             self._data_desligamento = data_desligamento

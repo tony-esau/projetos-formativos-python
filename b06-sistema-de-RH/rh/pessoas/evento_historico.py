@@ -22,14 +22,23 @@ class TipoEvento(Enum):
     AFASTAMENTO = "Afastamento"
     VINCULO = "Vínculo"
     DEPENDENTES = "Dependentes"
+    BENEFICIO = "Benefício"
+    AVALIACAO = "Avaliação"
+    META = "Meta"
+    TREINAMENTO = "Treinamento"
+    CANDIDATURA = "Candidatura"
     # Para o registro da empresa:
     FOLHA = "Folha de pagamento"
+    REAJUSTE_SOLICITADO = "Pedido de reajuste"
+    REAJUSTE_COLETIVO = "Reajuste coletivo"
     # Os tipos abaixo vão para o registro da empresa, e não para o
     # histórico de uma pessoa.
     CADASTRO_DE_SETOR = "Cadastro de setor"
     CADASTRO_DE_CARGO = "Cadastro de cargo"
     FAIXA_SALARIAL = "Faixa salarial"
     GESTAO_DE_SETOR = "Gestão de setor"
+    VAGA = "Vaga"
+    CONTRATACAO = "Contratação"
 
 
 def agora() -> datetime:

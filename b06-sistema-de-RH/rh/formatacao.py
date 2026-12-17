@@ -1,7 +1,7 @@
 """Funções que deixam valores legíveis para mostrar ao usuário."""
 
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 
 def formatar_cpf(cpf: str) -> str:
@@ -45,3 +45,32 @@ def formatar_dia(dia: date, com_ano: bool = False) -> str:
 
     formato = "%d/%m/%Y" if com_ano else "%d/%m"
     return f"{DIAS_DA_SEMANA[dia.weekday()]} {dia.strftime(formato)}"
+
+
+def arredondar(valor: Decimal, casas: int) -> Decimal:
+    """Arredonda com o meio subindo: 12,345 com 2 casas vira 12,35.
+
+    O :.2f do f-string arredondaria 12,345 para 12,34 (o par mais
+    próximo), por isso o quantize com ROUND_HALF_UP vem antes.
+    """
+
+    return Decimal(valor).quantize(Decimal(1).scaleb(-casas),
+                                   rounding=ROUND_HALF_UP)
+
+
+def formatar_decimal(valor: Decimal, casas: int = 2) -> str:
+    """0.333 vira '0,33' (com casas=2)."""
+
+    return f"{arredondar(valor, casas)}".replace(".", ",")
+
+
+def formatar_percentual(valor: Decimal, casas: int = 1) -> str:
+    """12.345 vira '12,3%' (com casas=1)."""
+
+    return f"{formatar_decimal(valor, casas)}%"
+
+
+def formatar_data(dia: date) -> str:
+    """date(2026, 12, 17) vira '17/12/2026'."""
+
+    return dia.strftime("%d/%m/%Y")

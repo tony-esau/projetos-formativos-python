@@ -13,6 +13,8 @@ from rh.pessoas.analista_rh import AnalistaRH
 from rh.pessoas.gerente_rh import GerenteRH
 from rh.pessoas.gestor import Gestor
 from rh.ponto.afastamento import TipoAfastamento
+from rh.recrutamento.candidatura import EtapaSeletiva
+from rh.recrutamento.vaga import StatusVaga
 
 
 @pytest.fixture
@@ -235,6 +237,110 @@ def test_dependentes_voltam(copia):
     assert copia.buscar_por_matricula(8).dependentes_ir == 1
 
 
+def test_beneficios_voltam(empresa, copia):
+    for matricula in (3, 6, 8):
+        antes = empresa.buscar_por_matricula(matricula).beneficios()
+        depois = copia.buscar_por_matricula(matricula).beneficios()
+        assert [b.para_dict() for b in depois] == \
+            [b.para_dict() for b in antes]
+
+
+def test_pedido_de_reajuste_volta_e_pode_ser_aprovado(copia):
+    [pedido] = copia.reajustes_pendentes()
+    assert (pedido.nome, pedido.novo_salario) == ("Helena Rocha",
+                                                   Decimal("5000"))
+    copia.buscar_por_matricula(1).aprovar_reajuste(pedido)
+    assert copia.buscar_por_matricula(8).salario == Decimal("5000")
+
+
+def test_reajuste_recusado_volta_com_o_motivo(empresa, tmp_path):
+    [pedido] = empresa.reajustes_pendentes()
+    empresa.buscar_por_matricula(1).recusar_reajuste(pedido, "Sem verba")
+    arquivo = tmp_path / "empresa.json"
+    salvar(empresa, arquivo)
+    [lido] = carregar(arquivo).reajustes()
+    assert lido.motivo_recusa == "Sem verba"
+    assert lido.decidido_por == 1
+
+
+def test_desempenho_volta(empresa, copia):
+    for matricula in (3, 4, 5, 8):
+        antes = empresa.buscar_por_matricula(matricula)
+        depois = copia.buscar_por_matricula(matricula)
+        assert depois.avaliacoes() == antes.avaliacoes()
+        assert depois.treinamentos() == antes.treinamentos()
+        assert [(str(m), m.criada_em, m.definida_por, m.concluida_em,
+                 m.concluida_por) for m in depois.metas()] == \
+            [(str(m), m.criada_em, m.definida_por, m.concluida_em,
+              m.concluida_por) for m in antes.metas()]
+
+
+def test_meta_volta_e_pode_ser_concluida(copia):
+    ana, elias = copia.buscar_por_matricula(4), copia.buscar_por_matricula(5)
+    [meta] = elias.metas_em_andamento()
+    ana.concluir_meta(elias, meta, True)
+    assert meta.status.name == "ATINGIDA"
+
+
+def test_vagas_e_candidatos_voltam(empresa, copia):
+    assert [c.nome for c in copia.candidatos()] == \
+        [c.nome for c in empresa.candidatos()]
+    for antes, depois in zip(empresa.vagas(), copia.vagas()):
+        assert str(depois) == str(antes)
+        assert depois.descricao == antes.descricao
+        assert [c.historico() for c in depois.candidaturas()] == \
+            [c.historico() for c in antes.candidaturas()]
+
+
+def test_candidatura_interna_volta_ligada_ao_funcionario(copia):
+    fernanda = copia.buscar_por_matricula(6)
+    [c] = copia.buscar_vaga(2).candidaturas()
+    assert c.candidato is fernanda and c.interna
+
+
+def test_selecao_continua_depois_de_carregar(copia):
+    davi = copia.buscar_por_matricula(2)
+    vaga = copia.buscar_vaga(1)
+    joao = vaga.candidaturas()[0]
+    davi.mover_candidatura(joao, EtapaSeletiva.APROVADA)
+    novo = davi.contratar(joao, Decimal("6000"))
+    assert novo.nome == "João Pedro Alves"
+    assert vaga.status is StatusVaga.PREENCHIDA
+
+
+def test_le_arquivo_da_versao_10(empresa):
+    # A versão 10 não tinha vagas nem candidatos.
+    dados = empresa_para_dict(empresa)
+    dados["versao"] = 10
+    del dados["vagas"], dados["candidatos"]
+    velha = empresa_de_dict(dados)
+    assert velha.vagas() == [] and velha.candidatos() == []
+
+
+def test_le_arquivo_da_versao_9(empresa):
+    # A versão 9 não tinha avaliações, metas nem treinamentos.
+    dados = empresa_para_dict(empresa)
+    dados["versao"] = 9
+    for funcionario in dados["funcionarios"]:
+        for campo in ("avaliacoes", "metas", "treinamentos"):
+            del funcionario[campo]
+    elias = empresa_de_dict(dados).buscar_por_matricula(5)
+    assert elias.avaliacoes() == [] and elias.metas() == []
+    assert elias.treinamentos() == []
+
+
+def test_le_arquivo_da_versao_8(empresa):
+    # A versão 8 não tinha benefícios nem pedidos de reajuste.
+    dados = empresa_para_dict(empresa)
+    dados["versao"] = 8
+    del dados["reajustes"]
+    for funcionario in dados["funcionarios"]:
+        del funcionario["beneficios"]
+    velha = empresa_de_dict(dados)
+    assert velha.reajustes() == []
+    assert velha.buscar_por_matricula(3).beneficios() == []
+
+
 def test_le_arquivo_da_versao_7(empresa):
     # A versão 7 não tinha dependentes nem folhas.
     dados = empresa_para_dict(empresa)
@@ -335,6 +441,21 @@ def test_versao_desconhecida(empresa):
     lambda d: d["folhas"][0].update(competencia="13/2026"),
     lambda d: d["folhas"][0]["holerites"][0]["itens"][0].update(
         valor="-10"),
+    lambda d: d["funcionarios"][2]["beneficios"][0].update(tipo="BONUS"),
+    lambda d: d["funcionarios"][2]["beneficios"][0].update(dias=40),
+    lambda d: d["reajustes"][0].update(matricula=99),
+    lambda d: d["reajustes"][0].update(novo_salario="muito"),
+    lambda d: d["funcionarios"][4]["avaliacoes"][0].update(nota=7),
+    lambda d: d["funcionarios"][2]["avaliacoes"][0].update(comentario=""),
+    lambda d: d["funcionarios"][4]["metas"][0].update(status="TALVEZ"),
+    lambda d: d["funcionarios"][7]["treinamentos"][0].update(
+        carga_horaria=0),
+    lambda d: d["vagas"][0].update(status="TALVEZ"),
+    lambda d: d["vagas"][0].update(setor="Marketing"),
+    lambda d: d["vagas"][0]["candidaturas"][0].update(cpf="111.444.777-35"),
+    lambda d: d["vagas"][0]["candidaturas"][0].update(historico=[]),
+    lambda d: d["vagas"][1]["candidaturas"][0].update(matricula=99),
+    lambda d: d["candidatos"][0].update(email=None, telefone=None),
 ])
 def test_dados_estragados_viram_arquivo_invalido(empresa, estragar):
     dados = empresa_para_dict(empresa)

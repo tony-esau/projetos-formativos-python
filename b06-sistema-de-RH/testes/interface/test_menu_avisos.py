@@ -1,5 +1,3 @@
-from datetime import date, timedelta
-
 from rh.rotinas.alerta import Alerta, TipoAlerta
 
 from interface import menu_avisos, menu_rh

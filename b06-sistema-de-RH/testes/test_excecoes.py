@@ -1,6 +1,13 @@
 import pytest
 
 from rh.excecoes import (AfastamentoInvalido, ArquivoInvalido,
+                         CandidatoNaoAprovado, CandidaturaDuplicada,
+                         CandidaturaInvalida, VagaFechada,
+                         VagaNaoEncontrada,
+                         AvaliacaoInvalida, MetaInvalida,
+                         TreinamentoInvalido,
+                         BeneficioInvalido, PeriodoInvalido,
+                         ReajusteInvalido,
                          CargoNaoEncontrado, CompetenciaInvalida,
                          CpfDuplicado, CpfInvalido, EmailInvalido, ErroRH,
                          FaixaSalarialInvalida, FeriasSemSaldo,
@@ -22,7 +29,10 @@ EXCECOES = [CpfInvalido, EmailInvalido, TelefoneInvalido, CpfDuplicado,
             FeriasSemSaldo, PeriodoDeFeriasInvalido,
             RegistroDePontoInvalido, AfastamentoInvalido,
             TabelaFiscalNaoEncontrada, FolhaJaAprovada,
-            CompetenciaInvalida]
+            CompetenciaInvalida, BeneficioInvalido, ReajusteInvalido,
+            PeriodoInvalido, AvaliacaoInvalida, MetaInvalida,
+            TreinamentoInvalido, VagaNaoEncontrada, VagaFechada,
+            CandidaturaDuplicada, CandidaturaInvalida, CandidatoNaoAprovado]
 
 
 @pytest.mark.parametrize("excecao", EXCECOES)

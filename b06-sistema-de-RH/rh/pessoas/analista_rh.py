@@ -6,19 +6,29 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from rh.excecoes import CompetenciaInvalida, CpfDuplicado, PapelInvalido
+from rh.beneficios.beneficio import Beneficio
+from rh.desempenho.treinamento import Treinamento
+from rh.excecoes import (CandidatoNaoAprovado, CandidaturaInvalida,
+                         CompetenciaInvalida, CpfDuplicado, PapelInvalido,
+                         TreinamentoInvalido, VagaFechada,
+                         VagaNaoEncontrada,
+                         ReajusteInvalido, SalarioForaDaFaixa)
 from rh.folha.calculadora import CalculadoraFolha
 from rh.folha.competencia import Competencia
 from rh.folha.folha_pagamento import FolhaDePagamento
-from rh.organizacao.cargo import Cargo
-from rh.organizacao.setor import Setor
+from rh.folha.reajuste import SolicitacaoReajuste
 from rh.folha.vinculo import Vinculo
 from rh.formatacao import formatar_moeda
+from rh.organizacao.cargo import Cargo
+from rh.organizacao.setor import Setor
 from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
 from rh.pessoas.funcionario import Funcionario
 from rh.pessoas.gestor import Gestor
 from rh.ponto.afastamento import Afastamento, TipoAfastamento
+from rh.pessoas.candidato import Candidato
 from rh.ponto.atestado import Atestado
+from rh.recrutamento.candidatura import Candidatura, EtapaSeletiva
+from rh.recrutamento.vaga import StatusVaga, Vaga
 from rh.solicitacao import StatusSolicitacao
 
 if TYPE_CHECKING:
@@ -107,6 +117,202 @@ class AnalistaRH(Funcionario):
 
         self._empresa.conferir_funcionario(funcionario)
         funcionario._definir_dependentes(quantidade, por=self.matricula)
+
+    # ---------------- benefícios ----------------
+    def conceder_beneficio(self, funcionario: Funcionario,
+                           beneficio: Beneficio):
+        """Dá um benefício a um funcionário."""
+
+        self._empresa.conferir_funcionario(funcionario)
+        funcionario._conceder_beneficio(beneficio, por=self.matricula)
+
+    def retirar_beneficio(self, funcionario: Funcionario, nome: str):
+        """Tira um benefício de um funcionário, pelo nome."""
+
+        self._empresa.conferir_funcionario(funcionario)
+        funcionario._retirar_beneficio(nome, por=self.matricula)
+
+    # ---------------- treinamentos ----------------
+    def registrar_treinamento(self, funcionario: Funcionario, nome: str,
+                              carga_horaria: int,
+                              concluido_em: date | None = None
+                              ) -> Treinamento:
+        """Registra um treinamento que a pessoa já concluiu."""
+
+        self._empresa.conferir_funcionario(funcionario)
+        concluido_em = concluido_em or date.today()
+        if concluido_em > date.today():
+            raise TreinamentoInvalido(
+                "Só se registra um treinamento depois de concluído.")
+        treinamento = Treinamento(nome, carga_horaria, concluido_em,
+                                  self.matricula)
+        funcionario._registrar_treinamento(treinamento)
+        return treinamento
+
+    # ---------------- recrutamento ----------------
+    def criar_vaga(self, cargo: Cargo, setor: Setor, descricao: str,
+                   interna: bool = False, hoje: date | None = None) -> Vaga:
+        """Cria uma vaga e já a abre (para setores sem gestor, por
+        exemplo)."""
+
+        self._empresa.conferir_cargo(cargo)
+        self._empresa.conferir_setor(setor)
+        hoje = hoje or date.today()
+        vaga = Vaga(self._empresa.proximo_codigo_de_vaga(), cargo, setor,
+                    descricao, interna, hoje, self.matricula)
+        self._empresa.adicionar_vaga(vaga)
+        vaga.abrir(hoje)
+        self._empresa.registrar_evento(TipoEvento.VAGA,
+                                       f"Vaga criada e aberta: {vaga}",
+                                       self.matricula)
+        return vaga
+
+    def abrir_vaga(self, vaga: Vaga, hoje: date | None = None):
+        """Abre uma vaga pedida por um gestor."""
+
+        self._conferir_vaga(vaga)
+        vaga.abrir(hoje)
+        self._empresa.registrar_evento(TipoEvento.VAGA,
+                                       f"Vaga aberta: {vaga}",
+                                       self.matricula)
+
+    def cancelar_vaga(self, vaga: Vaga, motivo: str,
+                      hoje: date | None = None):
+        """Cancela a vaga; as candidaturas em andamento são encerradas."""
+
+        self._conferir_vaga(vaga)
+        vaga.cancelar(motivo, hoje, self.matricula)
+        self._empresa.registrar_evento(TipoEvento.VAGA,
+                                       f"Vaga cancelada: {vaga} "
+                                       f"({vaga.motivo})", self.matricula)
+
+    def cadastrar_candidato(self, nome: str, cpf: str,
+                            email: str | None = None,
+                            telefone: str | None = None,
+                            hoje: date | None = None) -> Candidato:
+        """Cadastra alguém de fora para concorrer às vagas externas."""
+
+        if self._empresa.cpf_em_uso(cpf):
+            raise CandidaturaInvalida(
+                f"{nome} já é funcionário(a): a candidatura é feita pelo "
+                f"menu pessoal.")
+        candidato = Candidato(nome, cpf, email, telefone, hoje)
+        self._empresa.adicionar_candidato(candidato)
+        return candidato
+
+    def inscrever(self, candidato: Candidato, vaga: Vaga,
+                  hoje: date | None = None) -> Candidatura:
+        """Inscreve um candidato de fora numa vaga aberta."""
+
+        self._conferir_vaga(vaga)
+        if self._empresa.buscar_candidato(candidato.cpf) is not candidato:
+            raise CandidaturaInvalida(
+                f"{candidato.nome} não está no cadastro de candidatos.")
+        candidatura = Candidatura(candidato, hoje or date.today(),
+                                  self.matricula)
+        vaga.receber(candidatura)
+        return candidatura
+
+    def mover_candidatura(self, candidatura: Candidatura,
+                          etapa: EtapaSeletiva, observacao: str = "",
+                          hoje: date | None = None):
+        """Passa a candidatura para outra etapa da seleção."""
+
+        self._conferir_vaga(candidatura.vaga)
+        if etapa is EtapaSeletiva.CONTRATADA:
+            raise CandidaturaInvalida(
+                "A contratação é feita por contratar(), que também "
+                "admite a pessoa.")
+        candidatura.avancar(etapa, observacao, self.matricula, hoje)
+
+    def contratar(self, candidatura: Candidatura, salario: Decimal,
+                  data_admissao: date | None = None,
+                  vinculo: Vinculo | None = None) -> Funcionario:
+        """Contrata quem foi aprovado e fecha a vaga.
+
+        De fora: a pessoa é admitida no cargo e no setor da vaga.
+        Interna: a pessoa vai para o setor da vaga, e a mudança de
+        cargo ou de salário vira um pedido de reajuste para a gerência
+        aprovar, como qualquer outro.
+        """
+
+        vaga = candidatura.vaga
+        self._conferir_vaga(vaga)
+        if vaga.status is not StatusVaga.ABERTA:
+            raise VagaFechada(f"A vaga {vaga.codigo} não está aberta.")
+        if candidatura.etapa is not EtapaSeletiva.APROVADA:
+            raise CandidatoNaoAprovado(
+                f"{candidatura.candidato.nome} está em "
+                f"{candidatura.etapa.value.lower()}: só quem foi aprovado "
+                f"pode ser contratado.")
+        hoje = data_admissao or date.today()
+        if candidatura.interna:
+            funcionario = candidatura.candidato
+            self._empresa.conferir_funcionario(funcionario)
+            novo_cargo = (vaga.cargo if vaga.cargo is not funcionario.cargo
+                          else None)
+            if novo_cargo or Decimal(salario) != funcionario.salario:
+                self.solicitar_reajuste(
+                    funcionario, salario,
+                    f"Aprovado(a) na seleção da vaga {vaga.codigo}",
+                    novo_cargo, hoje)
+            if funcionario.setor is not vaga.setor:
+                self.transferir(funcionario, vaga.setor)
+        else:
+            c = candidatura.candidato
+            funcionario = self.admitir(c.nome, c.cpf, vaga.cargo,
+                                       vaga.setor, salario, data_admissao,
+                                       c.email, c.telefone, vinculo)
+        candidatura.avancar(EtapaSeletiva.CONTRATADA, "", self.matricula,
+                            hoje)
+        vaga.preencher(hoje, self.matricula)
+        self._empresa.registrar_evento(
+            TipoEvento.CONTRATACAO,
+            f"{funcionario.nome} contratado(a) pela vaga {vaga.codigo}",
+            self.matricula)
+        return funcionario
+
+    def _conferir_vaga(self, vaga: Vaga | None):
+        """Levanta VagaNaoEncontrada se a vaga não é desta empresa."""
+
+        if vaga is None or \
+                self._empresa.buscar_vaga(vaga.codigo) is not vaga:
+            raise VagaNaoEncontrada("Essa vaga não é desta empresa.")
+
+    # ---------------- reajustes ----------------
+    def solicitar_reajuste(self, funcionario: Funcionario,
+                           novo_salario: Decimal, justificativa: str,
+                           novo_cargo: Cargo | None = None,
+                           hoje: date | None = None) -> SolicitacaoReajuste:
+        """Pede um reajuste (ou uma promoção de cargo) à gerência."""
+
+        self._empresa.conferir_funcionario(funcionario)
+        funcionario._conferir_ativo()
+        if novo_cargo is not None:
+            self._empresa.conferir_cargo(novo_cargo)
+        if not justificativa or not justificativa.strip():
+            raise ReajusteInvalido("Informe a justificativa.")
+        if any(r.matricula == funcionario.matricula
+               for r in self._empresa.reajustes_pendentes()):
+            raise ReajusteInvalido(
+                f"Já existe um pedido pendente para {funcionario.nome}.")
+        novo_salario = Decimal(novo_salario)
+        cargo = novo_cargo or funcionario.cargo
+        if novo_salario == funcionario.salario and cargo is funcionario.cargo:
+            raise ReajusteInvalido("O pedido não muda nada.")
+        if not cargo.aceita_salario(novo_salario):
+            raise SalarioForaDaFaixa(
+                f"{formatar_moeda(novo_salario)} está fora da faixa de "
+                f"{cargo}")
+        pedido = SolicitacaoReajuste(
+            funcionario.matricula, funcionario.nome, funcionario.salario,
+            novo_salario, justificativa.strip(), novo_cargo,
+            hoje or date.today(), self.matricula)
+        self._empresa.adicionar_reajuste(pedido)
+        self._empresa.registrar_evento(TipoEvento.REAJUSTE_SOLICITADO,
+                                       f"Reajuste pedido: {pedido}",
+                                       self.matricula)
+        return pedido
 
     # ---------------- folha de pagamento ----------------
     def gerar_folha(self, competencia: Competencia,
