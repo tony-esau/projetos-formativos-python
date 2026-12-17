@@ -6,9 +6,13 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from rh.excecoes import CpfDuplicado, PapelInvalido
+from rh.excecoes import CompetenciaInvalida, CpfDuplicado, PapelInvalido
+from rh.folha.calculadora import CalculadoraFolha
+from rh.folha.competencia import Competencia
+from rh.folha.folha_pagamento import FolhaDePagamento
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.setor import Setor
+from rh.folha.vinculo import Vinculo
 from rh.formatacao import formatar_moeda
 from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
 from rh.pessoas.funcionario import Funcionario
@@ -44,8 +48,8 @@ class AnalistaRH(Funcionario):
     # ---------------- admissão e desligamento ----------------
     def admitir(self, nome: str, cpf: str, cargo: Cargo, setor: Setor,
                 salario: Decimal, data_admissao: date | None = None,
-                email: str | None = None,
-                telefone: str | None = None) -> Funcionario:
+                email: str | None = None, telefone: str | None = None,
+                vinculo: Vinculo | None = None) -> Funcionario:
         """Admite e cadastra um funcionário, com a próxima matrícula.
 
         Confere tudo o que depende da empresa ANTES de criar o
@@ -60,7 +64,8 @@ class AnalistaRH(Funcionario):
         funcionario = Funcionario(nome, cpf,
                                   self._empresa.proxima_matricula(), cargo,
                                   setor, salario, data_admissao, email,
-                                  telefone, registrado_por=self.matricula)
+                                  telefone, registrado_por=self.matricula,
+                                  vinculo=vinculo)
         self._empresa.adicionar_funcionario(funcionario)
         return funcionario
 
@@ -95,6 +100,65 @@ class AnalistaRH(Funcionario):
         self._empresa.conferir_funcionario(funcionario)
         self._empresa.conferir_cargo(cargo)
         funcionario._mudar_cargo(cargo, salario, por=self.matricula)
+
+    def definir_dependentes(self, funcionario: Funcionario,
+                            quantidade: int):
+        """Troca a quantidade de dependentes para o IRRF."""
+
+        self._empresa.conferir_funcionario(funcionario)
+        funcionario._definir_dependentes(quantidade, por=self.matricula)
+
+    # ---------------- folha de pagamento ----------------
+    def gerar_folha(self, competencia: Competencia,
+                    calculadora: CalculadoraFolha | None = None,
+                    hoje: date | None = None) -> FolhaDePagamento:
+        """Calcula a folha do mês e a guarda como rascunho.
+
+        Pode ser chamada de novo enquanto a folha for rascunho: a nova
+        substitui a anterior.
+        """
+
+        hoje = hoje or date.today()
+        if competencia > Competencia.de_data(hoje):
+            raise CompetenciaInvalida(
+                f"A folha de {competencia} ainda não pode ser gerada.")
+        existente = self._empresa.folha_de(competencia)
+        if existente is not None:
+            existente.conferir_rascunho()
+        folha = FolhaDePagamento.gerar(self._empresa, competencia,
+                                       calculadora)
+        folha.gerada_por = self.matricula
+        self._empresa.guardar_folha(folha)
+        self._empresa.registrar_evento(
+            TipoEvento.FOLHA,
+            f"Folha de {competencia} gerada: {len(folha.holerites())} "
+            f"holerite(s), líquido de "
+            f"{formatar_moeda(folha.total_liquido())}", self.matricula)
+        return folha
+
+    def marcar_folha_como_paga(self, competencia: Competencia):
+        """Registra que a folha aprovada foi paga."""
+
+        folha = self._folha(competencia)
+        folha.marcar_como_paga(self.matricula)
+        self._empresa.registrar_evento(
+            TipoEvento.FOLHA, f"Folha de {competencia} paga",
+            self.matricula)
+
+    def _folha(self, competencia: Competencia) -> FolhaDePagamento:
+        """A folha do mês, ou CompetenciaInvalida se não foi gerada."""
+
+        folha = self._empresa.folha_de(competencia)
+        if folha is None:
+            raise CompetenciaInvalida(
+                f"A folha de {competencia} ainda não foi gerada.")
+        return folha
+
+    def alterar_vinculo(self, funcionario: Funcionario, vinculo: Vinculo):
+        """Troca o vínculo (de estágio para CLT, por exemplo)."""
+
+        self._empresa.conferir_funcionario(funcionario)
+        funcionario._mudar_vinculo(vinculo, por=self.matricula)
 
     def transferir(self, funcionario: Funcionario, setor: Setor):
         """Muda o funcionário de setor."""

@@ -11,6 +11,7 @@ from decimal import Decimal, InvalidOperation
 from typing import TypeVar
 
 from rh.excecoes import ErroRH
+from rh.folha.competencia import Competencia
 
 from interface import tela
 
@@ -127,6 +128,20 @@ def ler_senha(pergunta: str = "Senha") -> str:
     # getpass é chamado pelo módulo (getpass.getpass) para os testes
     # conseguirem trocá-lo por respostas prontas.
     return getpass.getpass(f"{pergunta}: ")
+
+
+def ler_competencia(pergunta: str) -> Competencia:
+    """Lê um mês no formato mm/aaaa. Enter vazio devolve o mês atual."""
+
+    while True:
+        texto = ler_texto(f"{pergunta} (mm/aaaa, Enter = mês atual)",
+                          obrigatorio=False)
+        if texto is None:
+            return Competencia.de_data(hoje())
+        try:
+            return Competencia.de_texto(texto)
+        except ValueError:
+            tela.erro("Mês inválido. Use o formato 12/2026.")
 
 
 def ler_hora(pergunta: str) -> time:

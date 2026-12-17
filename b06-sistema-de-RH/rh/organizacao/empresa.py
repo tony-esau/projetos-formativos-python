@@ -8,10 +8,14 @@ from typing import TYPE_CHECKING
 from rh.excecoes import (CargoNaoEncontrado, CpfDuplicado,
                          FuncionarioNaoEncontrado, MatriculaDuplicada,
                          NomeDuplicado, SetorNaoEncontrado)
+from rh.folha.folha_pagamento import StatusFolha
 from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
 from rh.validacao import validar_cpf
 
 if TYPE_CHECKING:
+    from rh.folha.competencia import Competencia
+    from rh.folha.folha_pagamento import FolhaDePagamento
+    from rh.folha.holerite import Holerite
     from rh.organizacao.cargo import Cargo
     from rh.organizacao.setor import Setor
     from rh.pessoas.funcionario import Funcionario
@@ -35,6 +39,8 @@ class Empresa:
         # O registro das mudanças que não são de uma pessoa só: setores,
         # cargos, faixas salariais e gestores.
         self._registro: list[EventoHistorico] = []
+        # As folhas de pagamento, uma por competência.
+        self._folhas: dict[Competencia, FolhaDePagamento] = {}
 
     @staticmethod
     def _chave(nome: str) -> str:
@@ -195,6 +201,45 @@ class Empresa:
         if novo.matricula != antigo.matricula:
             raise ValueError("O substituto precisa ter a mesma matrícula")
         self._funcionarios[novo.matricula] = novo
+
+    # ---------------- folhas de pagamento ----------------
+    def guardar_folha(self, folha: FolhaDePagamento):
+        """Guarda a folha do mês, no lugar de um rascunho anterior.
+
+        Uma folha já aprovada do mesmo mês não pode ser substituída.
+        """
+
+        anterior = self._folhas.get(folha.competencia)
+        if anterior is not None:
+            anterior.conferir_rascunho()
+        self._folhas[folha.competencia] = folha
+
+    def folha_de(self, competencia: Competencia) -> FolhaDePagamento | None:
+        """A folha do mês, ou None se ainda não foi gerada."""
+
+        return self._folhas.get(competencia)
+
+    def folhas(self) -> list[FolhaDePagamento]:
+        """Todas as folhas, da mais antiga para a mais nova."""
+
+        return [self._folhas[c] for c in sorted(self._folhas)]
+
+    def holerites_de(self, matricula: int,
+                     so_aprovados: bool = True) -> list[Holerite]:
+        """Os holerites de uma pessoa, do mais antigo ao mais novo.
+
+        Por padrão, só os de folhas aprovadas ou pagas: um rascunho
+        ainda pode mudar, e a pessoa não deve vê-lo.
+        """
+
+        holerites = []
+        for folha in self.folhas():
+            if so_aprovados and folha.status is StatusFolha.RASCUNHO:
+                continue
+            holerite = folha.holerite_de(matricula)
+            if holerite is not None:
+                holerites.append(holerite)
+        return holerites
 
     # ---------------- registro de mudanças ----------------
     def registrar_evento(self, tipo: TipoEvento, descricao: str,

@@ -10,6 +10,7 @@ from rh.excecoes import (AfastamentoInvalido, FuncionarioDesligado,
                          SenhaIncorreta, SolicitacaoNaoEncontrada)
 from rh.ferias.controle_ferias import ControleFerias
 from rh.ferias.solicitacao_ferias import SolicitacaoFerias
+from rh.folha.vinculo import Vinculo, VinculoCLT
 from rh.formatacao import formatar_cpf, formatar_moeda
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.setor import Setor
@@ -38,7 +39,8 @@ class Funcionario(Pessoa):
                  setor: Setor, salario: Decimal,
                  data_admissao: date | None = None,
                  email: str | None = None, telefone: str | None = None,
-                 *, registrado_por: int | None = None):
+                 *, registrado_por: int | None = None,
+                 vinculo: Vinculo | None = None):
         """Admite o funcionário, colocando-o no setor e no histórico.
 
         O * antes de registrado_por obriga a passá-lo pelo nome
@@ -60,6 +62,11 @@ class Funcionario(Pessoa):
         self._cargo = cargo
         self._setor = setor
         self._salario = salario
+        # Composição de novo: o vínculo é um objeto que o funcionário
+        # tem. Sem nenhum informado, a admissão é pela CLT.
+        self._vinculo = vinculo or VinculoCLT()
+        # Quantos dependentes a pessoa declarou para o IRRF.
+        self._dependentes_ir = 0
         self._ativo = True
         self._data_desligamento: date | None = None
         self._historico: list[EventoHistorico] = []
@@ -107,6 +114,19 @@ class Funcionario(Pessoa):
         """O setor atual. Muda só por _mudar_setor."""
 
         return self._setor
+
+    @property
+    def vinculo(self) -> Vinculo:
+        """O vínculo (CLT, estágio ou PJ). Muda só por _mudar_vinculo."""
+
+        return self._vinculo
+
+    @property
+    def dependentes_ir(self) -> int:
+        """Os dependentes para o IRRF. Muda só por _definir_dependentes.
+        """
+
+        return self._dependentes_ir
 
     @property
     def ativo(self) -> bool:
@@ -179,7 +199,8 @@ class Funcionario(Pessoa):
             f"{self.nome} · matrícula {self.matricula} · {situacao}",
             f"CPF: {formatar_cpf(self.cpf)}",
             f"Cargo: {self.cargo.nome} · Setor: {self.setor.nome}",
-            f"Salário: {formatar_moeda(self.salario)}",
+            f"Salário: {formatar_moeda(self.salario)} · "
+            f"Vínculo: {self.vinculo}",
             f"Admissão: {self.data_admissao:%d/%m/%Y}",
             f"E-mail: {self.email or '-'} · Telefone: {self.telefone or '-'}",
         ]
@@ -538,6 +559,32 @@ class Funcionario(Pessoa):
             f"De {anterior.nome} para {cargo.nome}, com salário de "
             f"{formatar_moeda(novo_salario)}", por=por)
 
+    def _mudar_vinculo(self, vinculo: Vinculo, por: int | None = None):
+        """Troca o vínculo, se for diferente do atual, e registra."""
+
+        self._conferir_ativo()
+        if vinculo == self._vinculo:
+            return
+        anterior = self._vinculo
+        self._vinculo = vinculo
+        self._registrar_evento(TipoEvento.VINCULO,
+                               f"Vínculo de {anterior} para {vinculo}",
+                               por=por)
+
+    def _definir_dependentes(self, quantidade: int, por: int | None = None):
+        """Troca a quantidade de dependentes do IRRF e registra."""
+
+        self._conferir_ativo()
+        if quantidade < 0:
+            raise ValueError("A quantidade de dependentes não é negativa.")
+        if quantidade == self._dependentes_ir:
+            return
+        anterior = self._dependentes_ir
+        self._dependentes_ir = quantidade
+        self._registrar_evento(TipoEvento.DEPENDENTES,
+                               f"Dependentes para o IRRF: de {anterior} "
+                               f"para {quantidade}", por=por)
+
     def _mudar_setor(self, setor: Setor, por: int | None = None):
         """Transfere para outro setor, atualizando os dois setores."""
 
@@ -558,7 +605,8 @@ class Funcionario(Pessoa):
                                por=por)
 
     def _restaurar(self, salario: Decimal, historico: list[EventoHistorico],
-                   data_desligamento: date | None, senha: dict | None):
+                   data_desligamento: date | None, senha: dict | None,
+                   dependentes_ir: int = 0):
         """Devolve o estado gravado num arquivo. Só o armazenamento usa.
 
         O construtor faz uma admissão nova: confere o salário com a
@@ -569,6 +617,7 @@ class Funcionario(Pessoa):
         self._salario = Decimal(salario)
         self._historico = list(historico)
         self._senha = senha
+        self._dependentes_ir = dependentes_ir
         if data_desligamento is not None:
             self._ativo = False
             self._data_desligamento = data_desligamento

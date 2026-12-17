@@ -20,6 +20,10 @@ class TipoEvento(Enum):
     PONTO = "Ponto"
     ATESTADO = "Atestado"
     AFASTAMENTO = "Afastamento"
+    VINCULO = "Vínculo"
+    DEPENDENTES = "Dependentes"
+    # Para o registro da empresa:
+    FOLHA = "Folha de pagamento"
     # Os tipos abaixo vão para o registro da empresa, e não para o
     # histórico de uma pessoa.
     CADASTRO_DE_SETOR = "Cadastro de setor"

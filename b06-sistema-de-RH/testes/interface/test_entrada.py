@@ -4,6 +4,7 @@ from decimal import Decimal
 import pytest
 
 from interface import entrada
+from rh.folha.competencia import Competencia
 from rh.validacao import validar_cpf
 
 
@@ -73,3 +74,11 @@ def test_escolher_item_cancelado_ou_vazio(digitar):
     digitar("0")
     assert entrada.escolher_item("Cores", ["azul"]) is None
     assert entrada.escolher_item("Cores", []) is None
+
+
+def test_ler_competencia(digitar):
+    digitar("13/2026", "03/2026")
+    assert entrada.ler_competencia("Mês") == Competencia(2026, 3)
+    digitar("")
+    assert entrada.ler_competencia("Mês") == Competencia.de_data(
+        date.today())

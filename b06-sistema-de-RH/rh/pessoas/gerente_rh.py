@@ -6,6 +6,7 @@ from decimal import Decimal
 
 from rh.excecoes import PapelInvalido, SalarioForaDaFaixa
 from rh.ferias.solicitacao_ferias import SolicitacaoFerias
+from rh.folha.competencia import Competencia
 from rh.formatacao import formatar_moeda
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.setor import Setor
@@ -72,6 +73,22 @@ class GerenteRH(AnalistaRH):
             TipoEvento.GESTAO_DE_SETOR,
             f"{gestor.nome} passou a gerenciar o setor {setor.nome}"
             f"{troca} ({motivo})", self.matricula)
+
+    # ---------------- folha de pagamento ----------------
+    def aprovar_folha(self, competencia: Competencia):
+        """Aprova a folha do mês. Quem gerou não pode aprovar.
+
+        É a segregação de funções: a mesma pessoa não deve fazer e
+        conferir o próprio trabalho, ainda mais quando há dinheiro.
+        """
+
+        folha = self._folha(competencia)
+        if folha.gerada_por == self.matricula:
+            raise PapelInvalido("Quem gerou a folha não pode aprová-la.")
+        folha.aprovar(self.matricula)
+        self._empresa.registrar_evento(
+            TipoEvento.FOLHA, f"Folha de {competencia} aprovada",
+            self.matricula)
 
     # ---------------- férias de quem não tem gestor ----------------
     def ferias_pendentes(self) -> list[tuple[Funcionario,
