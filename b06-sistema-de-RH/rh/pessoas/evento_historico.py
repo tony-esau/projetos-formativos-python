@@ -16,6 +16,10 @@ class TipoEvento(Enum):
     DESLIGAMENTO = "Desligamento"
     CONTATO = "Contato"
     SENHA = "Senha"
+    FERIAS = "Férias"
+    PONTO = "Ponto"
+    ATESTADO = "Atestado"
+    AFASTAMENTO = "Afastamento"
     # Os tipos abaixo vão para o registro da empresa, e não para o
     # histórico de uma pessoa.
     CADASTRO_DE_SETOR = "Cadastro de setor"

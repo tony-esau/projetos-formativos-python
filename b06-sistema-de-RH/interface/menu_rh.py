@@ -15,6 +15,8 @@ from rh.validacao import validar_cpf, validar_email, validar_telefone
 
 from interface import entrada, tela
 from interface.menu import Opcao, rodar_menu
+from interface.menu_afastamentos import escolher_tipo, validar_atestados
+from interface.menu_ferias import decidir_ferias
 from interface.menu_funcionario import (mostrar_eventos, mostrar_ficha,
                                         opcoes_do_funcionario)
 
@@ -194,6 +196,22 @@ def ver_registro_da_empresa(empresa: Empresa):
     mostrar_eventos(empresa.registro(), empresa)
 
 
+def registrar_afastamento(empresa: Empresa, usuario: AnalistaRH):
+    """Registra um afastamento sem atestado, como uma licença."""
+
+    funcionario = escolher_funcionario(empresa)
+    if funcionario is None:
+        return
+    tipo = escolher_tipo()
+    if tipo is None:
+        return
+    inicio = entrada.ler_data("Primeiro dia")
+    fim = entrada.ler_data("Último dia")
+    afastamento = usuario.registrar_afastamento(funcionario, tipo, inicio,
+                                                fim)
+    tela.sucesso(f"Afastamento registrado: {afastamento}.")
+
+
 # ---------------- setores e cargos ----------------
 def cadastrar_setor(usuario: AnalistaRH):
     """Pergunta o nome e cadastra um setor."""
@@ -263,9 +281,9 @@ def menu_funcionarios(empresa: Empresa, usuario: AnalistaRH,
 
     rodar_menu("Funcionários", [
         Opcao("Listar ativos",
-         lambda: listar_funcionarios(empresa.funcionarios_ativos())),
+              lambda: listar_funcionarios(empresa.funcionarios_ativos())),
         Opcao("Listar todos, com os desligados",
-         lambda: listar_funcionarios(empresa.funcionarios())),
+              lambda: listar_funcionarios(empresa.funcionarios())),
         Opcao("Ver ficha e histórico", lambda: ver_ficha(empresa)),
         Opcao("Admitir", lambda: admitir(empresa, usuario)),
         Opcao("Desligar", lambda: desligar(empresa, usuario)),
@@ -275,6 +293,9 @@ def menu_funcionarios(empresa: Empresa, usuario: AnalistaRH,
               lambda: transferir(empresa, usuario)),
         Opcao("Redefinir senha",
               lambda: redefinir_senha(empresa, usuario)),
+        Opcao("Validar atestados", lambda: validar_atestados(usuario)),
+        Opcao("Registrar afastamento",
+              lambda: registrar_afastamento(empresa, usuario)),
     ], depois=salvar)
 
 
@@ -298,9 +319,11 @@ def menu_gerencia(empresa: Empresa, usuario: GerenteRH, salvar: Salvar):
     rodar_menu("Gerência", [
         Opcao("Promover a gestor", lambda: promover(empresa, usuario)),
         Opcao("Definir gestor de um setor",
-         lambda: definir_gestor(empresa, usuario)),
+              lambda: definir_gestor(empresa, usuario)),
         Opcao("Definir faixa salarial de um cargo",
-         lambda: definir_faixa(empresa, usuario)),
+              lambda: definir_faixa(empresa, usuario)),
+        Opcao("Decidir férias de quem não tem gestor",
+              lambda: decidir_ferias(usuario)),
     ], depois=salvar)
 
 

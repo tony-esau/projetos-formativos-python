@@ -93,6 +93,18 @@ class Solicitacao:
 
         self._mudar_status(StatusSolicitacao.CANCELADA, por)
 
+    def _restaurar_status(self, status: StatusSolicitacao,
+                          motivo_recusa: str | None,
+                          decidido_por: int | None,
+                          decidido_em: datetime | None):
+        """Devolve o status gravado num arquivo. Só o armazenamento usa.
+        """
+
+        self._status = status
+        self._motivo_recusa = motivo_recusa
+        self._decidido_por = decidido_por
+        self._decidido_em = decidido_em
+
     def _mudar_status(self, novo: StatusSolicitacao, por: int | None):
         """Muda o status, se o caminho for permitido, e guarda quem fez."""
 

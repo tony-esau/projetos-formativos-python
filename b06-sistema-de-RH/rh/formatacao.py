@@ -1,5 +1,6 @@
 """Funções que deixam valores legíveis para mostrar ao usuário."""
 
+from datetime import date, timedelta
 from decimal import Decimal
 
 
@@ -17,3 +18,30 @@ def formatar_moeda(valor: Decimal) -> str:
     texto = f"{valor:,.2f}"
     texto = texto.replace(",", "_").replace(".", ",").replace("_", ".")
     return f"R$ {texto}"
+
+
+def formatar_horas(duracao: timedelta, sinal: bool = False) -> str:
+    """timedelta(hours=3, minutes=20) vira '3h20'.
+
+    Com sinal=True, mostra '+3h20' ou '-0h45', útil para saldos.
+    """
+
+    minutos = round(duracao.total_seconds() / 60)
+    prefixo = "-" if minutos < 0 else ("+" if sinal else "")
+    # divmod devolve o quociente e o resto de uma vez: horas e minutos.
+    horas, resto = divmod(abs(minutos), 60)
+    return f"{prefixo}{horas}h{resto:02d}"
+
+
+DIAS_DA_SEMANA = ("seg", "ter", "qua", "qui", "sex", "sáb", "dom")
+
+
+def formatar_dia(dia: date, com_ano: bool = False) -> str:
+    """'ter 15/12' (ou 'ter 15/12/2026').
+
+    O %a do strftime daria o nome em inglês, conforme o idioma do
+    sistema; a tupla garante o português em qualquer computador.
+    """
+
+    formato = "%d/%m/%Y" if com_ano else "%d/%m"
+    return f"{DIAS_DA_SEMANA[dia.weekday()]} {dia.strftime(formato)}"

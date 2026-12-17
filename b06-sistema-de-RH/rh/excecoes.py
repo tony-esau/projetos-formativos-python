@@ -78,9 +78,21 @@ class TransicaoDeStatusInvalida(ErroRH):
     """A solicitação não pode ir do status atual para o pedido."""
 
 
+class SolicitacaoNaoEncontrada(ErroRH):
+    """A solicitação não pertence ao funcionário informado."""
+
+
 class FeriasSemSaldo(ErroRH):
     """Não há dias de férias suficientes para o pedido."""
 
 
 class PeriodoDeFeriasInvalido(ErroRH):
     """As datas ou a divisão das férias não seguem as regras."""
+
+
+class RegistroDePontoInvalido(ErroRH):
+    """O registro de ponto quebra a ordem ou cai num dia sem trabalho."""
+
+
+class AfastamentoInvalido(ErroRH):
+    """As datas do atestado ou do afastamento não seguem as regras."""

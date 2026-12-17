@@ -5,6 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 from rh.excecoes import PapelInvalido, SalarioForaDaFaixa
+from rh.ferias.solicitacao_ferias import SolicitacaoFerias
 from rh.formatacao import formatar_moeda
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.setor import Setor
@@ -12,6 +13,7 @@ from rh.pessoas.analista_rh import AnalistaRH
 from rh.pessoas.evento_historico import TipoEvento
 from rh.pessoas.funcionario import Funcionario
 from rh.pessoas.gestor import Gestor
+from rh.solicitacao import StatusSolicitacao
 
 
 class GerenteRH(AnalistaRH):
@@ -70,6 +72,53 @@ class GerenteRH(AnalistaRH):
             TipoEvento.GESTAO_DE_SETOR,
             f"{gestor.nome} passou a gerenciar o setor {setor.nome}"
             f"{troca} ({motivo})", self.matricula)
+
+    # ---------------- férias de quem não tem gestor ----------------
+    def ferias_pendentes(self) -> list[tuple[Funcionario,
+                                             SolicitacaoFerias]]:
+        """Pedidos pendentes que cabem ao gerente de RH decidir.
+
+        São os de quem está num setor sem gestor, e os do próprio
+        gestor do setor. Tem o mesmo nome do método do Gestor: a
+        interface chama ferias_pendentes() sem saber quem é quem.
+        """
+
+        return [(f, s) for f in self._empresa.funcionarios_ativos()
+                if self._cabe_a_mim(f)
+                for s in f.solicitacoes_ferias()
+                if s.status is StatusSolicitacao.PENDENTE]
+
+    def aprovar_ferias(self, funcionario: Funcionario,
+                       solicitacao: SolicitacaoFerias):
+        """Aprova as férias de quem não tem gestor acima."""
+
+        self._conferir_quem_decide(funcionario)
+        funcionario._decidir_ferias(solicitacao, True, por=self.matricula)
+
+    def recusar_ferias(self, funcionario: Funcionario,
+                       solicitacao: SolicitacaoFerias, motivo: str):
+        """Recusa as férias de quem não tem gestor acima."""
+
+        self._conferir_quem_decide(funcionario)
+        funcionario._decidir_ferias(solicitacao, False, motivo,
+                                    por=self.matricula)
+
+    def _cabe_a_mim(self, funcionario: Funcionario) -> bool:
+        """True se as férias dessa pessoa são decididas pelo gerente."""
+
+        gestor = funcionario.setor.gestor
+        return funcionario is not self and gestor in (None, funcionario)
+
+    def _conferir_quem_decide(self, funcionario: Funcionario):
+        """Levanta PapelInvalido se não cabe ao gerente decidir."""
+
+        self._empresa.conferir_funcionario(funcionario)
+        if funcionario is self:
+            raise PapelInvalido("Ninguém decide as próprias férias.")
+        if not self._cabe_a_mim(funcionario):
+            raise PapelInvalido(
+                f"Quem decide as férias de {funcionario.nome} é o gestor "
+                f"do setor, {funcionario.setor.gestor.nome}.")
 
     def definir_faixa_salarial(self, cargo: Cargo, minimo: Decimal,
                                maximo: Decimal):

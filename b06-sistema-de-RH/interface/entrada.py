@@ -100,6 +100,13 @@ def ler_decimal(pergunta: str) -> Decimal:
             return valor
 
 
+def hoje() -> date:
+    """A data de hoje. Fica numa função para os testes poderem trocá-la.
+    """
+
+    return date.today()
+
+
 def ler_data(pergunta: str) -> date:
     """Lê uma data dd/mm/aaaa. Enter vazio devolve a data de hoje."""
 

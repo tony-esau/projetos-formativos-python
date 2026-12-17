@@ -17,6 +17,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from rh.excecoes import ArquivoInvalido, ErroRH
+from rh.ferias.solicitacao_ferias import SolicitacaoFerias
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.empresa import Empresa
 from rh.organizacao.setor import Setor
@@ -25,13 +26,21 @@ from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
 from rh.pessoas.funcionario import Funcionario
 from rh.pessoas.gerente_rh import GerenteRH
 from rh.pessoas.gestor import Gestor
+from rh.ponto.afastamento import Afastamento, TipoAfastamento
+from rh.ponto.atestado import Atestado
+from rh.ponto.banco_de_horas import BancoDeHoras
+from rh.ponto.registro_ponto import RegistroPonto, TipoRegistro
+from rh.solicitacao import StatusSolicitacao
 
-VERSAO = 3
+VERSAO = 6
 # Arquivos que ainda sabemos ler. Os campos que surgiram depois ficam
 # desconhecidos (None ou vazios) ao ler um arquivo mais antigo:
 # - versão 1: sem o horário dos eventos;
-# - versão 2: sem quem fez cada mudança e sem o registro da empresa.
-VERSOES_ACEITAS = {1, 2, 3}
+# - versão 2: sem quem fez cada mudança e sem o registro da empresa;
+# - versão 3: sem as férias;
+# - versão 4: sem o ponto (o controle começa no dia da leitura);
+# - versão 5: sem atestados e afastamentos.
+VERSOES_ACEITAS = {1, 2, 3, 4, 5, 6}
 
 # Do nome gravado no arquivo para a classe. Um dicionário assim evita
 # uma fila de if/elif e garante que só essas classes são criadas.
@@ -48,6 +57,73 @@ def evento_para_dict(evento: EventoHistorico) -> dict:
             "descricao": evento.descricao,
             "registrado_em": registrado.isoformat() if registrado else None,
             "registrado_por": evento.registrado_por}
+
+
+def _data_ou_none(valor: date | datetime | None) -> str | None:
+    """Data (ou data e hora) em texto ISO, ou None."""
+
+    return valor.isoformat() if valor else None
+
+
+def ferias_para_dict(solicitacao: SolicitacaoFerias) -> dict:
+    """Um pedido de férias como dicionário."""
+
+    return {"periodo": solicitacao.periodo.inicio.isoformat(),
+            "inicio": solicitacao.inicio.isoformat(),
+            "dias": solicitacao.dias,
+            "data_pedido": solicitacao.data_pedido.isoformat(),
+            "status": solicitacao.status.name,
+            "motivo_recusa": solicitacao.motivo_recusa,
+            "decidido_por": solicitacao.decidido_por,
+            "decidido_em": _data_ou_none(solicitacao.decidido_em)}
+
+
+def ponto_para_dict(ponto: BancoDeHoras) -> dict:
+    """O ponto como dicionário. As chaves de um dict em JSON precisam
+    ser textos, então os dias das justificativas viram texto ISO.
+    """
+
+    return {"inicio": ponto.inicio.isoformat(),
+            "registros": [{"quando": r.quando.isoformat(),
+                           "tipo": r.tipo.name}
+                          for r in ponto.registros()],
+            "justificativas": {dia.isoformat(): motivo for dia, motivo
+                               in ponto.justificativas().items()}}
+
+
+def status_para_dict(solicitacao) -> dict:
+    """Os campos de status de qualquer Solicitacao (férias, atestado)."""
+
+    return {"status": solicitacao.status.name,
+            "motivo_recusa": solicitacao.motivo_recusa,
+            "decidido_por": solicitacao.decidido_por,
+            "decidido_em": _data_ou_none(solicitacao.decidido_em)}
+
+
+def atestado_para_dict(atestado: Atestado) -> dict:
+    """Um atestado como dicionário."""
+
+    return {"inicio": atestado.inicio.isoformat(), "dias": atestado.dias,
+            "arquivo": atestado.arquivo,
+            "data_envio": atestado.data_envio.isoformat(),
+            **status_para_dict(atestado)}
+
+
+def afastamento_para_dict(afastamento: Afastamento,
+                          atestados: list[Atestado]) -> dict:
+    """Um afastamento como dicionário.
+
+    O atestado de origem vira a posição dele na lista de atestados:
+    no arquivo, um objeto não pode apontar para outro, então a ligação
+    é guardada como um número.
+    """
+
+    origem = afastamento.atestado
+    return {"tipo": afastamento.tipo.name,
+            "inicio": afastamento.inicio.isoformat(),
+            "fim": afastamento.fim.isoformat(),
+            "atestado": atestados.index(origem) if origem else None,
+            "registrado_por": afastamento.registrado_por}
 
 
 def funcionario_para_dict(funcionario: Funcionario) -> dict:
@@ -68,6 +144,13 @@ def funcionario_para_dict(funcionario: Funcionario) -> dict:
                               if funcionario.data_desligamento else None),
         "senha": funcionario._senha,
         "historico": [evento_para_dict(e) for e in funcionario.historico()],
+        "ferias": [ferias_para_dict(s)
+                   for s in funcionario.solicitacoes_ferias()],
+        "ponto": ponto_para_dict(funcionario._ponto),
+        "atestados": [atestado_para_dict(a)
+                      for a in funcionario.atestados()],
+        "afastamentos": [afastamento_para_dict(a, funcionario.atestados())
+                         for a in funcionario.afastamentos()],
     }
     if isinstance(funcionario, Gestor):
         gerido = funcionario.setor_gerido
@@ -105,6 +188,60 @@ def evento_de_dict(dados: dict) -> EventoHistorico:
         dados.get("registrado_por"))
 
 
+def ferias_de_dict(funcionario: Funcionario, dados: dict):
+    """Recria um pedido de férias dentro do controle do funcionário."""
+
+    solicitacao = funcionario._ferias._restaurar(
+        date.fromisoformat(dados["periodo"]),
+        date.fromisoformat(dados["inicio"]), dados["dias"],
+        date.fromisoformat(dados["data_pedido"]))
+    status_de_dict(solicitacao, dados)
+
+
+def status_de_dict(solicitacao, dados: dict):
+    """Devolve a qualquer Solicitacao o status gravado."""
+
+    decidido_em = dados["decidido_em"]
+    solicitacao._restaurar_status(
+        StatusSolicitacao[dados["status"]], dados["motivo_recusa"],
+        dados["decidido_por"],
+        datetime.fromisoformat(decidido_em) if decidido_em else None)
+
+
+def afastamentos_de_dict(funcionario: Funcionario, dados: dict):
+    """Devolve ao funcionário os atestados e os afastamentos gravados."""
+
+    atestados = []
+    for item in dados.get("atestados", []):
+        atestado = Atestado(date.fromisoformat(item["inicio"]),
+                            item["dias"], item["arquivo"],
+                            date.fromisoformat(item["data_envio"]))
+        status_de_dict(atestado, item)
+        atestados.append(atestado)
+    afastamentos = []
+    for item in dados.get("afastamentos", []):
+        origem = item["atestado"]
+        afastamentos.append(Afastamento(
+            TipoAfastamento[item["tipo"]],
+            date.fromisoformat(item["inicio"]),
+            date.fromisoformat(item["fim"]),
+            atestados[origem] if origem is not None else None,
+            item["registrado_por"]))
+    funcionario._restaurar_afastamentos(atestados, afastamentos)
+
+
+def ponto_de_dict(funcionario: Funcionario, dados: dict):
+    """Devolve ao funcionário o ponto gravado."""
+
+    funcionario._ponto._restaurar(
+        date.fromisoformat(dados["inicio"]),
+        [RegistroPonto(datetime.fromisoformat(r["quando"]),
+                       TipoRegistro[r["tipo"]])
+         for r in dados["registros"]],
+        {date.fromisoformat(dia): motivo
+         for dia, motivo in dados["justificativas"].items()})
+
+
 def funcionario_de_dict(empresa: Empresa, dados: dict) -> Funcionario:
     """Recria um funcionário e o cadastra na empresa."""
 
@@ -129,6 +266,11 @@ def funcionario_de_dict(empresa: Empresa, dados: dict) -> Funcionario:
         [evento_de_dict(e) for e in dados["historico"]],
         date.fromisoformat(desligamento) if desligamento else None,
         dados["senha"])
+    for pedido in dados.get("ferias", []):
+        ferias_de_dict(funcionario, pedido)
+    if "ponto" in dados:
+        ponto_de_dict(funcionario, dados["ponto"])
+    afastamentos_de_dict(funcionario, dados)
     empresa.adicionar_funcionario(funcionario)
     return funcionario
 

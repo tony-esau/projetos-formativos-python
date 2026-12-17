@@ -11,6 +11,14 @@ from rh.validacao import validar_email, validar_telefone
 
 from interface import entrada, tela
 from interface.menu import Opcao, rodar_menu
+from interface.menu_afastamentos import (enviar_atestado,
+                                         mostrar_afastamentos,
+                                         resumo_afastamentos)
+from interface.menu_ferias import (cancelar_ferias, decidir_ferias,
+                                   mostrar_ferias, pedir_ferias,
+                                   resumo_ferias)
+from interface.menu_ponto import (bater_ponto, justificar_falta,
+                                  mostrar_ponto, resumo_ponto)
 
 
 def autor(evento: EventoHistorico, empresa: Empresa | None = None) -> str:
@@ -46,6 +54,9 @@ def mostrar_ficha(funcionario: Funcionario, empresa: Empresa | None = None):
     """Mostra o resumo e o histórico do funcionário."""
 
     print(funcionario.resumo())
+    print(resumo_ferias(funcionario))
+    print(resumo_ponto(funcionario))
+    print(resumo_afastamentos(funcionario))
     tela.secao("Histórico")
     mostrar_eventos(funcionario.historico(), empresa)
 
@@ -96,14 +107,28 @@ def opcoes_do_funcionario(usuario: Funcionario) -> list[Opcao]:
     """
 
     opcoes = [
+        Opcao("Bater ponto", lambda: bater_ponto(usuario)),
+        Opcao("Meu ponto e banco de horas",
+              lambda: mostrar_ponto(usuario)),
         Opcao("Ver meus dados", lambda: mostrar_ficha(usuario)),
         Opcao("Atualizar e-mail e telefone",
               lambda: atualizar_contato(usuario)),
         Opcao("Trocar senha", lambda: trocar_senha(usuario)),
+        Opcao("Minhas férias", lambda: mostrar_ferias(usuario)),
+        Opcao("Pedir férias", lambda: pedir_ferias(usuario)),
+        Opcao("Cancelar um pedido de férias",
+              lambda: cancelar_ferias(usuario)),
+        Opcao("Enviar atestado", lambda: enviar_atestado(usuario)),
+        Opcao("Meus atestados e afastamentos",
+              lambda: mostrar_afastamentos(usuario)),
     ]
     if isinstance(usuario, Gestor):
         opcoes.append(Opcao("Ver minha equipe",
                             lambda: mostrar_equipe(usuario)))
+        opcoes.append(Opcao("Decidir férias da equipe",
+                            lambda: decidir_ferias(usuario)))
+        opcoes.append(Opcao("Justificar falta da equipe",
+                            lambda: justificar_falta(usuario)))
     return opcoes
 
 
