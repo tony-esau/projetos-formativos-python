@@ -6,7 +6,7 @@ resto da interface não precisa conferir o que foi digitado.
 
 import getpass
 from collections.abc import Callable
-from datetime import date, datetime
+from datetime import date, datetime, time
 from decimal import Decimal, InvalidOperation
 from typing import TypeVar
 
@@ -127,6 +127,17 @@ def ler_senha(pergunta: str = "Senha") -> str:
     # getpass é chamado pelo módulo (getpass.getpass) para os testes
     # conseguirem trocá-lo por respostas prontas.
     return getpass.getpass(f"{pergunta}: ")
+
+
+def ler_hora(pergunta: str) -> time:
+    """Lê uma hora no formato hh:mm."""
+
+    while True:
+        texto = ler_texto(f"{pergunta} (hh:mm)")
+        try:
+            return datetime.strptime(texto, "%H:%M").time()
+        except ValueError:
+            tela.erro("Hora inválida. Use o formato 17:30.")
 
 
 def confirmar(pergunta: str) -> bool:

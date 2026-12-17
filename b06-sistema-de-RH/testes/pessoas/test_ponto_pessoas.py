@@ -151,3 +151,20 @@ def test_promocao_mantem_o_ponto(empresa, gerente, ana):
                                           empresa.buscar_setor("TI"))
     assert len(promovida.registros_ponto(INICIO)) == 4
     assert promovida.faltas() == ana.faltas()
+
+
+# ---------------- batida lançada pelo RH ----------------
+def test_rh_lanca_a_saida_esquecida(analista, ana):
+    ana.bater_ponto(em(INICIO, 8))
+    registro = analista.lancar_batida(ana, em(INICIO, 17))
+    assert registro.tipo.name == "SAIDA"
+    assert ana.horas_trabalhadas(INICIO) == timedelta(hours=9)
+    evento = ana.historico()[-1]
+    assert evento.tipo is TipoEvento.PONTO
+    assert evento.registrado_por == analista.matricula
+    assert "Batida lançada pelo RH" in evento.descricao
+
+
+def test_ninguem_lanca_no_proprio_ponto(analista):
+    with pytest.raises(PapelInvalido, match="próprio ponto"):
+        analista.lancar_batida(analista, em(HOJE, 8))

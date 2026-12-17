@@ -41,10 +41,12 @@ def pedir_ferias(funcionario: Funcionario):
 
 
 def cancelar_ferias(funcionario: Funcionario):
-    """Escolhe um pedido ativo e o cancela."""
+    """Escolhe um pedido que ainda não começou e o cancela."""
 
-    ativos = [s for s in funcionario.solicitacoes_ferias() if s.ativa]
-    pedido = entrada.escolher_item("Pedidos que ainda valem", ativos)
+    ativos = [s for s in funcionario.solicitacoes_ferias()
+              if s.ativa and s.inicio > entrada.hoje()]
+    pedido = entrada.escolher_item("Pedidos que ainda podem ser "
+                                   "cancelados", ativos)
     if pedido is not None and entrada.confirmar("Cancelar este pedido?"):
         funcionario.cancelar_ferias(pedido)
         tela.sucesso("Pedido cancelado.")

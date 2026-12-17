@@ -28,7 +28,8 @@ def test_gestora_aprova_pela_tela(digitar):
     ana, elias = (empresa.buscar_por_matricula(m) for m in (4, 5))
     digitar("1", "s")            # o único pedido, e aprovar
     menu_ferias.decidir_ferias(ana)
-    [pedido] = elias.solicitacoes_ferias()
+    # O pedido novo é o último: os anteriores são férias já tiradas.
+    pedido = elias.solicitacoes_ferias()[-1]
     assert pedido.status is StatusSolicitacao.APROVADA
 
 
@@ -37,7 +38,7 @@ def test_gerente_recusa_pela_tela(digitar):
     carla, bruno = (empresa.buscar_por_matricula(m) for m in (1, 3))
     digitar("1", "n", "Auditoria em fevereiro")
     menu_ferias.decidir_ferias(carla)
-    [pedido] = bruno.solicitacoes_ferias()
+    pedido = bruno.solicitacoes_ferias()[-1]
     assert pedido.motivo_recusa == "Auditoria em fevereiro"
 
 
@@ -54,7 +55,8 @@ def test_cancelar_pela_tela(digitar):
     fernanda = empresa_de_exemplo().buscar_por_matricula(6)
     digitar("1", "s")
     menu_ferias.cancelar_ferias(fernanda)
-    [pedido] = fernanda.solicitacoes_ferias()
+    # Só o pedido futuro aparece na lista: as férias passadas não.
+    pedido = fernanda.solicitacoes_ferias()[-1]
     assert pedido.status is StatusSolicitacao.CANCELADA
 
 
