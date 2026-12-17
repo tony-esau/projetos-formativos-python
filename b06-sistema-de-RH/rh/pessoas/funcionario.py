@@ -299,6 +299,18 @@ class Funcionario(Pessoa):
 
         return len(self.faltas(inicio, fim))
 
+    def _lancar_batida(self, quando: datetime,
+                       por: int | None = None) -> RegistroPonto:
+        """Uma batida lançada pelo RH, com hora passada, e registrada no
+        histórico. Serve para fechar uma entrada que ficou sem saída.
+        """
+
+        registro = self.bater_ponto(quando)
+        self._registrar_evento(TipoEvento.PONTO,
+                               f"Batida lançada pelo RH: {registro} de "
+                               f"{quando:%d/%m/%Y}", por=por)
+        return registro
+
     def _justificar_falta(self, dia: date, motivo: str,
                           por: int | None = None):
         """Justifica uma falta e registra no histórico."""

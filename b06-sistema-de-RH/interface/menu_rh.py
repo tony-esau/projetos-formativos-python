@@ -1,6 +1,7 @@
 """Os menus do RH: funcionários, setores e cargos, e gerência."""
 
 from collections.abc import Callable
+from datetime import datetime
 
 from rh.excecoes import CpfDuplicado
 from rh.formatacao import formatar_cpf, formatar_moeda
@@ -16,6 +17,7 @@ from rh.validacao import validar_cpf, validar_email, validar_telefone
 from interface import entrada, tela
 from interface.menu import Opcao, rodar_menu
 from interface.menu_afastamentos import escolher_tipo, validar_atestados
+from interface.menu_avisos import mostrar_avisos, texto_da_opcao
 from interface.menu_ferias import decidir_ferias
 from interface.menu_funcionario import (mostrar_eventos, mostrar_ficha,
                                         opcoes_do_funcionario)
@@ -196,6 +198,21 @@ def ver_registro_da_empresa(empresa: Empresa):
     mostrar_eventos(empresa.registro(), empresa)
 
 
+def lancar_batida(empresa: Empresa, usuario: AnalistaRH):
+    """Lança uma batida esquecida, com o dia e a hora informados."""
+
+    funcionario = escolher_funcionario(empresa)
+    if funcionario is None:
+        return
+    dia = entrada.ler_data("Dia da batida")
+    hora = entrada.ler_hora("Hora da batida")
+    # astimezone() põe o fuso do computador, como nas batidas normais.
+    quando = datetime.combine(dia, hora).astimezone()
+    registro = usuario.lancar_batida(funcionario, quando)
+    tela.sucesso(f"{registro} de {dia:%d/%m/%Y} lançada para "
+                 f"{funcionario.nome}.")
+
+
 def registrar_afastamento(empresa: Empresa, usuario: AnalistaRH):
     """Registra um afastamento sem atestado, como uma licença."""
 
@@ -296,6 +313,8 @@ def menu_funcionarios(empresa: Empresa, usuario: AnalistaRH,
         Opcao("Validar atestados", lambda: validar_atestados(usuario)),
         Opcao("Registrar afastamento",
               lambda: registrar_afastamento(empresa, usuario)),
+        Opcao("Lançar batida esquecida",
+              lambda: lancar_batida(empresa, usuario)),
     ], depois=salvar)
 
 
@@ -327,13 +346,16 @@ def menu_gerencia(empresa: Empresa, usuario: GerenteRH, salvar: Salvar):
     ], depois=salvar)
 
 
-def menu_rh(empresa: Empresa, usuario: AnalistaRH, salvar: Salvar):
+def menu_rh(empresa: Empresa, usuario: AnalistaRH, salvar: Salvar,
+            avisos: list | None = None):
     """O menu principal do RH. O GerenteRH vê a opção Gerência.
 
     salvar é chamada depois de cada ação que deu certo.
     """
 
+    avisos = avisos or []
     opcoes = [
+        Opcao(texto_da_opcao(avisos), lambda: mostrar_avisos(avisos)),
         Opcao("Funcionários",
               lambda: menu_funcionarios(empresa, usuario, salvar),
               submenu=True),

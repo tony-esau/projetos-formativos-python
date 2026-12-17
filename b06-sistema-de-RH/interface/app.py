@@ -12,6 +12,7 @@ from rh.excecoes import ErroRH
 from rh.organizacao.empresa import Empresa
 from rh.pessoas.analista_rh import AnalistaRH
 from rh.pessoas.funcionario import Funcionario
+from rh.rotinas.agendador import AgendadorRotinas
 
 from interface import entrada, tela
 from interface.configuracao import configurar_empresa
@@ -110,12 +111,18 @@ def entrar(empresa: Empresa,
 
 def abrir_menu(empresa: Empresa, usuario: Funcionario,
                salvar_tudo: Callable[[], None]):
-    """Abre o menu certo para o papel de quem entrou."""
+    """Roda as rotinas e abre o menu certo para quem entrou.
 
+    As rotinas rodam a cada entrada, para os avisos estarem sempre em
+    dia; cada pessoa vê só os avisos do seu papel.
+    """
+
+    alertas = AgendadorRotinas(empresa).executar(entrada.hoje())
+    avisos = AgendadorRotinas.visiveis_para(usuario, alertas)
     if isinstance(usuario, AnalistaRH):
-        menu_rh(empresa, usuario, salvar_tudo)
+        menu_rh(empresa, usuario, salvar_tudo, avisos)
     else:
-        menu_funcionario(usuario, salvar_tudo)
+        menu_funcionario(usuario, salvar_tudo, avisos)
 
 
 def main(arquivo: Path = ARQUIVO_DADOS):

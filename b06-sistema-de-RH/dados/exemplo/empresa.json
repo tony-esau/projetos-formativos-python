@@ -66,11 +66,72 @@
           "data": "2019-02-04",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Gerente de RH no setor RH, com salário de R$ 9.500,00",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": null
         }
       ],
-      "ferias": [],
+      "ferias": [
+        {
+          "periodo": "2019-02-04",
+          "inicio": "2020-04-06",
+          "dias": 30,
+          "data_pedido": "2020-02-21",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2020-02-04",
+          "inicio": "2021-04-05",
+          "dias": 30,
+          "data_pedido": "2021-02-19",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2021-02-04",
+          "inicio": "2022-04-04",
+          "dias": 30,
+          "data_pedido": "2022-02-18",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2022-02-04",
+          "inicio": "2023-04-10",
+          "dias": 30,
+          "data_pedido": "2023-02-24",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2023-02-04",
+          "inicio": "2024-04-08",
+          "dias": 30,
+          "data_pedido": "2024-02-23",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2024-02-04",
+          "inicio": "2025-04-07",
+          "dias": 30,
+          "data_pedido": "2025-02-21",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        }
+      ],
       "ponto": {
         "inicio": "2026-11-23",
         "registros": [
@@ -386,11 +447,52 @@
           "data": "2021-07-12",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Analista de RH no setor RH, com salário de R$ 4.200,00",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": null
         }
       ],
-      "ferias": [],
+      "ferias": [
+        {
+          "periodo": "2021-07-12",
+          "inicio": "2022-09-12",
+          "dias": 30,
+          "data_pedido": "2022-07-29",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2022-07-12",
+          "inicio": "2023-09-11",
+          "dias": 30,
+          "data_pedido": "2023-07-28",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2023-07-12",
+          "inicio": "2024-09-09",
+          "dias": 30,
+          "data_pedido": "2024-07-26",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2024-07-12",
+          "inicio": "2025-09-15",
+          "dias": 30,
+          "data_pedido": "2025-08-01",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        }
+      ],
       "ponto": {
         "inicio": "2026-11-23",
         "registros": [
@@ -706,20 +808,40 @@
           "data": "2022-03-01",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Analista financeiro no setor Financeiro, com salário de R$ 4.100,00",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "FERIAS",
           "descricao": "Férias pedidas: 25/01/2027 a 08/02/2027 (15 dias) · Pendente",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 3
         }
       ],
       "ferias": [
         {
           "periodo": "2022-03-01",
+          "inicio": "2023-05-01",
+          "dias": 30,
+          "data_pedido": "2023-03-17",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2023-03-01",
+          "inicio": "2024-04-29",
+          "dias": 30,
+          "data_pedido": "2024-03-15",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2024-03-01",
           "inicio": "2027-01-25",
           "dias": 15,
           "data_pedido": "2026-12-17",
@@ -1044,18 +1166,69 @@
           "data": "2020-09-14",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 7.800,00",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "PROMOCAO",
           "descricao": "Promoção a gestor(a) do setor TI",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 1
         }
       ],
-      "ferias": [],
+      "ferias": [
+        {
+          "periodo": "2020-09-14",
+          "inicio": "2021-11-15",
+          "dias": 30,
+          "data_pedido": "2021-10-01",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2021-09-14",
+          "inicio": "2022-11-14",
+          "dias": 30,
+          "data_pedido": "2022-09-30",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2022-09-14",
+          "inicio": "2023-11-13",
+          "dias": 30,
+          "data_pedido": "2023-09-29",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2023-09-14",
+          "inicio": "2024-11-18",
+          "dias": 30,
+          "data_pedido": "2024-10-04",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2024-09-14",
+          "inicio": "2025-11-17",
+          "dias": 30,
+          "data_pedido": "2025-10-03",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        }
+      ],
       "ponto": {
         "inicio": "2026-11-23",
         "registros": [
@@ -1372,27 +1545,47 @@
           "data": "2023-01-09",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 5.200,00",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "FERIAS",
           "descricao": "Férias pedidas: 18/01/2027 a 06/02/2027 (20 dias) · Pendente",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 5
         },
         {
           "data": "2026-12-17",
           "tipo": "PONTO",
           "descricao": "Falta de 25/11/2026 justificada: Consulta médica com declaração",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 4
         }
       ],
       "ferias": [
         {
           "periodo": "2023-01-09",
+          "inicio": "2024-03-11",
+          "dias": 30,
+          "data_pedido": "2024-01-26",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2024-01-09",
+          "inicio": "2025-03-10",
+          "dias": 30,
+          "data_pedido": "2025-01-24",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2025-01-09",
           "inicio": "2027-01-18",
           "dias": 20,
           "data_pedido": "2026-12-17",
@@ -1703,34 +1896,44 @@
           "data": "2024-05-20",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Vendedor no setor Vendas, com salário de R$ 2.600,00",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "FERIAS",
           "descricao": "Férias pedidas: 15/02/2027 a 16/03/2027 (30 dias) · Pendente",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 6
         },
         {
           "data": "2026-12-17",
           "tipo": "FERIAS",
           "descricao": "Férias aprovadas: 15/02/2027 a 16/03/2027 (30 dias) · Aprovada",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 1
         }
       ],
       "ferias": [
         {
           "periodo": "2024-05-20",
+          "inicio": "2025-07-21",
+          "dias": 30,
+          "data_pedido": "2025-06-06",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2025-05-20",
           "inicio": "2027-02-15",
           "dias": 30,
           "data_pedido": "2026-12-17",
           "status": "APROVADA",
           "motivo_recusa": null,
           "decidido_por": 1,
-          "decidido_em": "2026-12-17T08:29:59-03:00"
+          "decidido_em": "2026-12-17T09:08:34-03:00"
         }
       ],
       "ponto": {
@@ -2048,25 +2251,56 @@
           "data": "2022-11-03",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Vendedor no setor Vendas, com salário de R$ 2.200,00",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "REAJUSTE",
           "descricao": "Salário de R$ 2.200,00 para R$ 2.450,00",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-06-30",
           "tipo": "DESLIGAMENTO",
           "descricao": "Desligamento do setor Vendas",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 2
         }
       ],
-      "ferias": [],
+      "ferias": [
+        {
+          "periodo": "2022-11-03",
+          "inicio": "2024-01-01",
+          "dias": 30,
+          "data_pedido": "2023-11-17",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2023-11-03",
+          "inicio": "2025-01-06",
+          "dias": 30,
+          "data_pedido": "2024-11-22",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        },
+        {
+          "periodo": "2024-11-03",
+          "inicio": "2026-01-05",
+          "dias": 30,
+          "data_pedido": "2025-11-21",
+          "status": "APROVADA",
+          "motivo_recusa": null,
+          "decidido_por": 1,
+          "decidido_em": null
+        }
+      ],
       "ponto": {
         "inicio": "2026-12-17",
         "registros": [],
@@ -2093,14 +2327,14 @@
           "data": "2025-02-17",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 4.500,00",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "ATESTADO",
           "descricao": "Atestado enviado: 30/11/2026 a 30/11/2026 (1 dia(s)) · Pendente",
-          "registrado_em": "2026-12-17T08:29:59-03:00",
+          "registrado_em": "2026-12-17T09:08:34-03:00",
           "registrado_por": 8
         }
       ],
@@ -2403,35 +2637,35 @@
       "data": "2026-12-17",
       "tipo": "CADASTRO_DE_CARGO",
       "descricao": "Cargo Analista financeiro cadastrado, com faixa de R$ 3.000,00 a R$ 5.500,00",
-      "registrado_em": "2026-12-17T08:29:59-03:00",
+      "registrado_em": "2026-12-17T09:08:34-03:00",
       "registrado_por": 1
     },
     {
       "data": "2026-12-17",
       "tipo": "CADASTRO_DE_CARGO",
       "descricao": "Cargo Desenvolvedor cadastrado, com faixa de R$ 4.000,00 a R$ 9.000,00",
-      "registrado_em": "2026-12-17T08:29:59-03:00",
+      "registrado_em": "2026-12-17T09:08:34-03:00",
       "registrado_por": 1
     },
     {
       "data": "2026-12-17",
       "tipo": "CADASTRO_DE_CARGO",
       "descricao": "Cargo Vendedor cadastrado, com faixa de R$ 1.800,00 a R$ 3.500,00",
-      "registrado_em": "2026-12-17T08:29:59-03:00",
+      "registrado_em": "2026-12-17T09:08:34-03:00",
       "registrado_por": 1
     },
     {
       "data": "2026-12-17",
       "tipo": "CADASTRO_DE_CARGO",
       "descricao": "Cargo Coordenador cadastrado, com faixa de R$ 6.000,00 a R$ 10.000,00",
-      "registrado_em": "2026-12-17T08:29:59-03:00",
+      "registrado_em": "2026-12-17T09:08:34-03:00",
       "registrado_por": 1
     },
     {
       "data": "2026-12-17",
       "tipo": "GESTAO_DE_SETOR",
       "descricao": "Ana Souza passou a gerenciar o setor TI (promoção)",
-      "registrado_em": "2026-12-17T08:29:59-03:00",
+      "registrado_em": "2026-12-17T09:08:34-03:00",
       "registrado_por": 1
     }
   ]

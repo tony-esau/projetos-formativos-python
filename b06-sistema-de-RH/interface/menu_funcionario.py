@@ -11,6 +11,7 @@ from rh.validacao import validar_email, validar_telefone
 
 from interface import entrada, tela
 from interface.menu import Opcao, rodar_menu
+from interface.menu_avisos import mostrar_avisos, texto_da_opcao
 from interface.menu_afastamentos import (enviar_atestado,
                                          mostrar_afastamentos,
                                          resumo_afastamentos)
@@ -99,7 +100,8 @@ def mostrar_equipe(gestor: Gestor):
     tela.tabela([("Matr.", 5), ("Nome", 26), ("Cargo", 22)], linhas)
 
 
-def opcoes_do_funcionario(usuario: Funcionario) -> list[Opcao]:
+def opcoes_do_funcionario(usuario: Funcionario,
+                          avisos: list | None = None) -> list[Opcao]:
     """As opções do menu pessoal. O gestor ganha uma a mais.
 
     lambda cria uma função pequena, sem nome. Aqui ela guarda o usuário
@@ -122,6 +124,10 @@ def opcoes_do_funcionario(usuario: Funcionario) -> list[Opcao]:
         Opcao("Meus atestados e afastamentos",
               lambda: mostrar_afastamentos(usuario)),
     ]
+    # O RH mostra os avisos no menu principal; aqui, só se vierem.
+    if avisos is not None:
+        opcoes.insert(0, Opcao(texto_da_opcao(avisos),
+                               lambda: mostrar_avisos(avisos)))
     if isinstance(usuario, Gestor):
         opcoes.append(Opcao("Ver minha equipe",
                             lambda: mostrar_equipe(usuario)))
@@ -132,8 +138,10 @@ def opcoes_do_funcionario(usuario: Funcionario) -> list[Opcao]:
     return opcoes
 
 
-def menu_funcionario(usuario: Funcionario, salvar: Callable[[], None]):
+def menu_funcionario(usuario: Funcionario, salvar: Callable[[], None],
+                     avisos: list | None = None):
     """O menu pessoal de qualquer funcionário."""
 
     rodar_menu(f"{usuario.nome} · {usuario.papel()}",
-               opcoes_do_funcionario(usuario), "Sair", salvar)
+               opcoes_do_funcionario(usuario, avisos or []), "Sair",
+               salvar)

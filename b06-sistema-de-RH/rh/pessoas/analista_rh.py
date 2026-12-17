@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -143,6 +143,14 @@ class AnalistaRH(Funcionario):
 
         self._empresa.conferir_funcionario(funcionario)
         return funcionario._afastar(tipo, inicio, fim, por=self.matricula)
+
+    def lancar_batida(self, funcionario: Funcionario, quando: datetime):
+        """Lança uma batida esquecida, com a hora informada."""
+
+        self._empresa.conferir_funcionario(funcionario)
+        if funcionario is self:
+            raise PapelInvalido("Ninguém lança batida no próprio ponto.")
+        return funcionario._lancar_batida(quando, por=self.matricula)
 
     def _conferir_atestado_de_outro(self, funcionario: Funcionario):
         """Ninguém valida o próprio atestado."""

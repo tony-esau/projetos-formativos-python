@@ -12,6 +12,7 @@ from rh.organizacao.empresa import Empresa
 from rh.organizacao.setor import Setor
 from rh.pessoas.analista_rh import AnalistaRH
 from rh.pessoas.gerente_rh import GerenteRH
+from rh.solicitacao import StatusSolicitacao
 
 
 def empresa_de_exemplo() -> Empresa:
@@ -65,6 +66,7 @@ def empresa_de_exemplo() -> Empresa:
                      empresa.buscar_setor("TI"), Decimal("4500"),
                      date(2025, 2, 17))
 
+    _ferias_anteriores(empresa, gerente.matricula)
     ana = gerente.promover_a_gestor(ana, empresa.buscar_setor("TI"))
     analista.reajustar_salario(gustavo, Decimal("2450"))
     analista.desligar(gustavo, date(2026, 6, 30))
@@ -93,6 +95,27 @@ def _segunda_da_segunda_semana() -> date:
     """A segunda-feira da segunda semana simulada."""
 
     return _segunda_tres_semanas_atras() + timedelta(weeks=1)
+
+
+def _ferias_anteriores(empresa: Empresa, aprovador: int):
+    """Dá a cada ativo as férias dos anos antes do sistema existir.
+
+    Cada período, menos o mais recente, ganha 30 dias de férias já
+    tiradas, como se viessem de um arquivo antigo. O Bruno fica também
+    com o penúltimo período em aberto, para o exemplo ter férias
+    vencidas. Sem isso, quem foi admitido anos atrás teria todos os
+    períodos vencidos, o que não acontece numa empresa de verdade.
+    """
+
+    for funcionario in empresa.funcionarios_ativos():
+        abertos = 2 if funcionario.nome == "Bruno Reis" else 1
+        periodos = funcionario.periodos_aquisitivos()
+        for periodo in periodos[:len(periodos) - abertos]:
+            inicio = _segunda_depois(periodo.fim + timedelta(days=60))
+            ferias = funcionario._ferias._restaurar(
+                periodo.inicio, inicio, 30, inicio - timedelta(days=45))
+            ferias._restaurar_status(StatusSolicitacao.APROVADA, None,
+                                     aprovador, None)
 
 
 def _segunda_tres_semanas_atras() -> date:

@@ -132,10 +132,10 @@ def test_autor_e_registro_da_empresa_voltam(empresa, copia):
 
 
 def test_ferias_voltam_com_status_e_decisao(empresa, copia):
-    # No exemplo, a Fernanda (6) tem férias aprovadas pela Carla (1), e
-    # o Elias (5) tem um pedido pendente.
-    original = empresa.buscar_por_matricula(6).solicitacoes_ferias()[0]
-    [pedido] = copia.buscar_por_matricula(6).solicitacoes_ferias()
+    # No exemplo, a Fernanda (6) tem férias futuras aprovadas pela Carla
+    # (1), as últimas da lista, e o Elias (5) tem um pedido pendente.
+    original = empresa.buscar_por_matricula(6).solicitacoes_ferias()[-1]
+    pedido = copia.buscar_por_matricula(6).solicitacoes_ferias()[-1]
     assert str(pedido) == str(original)
     assert pedido.decidido_por == 1
     assert pedido.decidido_em == original.decidido_em
@@ -149,12 +149,12 @@ def test_ferias_voltam_com_status_e_decisao(empresa, copia):
 def test_ferias_recusadas_guardam_o_motivo(empresa, tmp_path):
     ana = empresa.buscar_por_matricula(4)
     elias = empresa.buscar_por_matricula(5)
-    [pedido] = elias.solicitacoes_ferias()
+    [(_, pedido)] = ana.ferias_pendentes()
     ana.recusar_ferias(elias, pedido, "Entrega do projeto")
     arquivo = tmp_path / "empresa.json"
     salvar(empresa, arquivo)
-    [volta] = carregar(arquivo).buscar_por_matricula(5) \
-        .solicitacoes_ferias()
+    volta = carregar(arquivo).buscar_por_matricula(5) \
+        .solicitacoes_ferias()[-1]
     assert volta.motivo_recusa == "Entrega do projeto"
 
 
