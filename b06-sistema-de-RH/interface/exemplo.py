@@ -7,6 +7,8 @@ validação: não são de ninguém.
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
+from rh.folha.competencia import Competencia
+from rh.folha.vinculo import VinculoPJ
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.empresa import Empresa
 from rh.organizacao.setor import Setor
@@ -66,6 +68,8 @@ def empresa_de_exemplo() -> Empresa:
                      empresa.buscar_setor("TI"), Decimal("4500"),
                      date(2025, 2, 17))
 
+    # O Elias passou a prestar serviço como PJ.
+    analista.alterar_vinculo(elias, VinculoPJ())
     _ferias_anteriores(empresa, gerente.matricula)
     ana = gerente.promover_a_gestor(ana, empresa.buscar_setor("TI"))
     analista.reajustar_salario(gustavo, Decimal("2450"))
@@ -88,6 +92,16 @@ def empresa_de_exemplo() -> Empresa:
     # que espera o RH.
     helena.enviar_atestado(_segunda_da_segunda_semana(), 1,
                            "atestado_helena.pdf")
+    # A Helena declarou um dependente para o IRRF.
+    analista.definir_dependentes(helena, 1)
+
+    # A folha do mês passado: gerada pelo Davi, aprovada pela Carla e
+    # paga. Assim, todos já têm um holerite para ver.
+    mes_passado = Competencia.de_data(date.today().replace(day=1)
+                                      - timedelta(days=1))
+    analista.gerar_folha(mes_passado)
+    gerente.aprovar_folha(mes_passado)
+    analista.marcar_folha_como_paga(mes_passado)
     return empresa
 
 

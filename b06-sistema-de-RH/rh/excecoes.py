@@ -96,3 +96,15 @@ class RegistroDePontoInvalido(ErroRH):
 
 class AfastamentoInvalido(ErroRH):
     """As datas do atestado ou do afastamento não seguem as regras."""
+
+
+class TabelaFiscalNaoEncontrada(ErroRH):
+    """Não há tabela de INSS e IRRF para o ano pedido."""
+
+
+class FolhaJaAprovada(ErroRH):
+    """A folha do mês já foi aprovada e não pode mais ser recalculada."""
+
+
+class CompetenciaInvalida(ErroRH):
+    """O mês pedido para a folha não existe ou ainda não pode ser usado."""

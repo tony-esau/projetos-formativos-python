@@ -11,6 +11,7 @@ def test_admitir_pela_interface(digitar, capsys):
             "4",                 # cargo: Desenvolvedor
             "3",                 # setor: TI
             "9500", "6000",      # o primeiro está fora da faixa
+            "1",                 # vínculo: CLT
             "",                  # data: hoje
             "email-ruim", "joao@x.com",
             "")                  # sem telefone

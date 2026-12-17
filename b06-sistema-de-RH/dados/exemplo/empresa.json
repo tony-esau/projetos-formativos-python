@@ -1,5 +1,5 @@
 {
-  "versao": 6,
+  "versao": 8,
   "nome": "Cariri Tecnologia Ltda",
   "setores": [
     {
@@ -58,6 +58,8 @@
       "cargo": "Gerente de RH",
       "setor": "RH",
       "salario": "9500",
+      "vinculo": "CLT",
+      "dependentes_ir": 0,
       "data_admissao": "2019-02-04",
       "data_desligamento": null,
       "senha": null,
@@ -66,7 +68,7 @@
           "data": "2019-02-04",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Gerente de RH no setor RH, com salário de R$ 9.500,00",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": null
         }
       ],
@@ -439,6 +441,8 @@
       "cargo": "Analista de RH",
       "setor": "RH",
       "salario": "4200",
+      "vinculo": "CLT",
+      "dependentes_ir": 0,
       "data_admissao": "2021-07-12",
       "data_desligamento": null,
       "senha": null,
@@ -447,7 +451,7 @@
           "data": "2021-07-12",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Analista de RH no setor RH, com salário de R$ 4.200,00",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": null
         }
       ],
@@ -800,6 +804,8 @@
       "cargo": "Analista financeiro",
       "setor": "Financeiro",
       "salario": "4100",
+      "vinculo": "CLT",
+      "dependentes_ir": 0,
       "data_admissao": "2022-03-01",
       "data_desligamento": null,
       "senha": null,
@@ -808,14 +814,14 @@
           "data": "2022-03-01",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Analista financeiro no setor Financeiro, com salário de R$ 4.100,00",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "FERIAS",
           "descricao": "Férias pedidas: 25/01/2027 a 08/02/2027 (15 dias) · Pendente",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 3
         }
       ],
@@ -1158,6 +1164,8 @@
       "cargo": "Desenvolvedor",
       "setor": "TI",
       "salario": "7800",
+      "vinculo": "CLT",
+      "dependentes_ir": 0,
       "data_admissao": "2020-09-14",
       "data_desligamento": null,
       "senha": null,
@@ -1166,14 +1174,14 @@
           "data": "2020-09-14",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 7.800,00",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "PROMOCAO",
           "descricao": "Promoção a gestor(a) do setor TI",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 1
         }
       ],
@@ -1537,6 +1545,8 @@
       "cargo": "Desenvolvedor",
       "setor": "TI",
       "salario": "5200",
+      "vinculo": "PJ",
+      "dependentes_ir": 0,
       "data_admissao": "2023-01-09",
       "data_desligamento": null,
       "senha": null,
@@ -1545,21 +1555,28 @@
           "data": "2023-01-09",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 5.200,00",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
+          "registrado_por": 2
+        },
+        {
+          "data": "2026-12-17",
+          "tipo": "VINCULO",
+          "descricao": "Vínculo de CLT para PJ",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "FERIAS",
           "descricao": "Férias pedidas: 18/01/2027 a 06/02/2027 (20 dias) · Pendente",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 5
         },
         {
           "data": "2026-12-17",
           "tipo": "PONTO",
           "descricao": "Falta de 25/11/2026 justificada: Consulta médica com declaração",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 4
         }
       ],
@@ -1888,6 +1905,8 @@
       "cargo": "Vendedor",
       "setor": "Vendas",
       "salario": "2600",
+      "vinculo": "CLT",
+      "dependentes_ir": 0,
       "data_admissao": "2024-05-20",
       "data_desligamento": null,
       "senha": null,
@@ -1896,21 +1915,21 @@
           "data": "2024-05-20",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Vendedor no setor Vendas, com salário de R$ 2.600,00",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "FERIAS",
           "descricao": "Férias pedidas: 15/02/2027 a 16/03/2027 (30 dias) · Pendente",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 6
         },
         {
           "data": "2026-12-17",
           "tipo": "FERIAS",
           "descricao": "Férias aprovadas: 15/02/2027 a 16/03/2027 (30 dias) · Aprovada",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 1
         }
       ],
@@ -1933,7 +1952,7 @@
           "status": "APROVADA",
           "motivo_recusa": null,
           "decidido_por": 1,
-          "decidido_em": "2026-12-17T09:08:34-03:00"
+          "decidido_em": "2026-12-17T10:01:01-03:00"
         }
       ],
       "ponto": {
@@ -2243,6 +2262,8 @@
       "cargo": "Vendedor",
       "setor": "Vendas",
       "salario": "2450",
+      "vinculo": "CLT",
+      "dependentes_ir": 0,
       "data_admissao": "2022-11-03",
       "data_desligamento": "2026-06-30",
       "senha": null,
@@ -2251,21 +2272,21 @@
           "data": "2022-11-03",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Vendedor no setor Vendas, com salário de R$ 2.200,00",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "REAJUSTE",
           "descricao": "Salário de R$ 2.200,00 para R$ 2.450,00",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-06-30",
           "tipo": "DESLIGAMENTO",
           "descricao": "Desligamento do setor Vendas",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 2
         }
       ],
@@ -2319,6 +2340,8 @@
       "cargo": "Desenvolvedor",
       "setor": "TI",
       "salario": "4500",
+      "vinculo": "CLT",
+      "dependentes_ir": 1,
       "data_admissao": "2025-02-17",
       "data_desligamento": null,
       "senha": null,
@@ -2327,15 +2350,22 @@
           "data": "2025-02-17",
           "tipo": "ADMISSAO",
           "descricao": "Admissão como Desenvolvedor no setor TI, com salário de R$ 4.500,00",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 2
         },
         {
           "data": "2026-12-17",
           "tipo": "ATESTADO",
           "descricao": "Atestado enviado: 30/11/2026 a 30/11/2026 (1 dia(s)) · Pendente",
-          "registrado_em": "2026-12-17T09:08:34-03:00",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
           "registrado_por": 8
+        },
+        {
+          "data": "2026-12-17",
+          "tipo": "DEPENDENTES",
+          "descricao": "Dependentes para o IRRF: de 0 para 1",
+          "registrado_em": "2026-12-17T10:01:01-03:00",
+          "registrado_por": 2
         }
       ],
       "ferias": [],
@@ -2637,36 +2667,211 @@
       "data": "2026-12-17",
       "tipo": "CADASTRO_DE_CARGO",
       "descricao": "Cargo Analista financeiro cadastrado, com faixa de R$ 3.000,00 a R$ 5.500,00",
-      "registrado_em": "2026-12-17T09:08:34-03:00",
+      "registrado_em": "2026-12-17T10:01:01-03:00",
       "registrado_por": 1
     },
     {
       "data": "2026-12-17",
       "tipo": "CADASTRO_DE_CARGO",
       "descricao": "Cargo Desenvolvedor cadastrado, com faixa de R$ 4.000,00 a R$ 9.000,00",
-      "registrado_em": "2026-12-17T09:08:34-03:00",
+      "registrado_em": "2026-12-17T10:01:01-03:00",
       "registrado_por": 1
     },
     {
       "data": "2026-12-17",
       "tipo": "CADASTRO_DE_CARGO",
       "descricao": "Cargo Vendedor cadastrado, com faixa de R$ 1.800,00 a R$ 3.500,00",
-      "registrado_em": "2026-12-17T09:08:34-03:00",
+      "registrado_em": "2026-12-17T10:01:01-03:00",
       "registrado_por": 1
     },
     {
       "data": "2026-12-17",
       "tipo": "CADASTRO_DE_CARGO",
       "descricao": "Cargo Coordenador cadastrado, com faixa de R$ 6.000,00 a R$ 10.000,00",
-      "registrado_em": "2026-12-17T09:08:34-03:00",
+      "registrado_em": "2026-12-17T10:01:01-03:00",
       "registrado_por": 1
     },
     {
       "data": "2026-12-17",
       "tipo": "GESTAO_DE_SETOR",
       "descricao": "Ana Souza passou a gerenciar o setor TI (promoção)",
-      "registrado_em": "2026-12-17T09:08:34-03:00",
+      "registrado_em": "2026-12-17T10:01:01-03:00",
       "registrado_por": 1
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "FOLHA",
+      "descricao": "Folha de 11/2026 gerada: 7 holerite(s), líquido de R$ 32.052,31",
+      "registrado_em": "2026-12-17T10:01:01-03:00",
+      "registrado_por": 2
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "FOLHA",
+      "descricao": "Folha de 11/2026 aprovada",
+      "registrado_em": "2026-12-17T10:01:01-03:00",
+      "registrado_por": 1
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "FOLHA",
+      "descricao": "Folha de 11/2026 paga",
+      "registrado_em": "2026-12-17T10:01:01-03:00",
+      "registrado_por": 2
+    }
+  ],
+  "folhas": [
+    {
+      "competencia": "2026-11",
+      "status": "PAGA",
+      "gerada_por": 2,
+      "aprovada_por": 1,
+      "paga_por": 2,
+      "holerites": [
+        {
+          "matricula": 1,
+          "nome": "Carla Lima",
+          "cargo": "Gerente de RH",
+          "setor": "RH",
+          "vinculo": "CLT",
+          "itens": [
+            {
+              "descricao": "Salário",
+              "tipo": "PROVENTO",
+              "valor": "9500"
+            },
+            {
+              "descricao": "INSS",
+              "tipo": "DESCONTO",
+              "valor": "988.09"
+            },
+            {
+              "descricao": "IRRF",
+              "tipo": "DESCONTO",
+              "valor": "1432.05"
+            }
+          ]
+        },
+        {
+          "matricula": 2,
+          "nome": "Davi Melo",
+          "cargo": "Analista de RH",
+          "setor": "RH",
+          "vinculo": "CLT",
+          "itens": [
+            {
+              "descricao": "Salário",
+              "tipo": "PROVENTO",
+              "valor": "4200"
+            },
+            {
+              "descricao": "INSS",
+              "tipo": "DESCONTO",
+              "valor": "392.60"
+            }
+          ]
+        },
+        {
+          "matricula": 3,
+          "nome": "Bruno Reis",
+          "cargo": "Analista financeiro",
+          "setor": "Financeiro",
+          "vinculo": "CLT",
+          "itens": [
+            {
+              "descricao": "Salário",
+              "tipo": "PROVENTO",
+              "valor": "4100"
+            },
+            {
+              "descricao": "INSS",
+              "tipo": "DESCONTO",
+              "valor": "380.60"
+            }
+          ]
+        },
+        {
+          "matricula": 4,
+          "nome": "Ana Souza",
+          "cargo": "Desenvolvedor",
+          "setor": "TI",
+          "vinculo": "CLT",
+          "itens": [
+            {
+              "descricao": "Salário",
+              "tipo": "PROVENTO",
+              "valor": "7800"
+            },
+            {
+              "descricao": "INSS",
+              "tipo": "DESCONTO",
+              "valor": "893.51"
+            },
+            {
+              "descricao": "IRRF",
+              "tipo": "DESCONTO",
+              "valor": "990.55"
+            }
+          ]
+        },
+        {
+          "matricula": 5,
+          "nome": "Elias Nunes",
+          "cargo": "Desenvolvedor",
+          "setor": "TI",
+          "vinculo": "PJ",
+          "itens": [
+            {
+              "descricao": "Valor do contrato",
+              "tipo": "PROVENTO",
+              "valor": "5200"
+            }
+          ]
+        },
+        {
+          "matricula": 6,
+          "nome": "Fernanda Alves",
+          "cargo": "Vendedor",
+          "setor": "Vendas",
+          "vinculo": "CLT",
+          "itens": [
+            {
+              "descricao": "Salário",
+              "tipo": "PROVENTO",
+              "valor": "2600"
+            },
+            {
+              "descricao": "INSS",
+              "tipo": "DESCONTO",
+              "valor": "209.69"
+            }
+          ]
+        },
+        {
+          "matricula": 8,
+          "nome": "Helena Rocha",
+          "cargo": "Desenvolvedor",
+          "setor": "TI",
+          "vinculo": "CLT",
+          "itens": [
+            {
+              "descricao": "Salário",
+              "tipo": "PROVENTO",
+              "valor": "4500"
+            },
+            {
+              "descricao": "Faltas (1 dia(s))",
+              "tipo": "DESCONTO",
+              "valor": "150.00"
+            },
+            {
+              "descricao": "INSS",
+              "tipo": "DESCONTO",
+              "valor": "410.60"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

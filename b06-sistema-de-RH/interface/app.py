@@ -122,7 +122,7 @@ def abrir_menu(empresa: Empresa, usuario: Funcionario,
     if isinstance(usuario, AnalistaRH):
         menu_rh(empresa, usuario, salvar_tudo, avisos)
     else:
-        menu_funcionario(usuario, salvar_tudo, avisos)
+        menu_funcionario(usuario, salvar_tudo, avisos, empresa)
 
 
 def main(arquivo: Path = ARQUIVO_DADOS):

@@ -8,6 +8,7 @@ from interface.exemplo import empresa_de_exemplo
 from rh.armazenamento.json_empresa import (carregar, empresa_de_dict,
                                            empresa_para_dict, salvar)
 from rh.excecoes import ArquivoInvalido
+from rh.folha.vinculo import VinculoCLT, VinculoPJ
 from rh.pessoas.analista_rh import AnalistaRH
 from rh.pessoas.gerente_rh import GerenteRH
 from rh.pessoas.gestor import Gestor
@@ -198,6 +199,64 @@ def test_atestado_pendente_volta_pendente(copia):
     assert atestado.arquivo == "atestado_helena.pdf"
 
 
+def test_vinculo_volta(copia):
+    # No exemplo, o Elias (5) é PJ; os outros, CLT.
+    assert copia.buscar_por_matricula(5).vinculo == VinculoPJ()
+    assert copia.buscar_por_matricula(3).vinculo == VinculoCLT()
+
+
+def test_folha_e_holerites_voltam_iguais(empresa, copia):
+    # O exemplo tem a folha do mês passado, já paga.
+    [original] = empresa.folhas()
+    [lida] = copia.folhas()
+    assert lida.competencia == original.competencia
+    assert (lida.status, lida.gerada_por, lida.aprovada_por,
+            lida.paga_por) == (original.status, 2, 1, 2)
+    for antes, depois in zip(original.holerites(), lida.holerites()):
+        assert depois.itens() == antes.itens()
+        assert (depois.nome, depois.setor, depois.vinculo) == (
+            antes.nome, antes.setor, antes.vinculo)
+
+
+def test_holerite_e_uma_fotografia(empresa, tmp_path):
+    # Mudar o salário depois não muda o holerite gravado.
+    davi = empresa.buscar_por_matricula(2)
+    bruno = empresa.buscar_por_matricula(3)
+    [folha] = empresa.folhas()
+    antes = folha.holerite_de(3).total_proventos()
+    davi.reajustar_salario(bruno, Decimal("4500"))
+    arquivo = tmp_path / "empresa.json"
+    salvar(empresa, arquivo)
+    [lida] = carregar(arquivo).folhas()
+    assert lida.holerite_de(3).total_proventos() == antes
+
+
+def test_dependentes_voltam(copia):
+    assert copia.buscar_por_matricula(8).dependentes_ir == 1
+
+
+def test_le_arquivo_da_versao_7(empresa):
+    # A versão 7 não tinha dependentes nem folhas.
+    dados = empresa_para_dict(empresa)
+    dados["versao"] = 7
+    del dados["folhas"]
+    for funcionario in dados["funcionarios"]:
+        del funcionario["dependentes_ir"]
+    velha = empresa_de_dict(dados)
+    assert velha.folhas() == []
+    assert velha.buscar_por_matricula(8).dependentes_ir == 0
+
+
+def test_le_arquivo_da_versao_6(empresa):
+    # A versão 6 não tinha vínculo: todos voltam como CLT.
+    dados = empresa_para_dict(empresa)
+    dados["versao"] = 6
+    for funcionario in dados["funcionarios"]:
+        del funcionario["vinculo"]
+    elias = empresa_de_dict(dados).buscar_por_matricula(5)
+    assert elias.vinculo == VinculoCLT()
+
+
 def test_le_arquivo_da_versao_5(empresa):
     # A versão 5 não tinha atestados nem afastamentos.
     dados = empresa_para_dict(empresa)
@@ -272,6 +331,10 @@ def test_versao_desconhecida(empresa):
     lambda d: d["funcionarios"][4]["ferias"][0].update(status="TALVEZ"),
     lambda d: d["funcionarios"][2]["ponto"]["registros"][0].update(
         tipo="PAUSA"),
+    lambda d: d["funcionarios"][0].update(vinculo="FREELA"),
+    lambda d: d["folhas"][0].update(competencia="13/2026"),
+    lambda d: d["folhas"][0]["holerites"][0]["itens"][0].update(
+        valor="-10"),
 ])
 def test_dados_estragados_viram_arquivo_invalido(empresa, estragar):
     dados = empresa_para_dict(empresa)

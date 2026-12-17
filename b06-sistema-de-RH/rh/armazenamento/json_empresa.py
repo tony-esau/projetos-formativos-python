@@ -18,6 +18,11 @@ from pathlib import Path
 
 from rh.excecoes import ArquivoInvalido, ErroRH
 from rh.ferias.solicitacao_ferias import SolicitacaoFerias
+from rh.folha.competencia import Competencia
+from rh.folha.folha_pagamento import FolhaDePagamento, StatusFolha
+from rh.folha.holerite import Holerite
+from rh.folha.item_holerite import ItemHolerite, TipoItem
+from rh.folha.vinculo import VINCULOS
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.empresa import Empresa
 from rh.organizacao.setor import Setor
@@ -32,15 +37,17 @@ from rh.ponto.banco_de_horas import BancoDeHoras
 from rh.ponto.registro_ponto import RegistroPonto, TipoRegistro
 from rh.solicitacao import StatusSolicitacao
 
-VERSAO = 6
+VERSAO = 8
 # Arquivos que ainda sabemos ler. Os campos que surgiram depois ficam
 # desconhecidos (None ou vazios) ao ler um arquivo mais antigo:
 # - versão 1: sem o horário dos eventos;
 # - versão 2: sem quem fez cada mudança e sem o registro da empresa;
 # - versão 3: sem as férias;
 # - versão 4: sem o ponto (o controle começa no dia da leitura);
-# - versão 5: sem atestados e afastamentos.
-VERSOES_ACEITAS = {1, 2, 3, 4, 5, 6}
+# - versão 5: sem atestados e afastamentos;
+# - versão 6: sem o vínculo (todos eram CLT);
+# - versão 7: sem dependentes e sem folhas de pagamento.
+VERSOES_ACEITAS = {1, 2, 3, 4, 5, 6, 7, 8}
 
 # Do nome gravado no arquivo para a classe. Um dicionário assim evita
 # uma fila de if/elif e garante que só essas classes são criadas.
@@ -139,6 +146,8 @@ def funcionario_para_dict(funcionario: Funcionario) -> dict:
         "cargo": funcionario.cargo.nome,
         "setor": funcionario.setor.nome,
         "salario": str(funcionario.salario),
+        "vinculo": funcionario.vinculo.CHAVE,
+        "dependentes_ir": funcionario.dependentes_ir,
         "data_admissao": funcionario.data_admissao.isoformat(),
         "data_desligamento": (funcionario.data_desligamento.isoformat()
                               if funcionario.data_desligamento else None),
@@ -158,6 +167,27 @@ def funcionario_para_dict(funcionario: Funcionario) -> dict:
     return dados
 
 
+def holerite_para_dict(holerite: Holerite) -> dict:
+    """Um holerite como dicionário, com a fotografia da pessoa."""
+
+    return {"matricula": holerite.matricula, "nome": holerite.nome,
+            "cargo": holerite.cargo, "setor": holerite.setor,
+            "vinculo": holerite.vinculo,
+            "itens": [{"descricao": i.descricao, "tipo": i.tipo.name,
+                       "valor": str(i.valor)} for i in holerite.itens()]}
+
+
+def folha_para_dict(folha: FolhaDePagamento) -> dict:
+    """Uma folha de pagamento como dicionário."""
+
+    return {"competencia": folha.competencia.chave(),
+            "status": folha.status.name,
+            "gerada_por": folha.gerada_por,
+            "aprovada_por": folha.aprovada_por,
+            "paga_por": folha.paga_por,
+            "holerites": [holerite_para_dict(h) for h in folha.holerites()]}
+
+
 def empresa_para_dict(empresa: Empresa) -> dict:
     """A empresa inteira como dicionário, pronto para o json.dump."""
 
@@ -172,6 +202,7 @@ def empresa_para_dict(empresa: Empresa) -> dict:
         "funcionarios": [funcionario_para_dict(f)
                          for f in empresa.funcionarios()],
         "registro": [evento_para_dict(e) for e in empresa.registro()],
+        "folhas": [folha_para_dict(f) for f in empresa.folhas()],
     }
 
 
@@ -258,14 +289,16 @@ def funcionario_de_dict(empresa: Empresa, dados: dict) -> Funcionario:
     # O RH recebe a empresa como primeiro argumento.
     if issubclass(classe, AnalistaRH):
         argumentos.insert(0, empresa)
-    funcionario = classe(*argumentos)
+    # Arquivos até a versão 6 não têm vínculo: todos eram CLT.
+    vinculo = VINCULOS[dados.get("vinculo", "CLT")]()
+    funcionario = classe(*argumentos, vinculo=vinculo)
 
     desligamento = dados["data_desligamento"]
     funcionario._restaurar(
         Decimal(dados["salario"]),
         [evento_de_dict(e) for e in dados["historico"]],
         date.fromisoformat(desligamento) if desligamento else None,
-        dados["senha"])
+        dados["senha"], dados.get("dependentes_ir", 0))
     for pedido in dados.get("ferias", []):
         ferias_de_dict(funcionario, pedido)
     if "ponto" in dados:
@@ -273,6 +306,30 @@ def funcionario_de_dict(empresa: Empresa, dados: dict) -> Funcionario:
     afastamentos_de_dict(funcionario, dados)
     empresa.adicionar_funcionario(funcionario)
     return funcionario
+
+
+def folha_de_dict(dados: dict) -> FolhaDePagamento:
+    """Recria uma folha com os holerites gravados, sem recalcular nada.
+
+    Um holerite é um documento do passado: ele volta exatamente como
+    foi gravado, mesmo que as tabelas ou os salários tenham mudado.
+    """
+
+    competencia = Competencia.de_texto(dados["competencia"])
+    holerites = []
+    for item in dados["holerites"]:
+        holerite = Holerite(competencia, item["matricula"], item["nome"],
+                            item["cargo"], item["setor"], item["vinculo"])
+        for linha in item["itens"]:
+            holerite.adicionar(ItemHolerite(linha["descricao"],
+                                            TipoItem[linha["tipo"]],
+                                            Decimal(linha["valor"])))
+        holerites.append(holerite)
+    folha = FolhaDePagamento(competencia, holerites)
+    folha._restaurar_status(StatusFolha[dados["status"]],
+                            dados["gerada_por"], dados["aprovada_por"],
+                            dados["paga_por"])
+    return folha
 
 
 def empresa_de_dict(dados: dict) -> Empresa:
@@ -299,6 +356,8 @@ def empresa_de_dict(dados: dict) -> Empresa:
             gestor._assumir(empresa.buscar_setor(nome_setor))
         empresa._restaurar_registro(
             [evento_de_dict(e) for e in dados.get("registro", [])])
+        for folha in dados.get("folhas", []):
+            empresa.guardar_folha(folha_de_dict(folha))
     except ErroRH as e:
         raise ArquivoInvalido(f"Dado inconsistente no arquivo: {e}") from e
     except (KeyError, TypeError, ValueError) as e:

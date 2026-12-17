@@ -11,13 +11,14 @@ from rh.validacao import validar_email, validar_telefone
 
 from interface import entrada, tela
 from interface.menu import Opcao, rodar_menu
-from interface.menu_avisos import mostrar_avisos, texto_da_opcao
 from interface.menu_afastamentos import (enviar_atestado,
                                          mostrar_afastamentos,
                                          resumo_afastamentos)
+from interface.menu_avisos import mostrar_avisos, texto_da_opcao
 from interface.menu_ferias import (cancelar_ferias, decidir_ferias,
                                    mostrar_ferias, pedir_ferias,
                                    resumo_ferias)
+from interface.menu_folha import meus_holerites, simular_liquido
 from interface.menu_ponto import (bater_ponto, justificar_falta,
                                   mostrar_ponto, resumo_ponto)
 
@@ -100,8 +101,8 @@ def mostrar_equipe(gestor: Gestor):
     tela.tabela([("Matr.", 5), ("Nome", 26), ("Cargo", 22)], linhas)
 
 
-def opcoes_do_funcionario(usuario: Funcionario,
-                          avisos: list | None = None) -> list[Opcao]:
+def opcoes_do_funcionario(usuario: Funcionario, avisos: list | None = None,
+                          empresa: Empresa | None = None) -> list[Opcao]:
     """As opções do menu pessoal. O gestor ganha uma a mais.
 
     lambda cria uma função pequena, sem nome. Aqui ela guarda o usuário
@@ -113,6 +114,8 @@ def opcoes_do_funcionario(usuario: Funcionario,
         Opcao("Meu ponto e banco de horas",
               lambda: mostrar_ponto(usuario)),
         Opcao("Ver meus dados", lambda: mostrar_ficha(usuario)),
+        Opcao("Estimar meu salário líquido",
+              lambda: simular_liquido(usuario)),
         Opcao("Atualizar e-mail e telefone",
               lambda: atualizar_contato(usuario)),
         Opcao("Trocar senha", lambda: trocar_senha(usuario)),
@@ -124,6 +127,9 @@ def opcoes_do_funcionario(usuario: Funcionario,
         Opcao("Meus atestados e afastamentos",
               lambda: mostrar_afastamentos(usuario)),
     ]
+    if empresa is not None:
+        opcoes.insert(3, Opcao("Meus holerites",
+                               lambda: meus_holerites(empresa, usuario)))
     # O RH mostra os avisos no menu principal; aqui, só se vierem.
     if avisos is not None:
         opcoes.insert(0, Opcao(texto_da_opcao(avisos),
@@ -139,9 +145,10 @@ def opcoes_do_funcionario(usuario: Funcionario,
 
 
 def menu_funcionario(usuario: Funcionario, salvar: Callable[[], None],
-                     avisos: list | None = None):
+                     avisos: list | None = None,
+                     empresa: Empresa | None = None):
     """O menu pessoal de qualquer funcionário."""
 
     rodar_menu(f"{usuario.nome} · {usuario.papel()}",
-               opcoes_do_funcionario(usuario, avisos or []), "Sair",
-               salvar)
+               opcoes_do_funcionario(usuario, avisos or [], empresa),
+               "Sair", salvar)

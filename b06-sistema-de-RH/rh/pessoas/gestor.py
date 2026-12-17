@@ -52,6 +52,8 @@ class Gestor(Funcionario):
         gestor._senha = funcionario._senha
         gestor._ferias = funcionario._ferias
         gestor._ponto = funcionario._ponto
+        gestor._vinculo = funcionario._vinculo
+        gestor._dependentes_ir = funcionario._dependentes_ir
         gestor._atestados = funcionario._atestados
         gestor._afastamentos = funcionario._afastamentos
         # As faltas passam a ser contadas pelo objeto novo.
