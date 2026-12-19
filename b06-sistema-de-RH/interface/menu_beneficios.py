@@ -35,7 +35,7 @@ def ler_beneficio() -> Beneficio | None:
     if tipo is None:
         return None
     if tipo == "Vale-transporte":
-        print("\nO desconto é de 6% do salário, sem passar do custo.")
+        tela.texto("\nO desconto é de 6% do salário, sem passar do custo.")
         valor = entrada.ler_decimal("Gasto com passagens por dia")
         dias = entrada.ler_inteiro("Dias de trabalho no mês", 1, 31)
         return ValeTransporte(valor, dias)

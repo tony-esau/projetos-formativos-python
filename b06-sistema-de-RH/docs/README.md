@@ -8,7 +8,7 @@ Diagramas UML do sistema: primeiro **o que** o sistema faz (casos de uso), depoi
 |---|---|
 | [Atores](casos-de-uso/atores.svg) | Quem usa o sistema e a hierarquia entre os atores. |
 | [Funcionário e gestor](casos-de-uso/casos_funcionario_gestor.svg) | Autoatendimento do funcionário e gestão da equipe. |
-| [Administração e folha](casos-de-uso/casos_administracao.svg) | Administração de pessoal, folha, aprovações da gerência e rotinas automáticas. |
+| [Administração e folha](casos-de-uso/casos_administracao.svg) | Administração de pessoal (com rescisão e importação por planilha), folha, relatórios e documentos, aprovações e backups da gerência, e rotinas automáticas. |
 | [Recrutamento](casos-de-uso/casos_recrutamento.svg) | O processo seletivo, de fora e interno. |
 
 ![Atores](casos-de-uso/atores.svg)
@@ -19,10 +19,10 @@ Comece pela visão geral: ela mostra os pacotes do código e como eles dependem 
 
 | Diagrama | Pacotes |
 |---|---|
-| [Visão geral](classes/classes_visao_geral.svg) | Todos, só com o nome das classes |
+| [Visão geral](classes/classes_visao_geral.svg) | Todos, só com o nome das classes (inclui `rh.exportacao` e `rh.importacao`) |
 | [Pessoas e organização](classes/classes_pessoas.svg) | `rh.pessoas`, `rh.organizacao`, `rh.excecoes` |
 | [Férias, ponto e afastamentos](classes/classes_ferias_ponto.svg) | `rh.ferias`, `rh.ponto`, `rh.rotinas` |
-| [Folha, benefícios e reajustes](classes/classes_folha.svg) | `rh.folha`, `rh.beneficios`, `rh.relatorios` |
+| [Folha, benefícios, reajustes e rescisão](classes/classes_folha.svg) | `rh.folha`, `rh.beneficios`, `rh.relatorios` |
 | [Desempenho e recrutamento](classes/classes_desempenho_recrutamento.svg) | `rh.desempenho`, `rh.recrutamento` |
 
 ![Visão geral dos pacotes](classes/classes_visao_geral.svg)
@@ -64,4 +64,15 @@ Comece pela visão geral: ela mostra os pacotes do código e como eles dependem 
 - **Mudança de salário com duas pessoas.** O analista pede e a gerente decide, como na folha: quem gera não aprova. O pedido guarda a matrícula, e não o objeto, porque o objeto da pessoa é trocado quando ela é promovida.
 - **Relatórios guardam valores, não textos.** Cada coluna sabe o seu tipo (dinheiro, data, percentual...). A tela formata como `R$ 1.234,50`, e o CSV grava `1234,50`, que a planilha consegue somar. Um relatório novo não precisa de código de tela nem de exportação.
 - **Regras repetidas num mixin.** Gestor e GerenteRH avaliam e definem metas do mesmo jeito; só muda quem cada um lidera. As regras ficam na classe `Lider`, que os dois herdam junto com a classe principal (herança múltipla), e cada um implementa `liderados()`.
+- **Avisar sem proibir.** A gerente de RH herda tudo da analista, inclusive gerar a folha. Proibir isso na classe quebraria o Princípio da Substituição de Liskov: onde o sistema espera uma `AnalistaRH`, uma `GerenteRH` precisa funcionar igual. A regra que de fato importa (quem gera não aprova) fica em `aprovar_folha`, e a interface avisa a gerente antes de ela gerar.
+- **Uma lista para o que é da pessoa.** Na promoção, o objeto muda de classe, mas senha, histórico, férias, ponto, benefícios e desempenho são da pessoa. Eles ficam listados uma vez só em `ESTADO_DA_PESSOA`, e `Funcionario.a_partir_de` copia todos com `getattr` e `setattr`. Um teste confere que nenhum atributo novo ficou de fora da lista.
+- **Novidade não é pendência.** Pendências (férias vencidas, atestados, vagas a abrir) vão para quem precisa resolver. Novidades (meta nova, avaliação recebida, etapa de uma candidatura) só a própria pessoa vê, durante uma semana.
+- **O que a lei dá a cada vínculo fica no vínculo.** FGTS, férias com terço, 13º e hora extra são atributos de classe de `VinculoCLT`, `VinculoEstagio` e `VinculoPJ`. A calculadora só pergunta (`vinculo.PAGA_DECIMO_TERCEIRO`), sem um `if` para cada tipo de contrato.
+- **Encargo não é desconto.** O FGTS entra no holerite com um tipo próprio (`TipoItem.ENCARGO`): aparece para a pessoa, soma no custo da empresa e fica fora do líquido.
+- **Uma folha por mês e por tipo.** Novembro pode ter a folha mensal e a 1ª parcela do 13º. A `Empresa` guarda as folhas num dicionário cuja chave é a tupla (competência, tipo).
+- **O visual num lugar só.** As telas não escrevem cores nem molduras: elas chamam `tela.secao`, `tela.tabela`, `tela.sucesso` e as outras funções de `interface/tela.py`. Mudar o visual do programa inteiro é mudar um arquivo. As cores só ligam num terminal de verdade, então os testes e os arquivos de saída saem limpos.
 - **Senha só como hash.** A senha é guardada como hash PBKDF2 com sal aleatório e 600 mil iterações, e conferida com comparação em tempo constante. No primeiro acesso, a pessoa cria a própria senha, e o RH pode apagar a senha de quem esqueceu.
+- **Prévia antes de agir.** A rescisão é calculada por `CalculadoraRescisao` sem mudar nada; só depois da confirmação o `AnalistaRH.rescindir()` desliga a pessoa e guarda a `Rescisao`, imutável como um holerite. O saldo do mês sai da mesma conta da folha (`CalculadoraFolha.itens_do_mes()`), e a folha do mês deixa a pessoa de fora.
+- **A importação em três passos.** Ler a planilha, conferir cada linha (juntando todos os erros dela) e só então admitir. Cada admissão passa pelas mesmas regras de uma admissão pela tela.
+- **Bibliotecas de fora só onde são usadas.** O `reportlab` (PDF) e o `openpyxl` (Excel) são importados dentro das funções que geram arquivos. Sem eles, o sistema abre normalmente, e só essas opções avisam o que instalar.
+- **Restaurar sem perder nada.** Antes de restaurar um backup, o sistema confere se ele abre e guarda o estado de agora como mais um backup. Depois, o programa recarrega a empresa do arquivo, para nenhum menu salvar por cima os dados antigos que estavam na memória.

@@ -83,7 +83,7 @@ class SolicitacaoFerias(Solicitacao):
         super().cancelar(por)
 
     def __str__(self) -> str:
-        """'05/01/2026 a 24/01/2026 (20 dias) · Pendente'."""
+        """'05/01/2026 a 24/01/2026 (20 dias, pendente)'."""
 
         return (f"{self._inicio:%d/%m/%Y} a {self.fim():%d/%m/%Y} "
-                f"({self._dias} dias) · {self.status.value}")
+                f"({self._dias} dias, {self.status.value.lower()})")

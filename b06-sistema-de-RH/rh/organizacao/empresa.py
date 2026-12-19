@@ -10,8 +10,10 @@ from rh.excecoes import (CargoNaoEncontrado, CpfDuplicado,
                          NomeDuplicado, SetorNaoEncontrado,
                          VagaNaoEncontrada)
 from rh.folha.folha_pagamento import StatusFolha
+from rh.folha.tipo_folha import TipoFolha
 from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
 from rh.solicitacao import StatusSolicitacao
+from rh.texto import normalizar
 from rh.validacao import validar_cpf
 
 if TYPE_CHECKING:
@@ -44,8 +46,10 @@ class Empresa:
         # O registro das mudanças que não são de uma pessoa só: setores,
         # cargos, faixas salariais e gestores.
         self._registro: list[EventoHistorico] = []
-        # As folhas de pagamento, uma por competência.
-        self._folhas: dict[Competencia, FolhaDePagamento] = {}
+        # As folhas de pagamento, uma por competência e tipo: a chave
+        # é uma tupla, (11/2026, MENSAL) e (11/2026, 13º 1ª parcela).
+        self._folhas: dict[tuple[Competencia, TipoFolha],
+                           FolhaDePagamento] = {}
         self._reajustes: list[SolicitacaoReajuste] = []
         # O recrutamento: as vagas pelo código e os candidatos de fora
         # pelo CPF.
@@ -195,6 +199,18 @@ class Empresa:
 
         return [self._funcionarios[m] for m in sorted(self._funcionarios)]
 
+    def buscar_por_nome(self, trecho: str,
+                        so_ativos: bool = True) -> list[Funcionario]:
+        """Quem tem o trecho no nome, sem ligar para acento nem para
+        maiúscula: 'jose' acha 'José Ávila'."""
+
+        trecho = normalizar(trecho)
+        if not trecho:
+            return []
+        pessoas = self.funcionarios_ativos() if so_ativos \
+            else self.funcionarios()
+        return [f for f in pessoas if trecho in normalizar(f.nome)]
+
     def funcionarios_ativos(self) -> list[Funcionario]:
         """Só os funcionários ativos, por matrícula."""
 
@@ -225,20 +241,29 @@ class Empresa:
         Uma folha já aprovada do mesmo mês não pode ser substituída.
         """
 
-        anterior = self._folhas.get(folha.competencia)
+        chave = (folha.competencia, folha.tipo)
+        anterior = self._folhas.get(chave)
         if anterior is not None:
             anterior.conferir_rascunho()
-        self._folhas[folha.competencia] = folha
+        self._folhas[chave] = folha
 
-    def folha_de(self, competencia: Competencia) -> FolhaDePagamento | None:
-        """A folha do mês, ou None se ainda não foi gerada."""
+    def folha_de(self, competencia: Competencia,
+                 tipo: TipoFolha = TipoFolha.MENSAL
+                 ) -> FolhaDePagamento | None:
+        """A folha do mês (e do tipo), ou None se ainda não foi gerada."""
 
-        return self._folhas.get(competencia)
+        return self._folhas.get((competencia, tipo))
 
-    def folhas(self) -> list[FolhaDePagamento]:
-        """Todas as folhas, da mais antiga para a mais nova."""
+    def folhas(self, tipo: TipoFolha | None = None
+               ) -> list[FolhaDePagamento]:
+        """As folhas, da mais antiga para a mais nova; só as de um tipo,
+        se pedido. No mesmo mês, a mensal vem antes do 13º."""
 
-        return [self._folhas[c] for c in sorted(self._folhas)]
+        ordem = list(TipoFolha)
+        chaves = sorted(self._folhas,
+                        key=lambda c: (c[0], ordem.index(c[1])))
+        return [self._folhas[c] for c in chaves
+                if tipo is None or c[1] is tipo]
 
     def holerites_de(self, matricula: int,
                      so_aprovados: bool = True) -> list[Holerite]:

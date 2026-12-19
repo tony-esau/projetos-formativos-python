@@ -17,4 +17,4 @@ def test_totais_e_ordem():
     # Proventos primeiro; os descontos mantêm a ordem em que entraram.
     assert [i.descricao for i in holerite.itens()] == [
         "Salário", "INSS", "Faltas (1 dia(s))"]
-    assert str(holerite) == "03/2026 · Ana · líquido R$ 3.566,67"
+    assert str(holerite) == "03/2026: Ana, líquido de R$ 3.566,67"

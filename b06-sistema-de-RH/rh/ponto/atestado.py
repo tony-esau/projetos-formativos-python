@@ -57,7 +57,7 @@ class Atestado(Solicitacao):
         return self._inicio + timedelta(days=self._dias - 1)
 
     def __str__(self) -> str:
-        """'07/12/2026 a 08/12/2026 (2 dias) · Pendente'."""
+        """'07/12/2026 a 08/12/2026 (2 dias, pendente)'."""
 
         return (f"{self._inicio:%d/%m/%Y} a {self.fim():%d/%m/%Y} "
-                f"({self._dias} dia(s)) · {self.status.value}")
+                f"({self._dias} dia(s), {self.status.value.lower()})")

@@ -37,8 +37,10 @@ def trabalhar_o_mes(funcionario, competencia, menos=()):
 
 def test_mes_cheio_clt(calculadora, ana):
     holerite = calculadora.calcular_holerite(ana, MARCO)
-    assert descricoes(holerite) == ["Salário", "INSS"]
+    assert descricoes(holerite) == ["Salário", "INSS", "FGTS (8%)"]
     assert holerite.total_proventos() == D("4000")
+    # O FGTS é da empresa: aparece, mas não muda o líquido.
+    assert holerite.total_encargos() == D("320.00")
     # 1.621 × 7,5% + 1.281,84 × 9% + 1.097,16 × 12% = 368,60
     assert holerite.liquido() == D("4000") - D("368.60")
     assert (holerite.nome, holerite.setor, holerite.vinculo) == (

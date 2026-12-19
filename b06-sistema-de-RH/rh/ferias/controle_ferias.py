@@ -134,7 +134,7 @@ class ControleFerias:
                         if p.inicio == periodo_inicio), None)
         if periodo is None:
             raise ValueError(f"Período aquisitivo inexistente: "
-                             f"{periodo_inicio}")
+                             f"{periodo_inicio:%d/%m/%Y}")
         solicitacao = SolicitacaoFerias(periodo, inicio, dias, data_pedido)
         periodo._adicionar(solicitacao)
         return solicitacao

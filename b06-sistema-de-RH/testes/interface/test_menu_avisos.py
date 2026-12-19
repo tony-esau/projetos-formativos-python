@@ -10,8 +10,8 @@ def test_avisos_agrupados_por_tipo(capsys):
                Alerta(TipoAlerta.FALTAS, 8, "Helena: 2 faltas")]
     menu_avisos.mostrar_avisos(alertas)
     saida = capsys.readouterr().out
-    assert saida.count("--- Faltas sem justificativa ---") == 1
-    assert saida.index("Ponto em aberto") < saida.index("Faltas")
+    assert saida.count("FALTAS SEM JUSTIFICATIVA (2)") == 1
+    assert saida.index("PONTO EM ABERTO") < saida.index("FALTAS")
 
 
 def test_sem_avisos(capsys):
@@ -26,7 +26,7 @@ def test_texto_da_opcao():
 
 
 def test_lancar_batida_pela_tela(digitar):
-    empresa = empresa_de_exemplo()
+    empresa = empresa_de_exemplo(completa=False)
     davi, helena = (empresa.buscar_por_matricula(m) for m in (2, 8))
     # Apaga a saída do último dia trabalhado da Helena e o RH lança.
     *anteriores, ultima = helena.registros_ponto()

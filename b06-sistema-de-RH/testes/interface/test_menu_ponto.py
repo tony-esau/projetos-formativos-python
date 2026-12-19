@@ -6,13 +6,13 @@ from interface.exemplo import empresa_de_exemplo
 
 def test_bater_ponto_pela_tela(capsys):
     # A Carla (1) já bateu as 4 batidas de ontem; hoje começa do zero.
-    carla = empresa_de_exemplo().buscar_por_matricula(1)
+    carla = empresa_de_exemplo(completa=False).buscar_por_matricula(1)
     menu_ponto.bater_ponto(carla)
     assert "Entrada" in capsys.readouterr().out
 
 
 def test_mostrar_ponto(capsys):
-    helena = empresa_de_exemplo().buscar_por_matricula(8)
+    helena = empresa_de_exemplo(completa=False).buscar_por_matricula(8)
     menu_ponto.mostrar_ponto(helena)
     saida = capsys.readouterr().out
     assert "08:00 12:00 13:00" in saida
@@ -20,7 +20,7 @@ def test_mostrar_ponto(capsys):
 
 
 def test_tabela_mostra_falta_e_fim_de_semana():
-    empresa = empresa_de_exemplo()
+    empresa = empresa_de_exemplo(completa=False)
     helena = empresa.buscar_por_matricula(8)
     # Apaga as batidas do primeiro dia simulado: vira falta.
     primeiro = helena.registros_ponto()[0].quando.date()
@@ -34,7 +34,7 @@ def test_tabela_mostra_falta_e_fim_de_semana():
 
 
 def test_gestora_justifica_pela_tela(digitar):
-    empresa = empresa_de_exemplo()
+    empresa = empresa_de_exemplo(completa=False)
     ana, helena = (empresa.buscar_por_matricula(m) for m in (4, 8))
     primeiro = helena.registros_ponto()[0].quando.date()
     restantes = [r for r in helena.registros_ponto()

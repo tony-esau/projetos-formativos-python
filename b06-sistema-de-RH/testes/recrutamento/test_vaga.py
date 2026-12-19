@@ -14,7 +14,8 @@ def test_vaga_nasce_solicitada(cargo, setor, joao):
     vaga = Vaga(7, cargo, setor, " Cuidar das APIs ", False, DIA, 4)
     assert vaga.status is StatusVaga.SOLICITADA
     assert vaga.descricao == "Cuidar das APIs"
-    assert str(vaga) == "Vaga 7 · Desenvolvedor · TI · externa · Solicitada"
+    assert str(vaga) == ("Vaga 7: Desenvolvedor no setor TI (externa, "
+                         "solicitada)")
     with pytest.raises(VagaFechada):
         vaga.receber(Candidatura(joao, DIA))
 

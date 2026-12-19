@@ -52,7 +52,7 @@ def test_momento_do_registro_em_texto():
     evento = EventoHistorico(date(2026, 12, 16), TipoEvento.REAJUSTE, "x",
                              datetime(2026, 12, 16, 15, 51, 7,
                                       tzinfo=fuso))
-    assert evento.momento_do_registro() == "16/12/2026 15:51:07"
+    assert evento.momento_do_registro() == "16/12/2026 às 15:51:07"
 
 
 def test_horario_desconhecido():
@@ -62,7 +62,7 @@ def test_horario_desconhecido():
 
 
 def test_str(evento):
-    assert str(evento) == ("05/11/2026 · Admissão · "
+    assert str(evento) == ("Admissão em 05/11/2026: "
                            "Admissão no setor Financeiro")
 
 

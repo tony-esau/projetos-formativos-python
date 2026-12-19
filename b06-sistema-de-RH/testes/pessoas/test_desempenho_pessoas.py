@@ -78,7 +78,7 @@ def test_gerente_avalia_a_gestora_e_quem_nao_tem_gestor(gerente, analista,
                                                         gestora, bia):
     # O RH não tem gestor: o Davi é avaliado pela Carla.
     assert {f.nome for f in gerente.liderados()} == {"Davi Melo",
-                                                    "Ana Souza"}
+                                                     "Ana Souza"}
     gerente.avaliar(gestora, 5, "Montou a equipe", DIA)
     with pytest.raises(PapelInvalido, match="gestor do setor, Ana"):
         gerente.avaliar(bia, 3, hoje=DIA)

@@ -18,8 +18,8 @@ def test_meta_nova(meta):
     assert meta.descricao == "Publicar o relatório"
     assert meta.status is StatusMeta.EM_ANDAMENTO
     assert meta.definida_por == 4
-    assert str(meta) == ("Publicar o relatório (até 31/12/2026) · "
-                         "Em andamento")
+    assert str(meta) == ("Publicar o relatório (até 31/12/2026, "
+                         "em andamento)")
 
 
 @pytest.mark.parametrize("descricao, prazo", [(" ", PRAZO),

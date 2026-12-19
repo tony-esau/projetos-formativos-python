@@ -9,31 +9,31 @@ from interface import entrada, tela
 def mostrar_ferias(funcionario: Funcionario):
     """Mostra o saldo, os períodos e os pedidos de férias."""
 
-    print(f"Saldo: {funcionario.saldo_ferias()} dia(s)")
+    tela.texto(f"Saldo: {funcionario.saldo_ferias()} dia(s)")
     tela.secao("Períodos aquisitivos")
     periodos = funcionario.periodos_aquisitivos()
     for periodo in periodos:
         prazo = f"tirar até {periodo.limite_para_gozo():%d/%m/%Y}"
         if periodo.vencido(entrada.hoje()):
             prazo = "VENCIDO: as férias serão pagas em dobro"
-        print(f"  {periodo} · {prazo}")
+        tela.texto(f"  {periodo}: {prazo}")
     if not periodos:
-        print("  (o primeiro período se completa 12 meses depois da "
-              "admissão)")
+        tela.texto("  (o primeiro período se completa 12 meses depois da "
+                   "admissão)")
     tela.secao("Pedidos")
     for pedido in funcionario.solicitacoes_ferias():
-        motivo = (f" · motivo: {pedido.motivo_recusa}"
+        motivo = (f", motivo: {pedido.motivo_recusa}"
                   if pedido.motivo_recusa else "")
-        print(f"  {pedido}{motivo}")
+        tela.texto(f"  {pedido}{motivo}")
     if not funcionario.solicitacoes_ferias():
-        print("  (nenhum pedido)")
+        tela.texto("  (nenhum pedido)")
 
 
 def pedir_ferias(funcionario: Funcionario):
     """Pergunta o início e a quantidade de dias e faz o pedido."""
 
-    print(f"Saldo: {funcionario.saldo_ferias()} dia(s). Até 3 partes: "
-          f"uma com pelo menos 14 dias, as outras com pelo menos 5.\n")
+    tela.texto(f"Saldo: {funcionario.saldo_ferias()} dia(s). Até 3 partes: "
+               f"uma com pelo menos 14 dias, as outras com pelo menos 5.\n")
     inicio = entrada.ler_data("Primeiro dia de férias")
     dias = entrada.ler_inteiro("Quantos dias", 1, 30)
     pedido = funcionario.solicitar_ferias(inicio, dias)
@@ -68,8 +68,9 @@ def decidir_ferias(decisor):
         return
     # Desempacotar a tupla: cada par vira duas variáveis.
     funcionario, pedido = escolha
-    print(f"\nSaldo de {funcionario.nome}: "
-          f"{funcionario.saldo_ferias()} dia(s), já contando este pedido.")
+    tela.texto(f"\nSaldo de {funcionario.nome}: "
+               f"{funcionario.saldo_ferias()} dia(s), já contando este "
+               f"pedido.")
     if entrada.confirmar("Aprovar?"):
         decisor.aprovar_ferias(funcionario, pedido)
         tela.sucesso("Férias aprovadas.")
@@ -85,5 +86,5 @@ def resumo_ferias(funcionario: Funcionario) -> str:
     aprovadas = [s for s in funcionario.solicitacoes_ferias()
                  if s.status is StatusSolicitacao.APROVADA
                  and s.fim() >= entrada.hoje()]
-    proximas = (f" · próximas: {aprovadas[0]}" if aprovadas else "")
+    proximas = (f"; próximas: {aprovadas[0]}" if aprovadas else "")
     return f"Férias: saldo de {funcionario.saldo_ferias()} dia(s){proximas}"

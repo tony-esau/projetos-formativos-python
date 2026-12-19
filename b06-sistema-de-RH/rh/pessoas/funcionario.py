@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from rh.beneficios.beneficio import Beneficio, ValeTransporte
 from rh.desempenho.avaliacao import Avaliacao
@@ -19,7 +20,8 @@ from rh.excecoes import (AfastamentoInvalido, AvaliacaoInvalida,
 from rh.ferias.controle_ferias import ControleFerias
 from rh.ferias.solicitacao_ferias import SolicitacaoFerias
 from rh.folha.vinculo import Vinculo, VinculoCLT
-from rh.formatacao import formatar_cpf, formatar_moeda
+from rh.folha.competencia import Competencia
+from rh.formatacao import formatar_cpf, formatar_horas, formatar_moeda
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.setor import Setor
 from rh.pessoas.evento_historico import EventoHistorico, TipoEvento
@@ -27,14 +29,28 @@ from rh.pessoas.pessoa import Pessoa
 from rh.ponto.afastamento import Afastamento, TipoAfastamento
 from rh.ponto.atestado import Atestado
 from rh.ponto.banco_de_horas import BancoDeHoras
+from rh.ponto.horas_extras import PagamentoDeHoras
 from rh.ponto.registro_ponto import RegistroPonto
 from rh.recrutamento.candidatura import Candidatura, EtapaSeletiva
 from rh.recrutamento.vaga import Vaga
 from rh.senha import conferir_senha, gerar_hash
 
+if TYPE_CHECKING:
+    from rh.folha.rescisao import Rescisao
+
 # Política desta empresa: até quantos dias depois do início do
 # atestado ele ainda pode ser enviado.
 PRAZO_DO_ATESTADO_EM_DIAS = 30
+
+# Tudo o que é da PESSOA, e não do papel dela. Quando alguém é
+# promovido, o objeto novo (Gestor, AnalistaRH) recebe estes atributos
+# do antigo. Uma lista só evita esquecer algum: na primeira versão, a
+# promoção a gestor esquecia a senha.
+ESTADO_DA_PESSOA = ("_historico", "_senha", "_ferias", "_ponto", "_vinculo",
+                    "_dependentes_ir", "_beneficios", "_atestados",
+                    "_afastamentos", "_avaliacoes", "_metas",
+                    "_treinamentos", "_avisos_lidos", "_horas_pagas",
+                    "_rescisao")
 
 # O contrato de experiência da CLT dura até 90 dias (art. 445): antes
 # disso, a pessoa ainda não passa pela avaliação anual.
@@ -84,6 +100,8 @@ class Funcionario(Pessoa):
         self._beneficios: list[Beneficio] = []
         self._ativo = True
         self._data_desligamento: date | None = None
+        # A rescisão, quando o desligamento foi feito com o cálculo.
+        self._rescisao: Rescisao | None = None
         self._historico: list[EventoHistorico] = []
         # Só o hash da senha. None quer dizer que ainda não há senha.
         self._senha: dict | None = None
@@ -100,6 +118,10 @@ class Funcionario(Pessoa):
         self._avaliacoes: list[Avaliacao] = []
         self._metas: list[Meta] = []
         self._treinamentos: list[Treinamento] = []
+        # As chaves das novidades que a pessoa já viu (Alerta.chave).
+        self._avisos_lidos: set[str] = set()
+        # Horas do banco que o RH mandou pagar como hora extra.
+        self._horas_pagas: list[PagamentoDeHoras] = []
 
         setor.adicionar(self)
         self._registrar_evento(
@@ -107,6 +129,38 @@ class Funcionario(Pessoa):
             f"Admissão como {cargo.nome} no setor {setor.nome}, com salário "
             f"de {formatar_moeda(salario)}",
             self._data_admissao, por=registrado_por)
+
+    @classmethod
+    def a_partir_de(cls, funcionario: Funcionario, *antes) -> Funcionario:
+        """Cria um objeto de outra classe (o novo papel) para a mesma
+        pessoa, com os dados e o histórico dela.
+
+        É um construtor alternativo: recebe a classe (cls) em vez de um
+        objeto (self). Como é herdado, Gestor.a_partir_de(f) cria um
+        Gestor, e AnalistaRH.a_partir_de(f, empresa) cria um AnalistaRH:
+        o mesmo código serve para todos os papéis. 'antes' são os
+        argumentos que o novo papel pede antes dos dados de sempre (o
+        AnalistaRH pede a empresa).
+
+        O objeto antigo deixa de valer: quem chama precisa trocá-lo na
+        Empresa (_substituir).
+        """
+
+        funcionario._conferir_ativo()
+        novo = cls(*antes, funcionario.nome, funcionario.cpf,
+                   funcionario.matricula, funcionario.cargo,
+                   funcionario.setor, funcionario.salario,
+                   funcionario.data_admissao, funcionario.email,
+                   funcionario.telefone)
+        # O __init__ colocou o novo no setor; agora sai o antigo.
+        funcionario.setor.remover(funcionario)
+        # getattr e setattr leem e gravam um atributo pelo NOME, em
+        # texto. Assim, um laço copia todos os da lista.
+        for atributo in ESTADO_DA_PESSOA:
+            setattr(novo, atributo, getattr(funcionario, atributo))
+        # As faltas das férias passam a ser contadas pelo objeto novo.
+        novo._ferias._trocar_contador(novo._contar_faltas)
+        return novo
 
     # ---------------- só leitura ----------------
     @property
@@ -157,6 +211,18 @@ class Funcionario(Pessoa):
         """O dia do desligamento, ou None se ainda está na empresa."""
 
         return self._data_desligamento
+
+    @property
+    def rescisao(self) -> Rescisao | None:
+        """A rescisão do desligamento, ou None (ativo, ou desligado sem
+        o cálculo)."""
+
+        return self._rescisao
+
+    def _registrar_rescisao(self, rescisao: Rescisao):
+        """Guarda a rescisão. Só o AnalistaRH.rescindir chama."""
+
+        self._rescisao = rescisao
 
     # ---------------- salário: validado e registrado ----------------
     @property
@@ -214,13 +280,15 @@ class Funcionario(Pessoa):
         situacao = ("ativo" if self.ativo else
                     f"desligado em {self.data_desligamento:%d/%m/%Y}")
         linhas = [
-            f"{self.nome} · matrícula {self.matricula} · {situacao}",
+            f"{self.nome}, matrícula {self.matricula} ({situacao})",
             f"CPF: {formatar_cpf(self.cpf)}",
-            f"Cargo: {self.cargo.nome} · Setor: {self.setor.nome}",
-            f"Salário: {formatar_moeda(self.salario)} · "
+            f"Cargo: {self.cargo.nome}",
+            f"Setor: {self.setor.nome}",
+            f"Salário: {formatar_moeda(self.salario)}",
             f"Vínculo: {self.vinculo}",
             f"Admissão: {self.data_admissao:%d/%m/%Y}",
-            f"E-mail: {self.email or '-'} · Telefone: {self.telefone or '-'}",
+            f"E-mail: {self.email or '-'}",
+            f"Telefone: {self.telefone or '-'}",
         ]
         return "\n".join(linhas)
 
@@ -314,11 +382,43 @@ class Funcionario(Pessoa):
         return self._ponto.faltas(inicio, fim, self.dispensado)
 
     def saldo_banco_de_horas(self, fim: date | None = None) -> timedelta:
-        """Horas a mais (positivo) ou a menos (negativo), até ontem."""
+        """Horas a mais (positivo) ou a menos (negativo), até ontem.
 
+        As horas que viraram pagamento saem do banco: não dá para
+        receber por elas e ainda folgar.
+        """
+
+        pagas = timedelta(minutes=sum(p.minutos for p in self._horas_pagas))
         return self._ponto.saldo(self._ponto.inicio,
                                  self._ultimo_dia_contado(fim),
-                                 self.dispensado)
+                                 self.dispensado) - pagas
+
+    def horas_pagas(self, competencia: Competencia | None = None
+                    ) -> list[PagamentoDeHoras]:
+        """Os pagamentos de horas, de um mês ou de todos."""
+
+        return [p for p in self._horas_pagas
+                if competencia is None or p.competencia == competencia]
+
+    def _pagar_horas(self, pagamento: PagamentoDeHoras):
+        """Tira as horas do banco e guarda o pagamento para a folha."""
+
+        self._conferir_ativo()
+        if not self._vinculo.PAGA_HORAS_EXTRAS:
+            raise RegistroDePontoInvalido(
+                f"O vínculo {self._vinculo} não tem hora extra paga.")
+        if pagamento.minutos <= 0:
+            raise RegistroDePontoInvalido("Informe quantas horas pagar.")
+        saldo = self.saldo_banco_de_horas()
+        if timedelta(minutes=pagamento.minutos) > saldo:
+            raise RegistroDePontoInvalido(
+                f"O banco de {self.nome} tem só "
+                f"{formatar_horas(max(saldo, timedelta(0)))}.")
+        self._horas_pagas.append(pagamento)
+        self._registrar_evento(
+            TipoEvento.PONTO,
+            f"{pagamento.descricao()} na folha de {pagamento.competencia}",
+            pagamento.registrado_em, pagamento.registrado_por)
 
     def _ultimo_dia_contado(self, fim: date | None) -> date:
         """O dia pedido, sem passar de ontem nem do desligamento.
@@ -745,6 +845,28 @@ class Funcionario(Pessoa):
                                treinamento.concluido_em,
                                treinamento.registrado_por)
 
+    # ---------------- avisos ----------------
+    def avisos_lidos(self) -> set[str]:
+        """As chaves das novidades já vistas."""
+
+        return set(self._avisos_lidos)
+
+    def marcar_como_lidos(self, chaves: set[str]):
+        """Guarda as novidades que a pessoa acabou de ver."""
+
+        # |= junta os dois conjuntos (união), sem repetir.
+        self._avisos_lidos |= set(chaves)
+
+    def esquecer_avisos_antigos(self, chaves_atuais: set[str]):
+        """Fica só com as lidas que ainda estão nos avisos.
+
+        Uma novidade dura uma semana; depois, a chave dela não serve
+        para mais nada. &= é a interseção: o que está nos dois. Assim,
+        o conjunto não cresce para sempre.
+        """
+
+        self._avisos_lidos &= set(chaves_atuais)
+
     # ---------------- candidaturas internas ----------------
     def candidatar(self, vaga: Vaga, hoje: date | None = None
                    ) -> Candidatura:
@@ -782,7 +904,8 @@ class Funcionario(Pessoa):
                    beneficios: list[Beneficio] | None = None,
                    avaliacoes: list[Avaliacao] | None = None,
                    metas: list[Meta] | None = None,
-                   treinamentos: list[Treinamento] | None = None):
+                   treinamentos: list[Treinamento] | None = None,
+                   horas_pagas: list[PagamentoDeHoras] | None = None):
         """Devolve o estado gravado num arquivo. Só o armazenamento usa.
 
         O construtor faz uma admissão nova: confere o salário com a
@@ -798,6 +921,7 @@ class Funcionario(Pessoa):
         self._avaliacoes = list(avaliacoes or [])
         self._metas = list(metas or [])
         self._treinamentos = list(treinamentos or [])
+        self._horas_pagas = list(horas_pagas or [])
         if data_desligamento is not None:
             self._ativo = False
             self._data_desligamento = data_desligamento

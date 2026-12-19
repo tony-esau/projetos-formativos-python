@@ -80,12 +80,16 @@ class AgendadorRotinas:
         """Os alertas que cada papel vê.
 
         As novidades pessoais (meta nova, avaliação recebida) só a
-        própria pessoa vê. Das pendências, o RH vê todas; o gestor vê as
-        dele e as da equipe; o funcionário vê só as dele.
+        própria pessoa vê, e só enquanto não as leu. Das pendências, o
+        RH vê todas; o gestor vê as dele e as da equipe; o funcionário
+        vê só as dele. Pendência não some ao ser lida: some quando é
+        resolvida.
         """
 
+        lidos = usuario.avisos_lidos()
         proprios = [a for a in alertas if a.tipo in PESSOAIS
-                    and a.matricula == usuario.matricula]
+                    and a.matricula == usuario.matricula
+                    and a.chave not in lidos]
         pendencias = [a for a in alertas if a.tipo not in PESSOAIS]
         if isinstance(usuario, AnalistaRH):
             return pendencias + proprios

@@ -62,7 +62,7 @@ class Afastamento:
         return inicio <= self.fim and self.inicio <= fim
 
     def __str__(self) -> str:
-        """'Doença · 07/12/2026 a 08/12/2026 (2 dias)'."""
+        """'Doença, de 07/12/2026 a 08/12/2026 (2 dias)'."""
 
-        return (f"{self.tipo.value} · {self.inicio:%d/%m/%Y} a "
+        return (f"{self.tipo.value}, de {self.inicio:%d/%m/%Y} a "
                 f"{self.fim:%d/%m/%Y} ({self.dias()} dia(s))")

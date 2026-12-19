@@ -205,8 +205,9 @@ class Vaga:
         self._motivo = motivo
 
     def __str__(self) -> str:
-        """'Vaga 1 · Desenvolvedor · TI · externa · Aberta'."""
+        """'Vaga 1: Desenvolvedor no setor TI (externa, aberta)'."""
 
         tipo = "interna" if self._interna else "externa"
-        return (f"Vaga {self._codigo} · {self._cargo.nome} · "
-                f"{self._setor.nome} · {tipo} · {self._status.value}")
+        return (f"Vaga {self._codigo}: {self._cargo.nome} no setor "
+                f"{self._setor.nome} ({tipo}, "
+                f"{self._status.value.lower()})")

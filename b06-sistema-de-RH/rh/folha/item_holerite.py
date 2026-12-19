@@ -1,4 +1,5 @@
-"""Uma linha do holerite: um provento (entra) ou um desconto (sai)."""
+"""Uma linha do holerite: um provento (entra), um desconto (sai) ou
+um encargo (o que a empresa paga além do salário, como o FGTS)."""
 
 from dataclasses import dataclass
 from decimal import Decimal
@@ -8,10 +9,15 @@ from rh.formatacao import formatar_moeda
 
 
 class TipoItem(Enum):
-    """Se o valor soma ou subtrai no líquido."""
+    """Se o valor soma, subtrai ou não mexe no líquido.
+
+    O encargo aparece no holerite só para informar: é a empresa que
+    paga, e o líquido da pessoa não muda.
+    """
 
     PROVENTO = "Provento"
     DESCONTO = "Desconto"
+    ENCARGO = "Encargo da empresa"
 
 
 @dataclass(frozen=True)
@@ -33,9 +39,9 @@ class ItemHolerite:
             raise ValueError(f"Valor negativo em '{self.descricao}'.")
 
     def __str__(self) -> str:
-        """'Salário · Provento · R$ 4.000,00'."""
+        """'Salário (provento): R$ 4.000,00'."""
 
-        return (f"{self.descricao} · {self.tipo.value} · "
+        return (f"{self.descricao} ({self.tipo.value.lower()}): "
                 f"{formatar_moeda(self.valor)}")
 
 
@@ -49,3 +55,9 @@ def desconto(descricao: str, valor: Decimal) -> ItemHolerite:
     """Atalho para criar um desconto."""
 
     return ItemHolerite(descricao, TipoItem.DESCONTO, Decimal(valor))
+
+
+def encargo(descricao: str, valor: Decimal) -> ItemHolerite:
+    """Atalho para criar um encargo da empresa."""
+
+    return ItemHolerite(descricao, TipoItem.ENCARGO, Decimal(valor))

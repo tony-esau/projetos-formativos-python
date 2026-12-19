@@ -44,11 +44,11 @@ class SolicitacaoReajuste(Solicitacao):
         return aumento.quantize(Decimal("0.1"))
 
     def __str__(self) -> str:
-        """'Ana Souza: R$ 4.000,00 → R$ 4.400,00 (+10,0%) · Pendente'."""
+        """'Ana Souza: R$ 4.000,00 → R$ 4.400,00 (+10,0%), pendente'."""
 
         cargo = f", como {self.novo_cargo.nome}" if self.novo_cargo else ""
         # :+ mostra o sinal sempre; a vírgula é o separador brasileiro.
         percentual = f"{self.percentual():+}".replace(".", ",")
         return (f"{self.nome}: {formatar_moeda(self.salario_atual)} → "
                 f"{formatar_moeda(self.novo_salario)} ({percentual}%)"
-                f"{cargo} · {self.status.value}")
+                f"{cargo}, {self.status.value.lower()}")

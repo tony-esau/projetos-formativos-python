@@ -6,6 +6,7 @@ from decimal import Decimal
 
 from rh.folha.competencia import Competencia
 from rh.folha.item_holerite import ItemHolerite, TipoItem
+from rh.folha.tipo_folha import TipoFolha
 from rh.formatacao import formatar_moeda
 
 
@@ -19,10 +20,12 @@ class Holerite:
     """
 
     def __init__(self, competencia: Competencia, matricula: int, nome: str,
-                 cargo: str, setor: str, vinculo: str):
+                 cargo: str, setor: str, vinculo: str,
+                 tipo: TipoFolha = TipoFolha.MENSAL):
         """Cria o holerite vazio, com os dados da pessoa naquele mês."""
 
         self.competencia = competencia
+        self.tipo = tipo
         self.matricula = matricula
         self.nome = nome
         self.cargo = cargo
@@ -36,10 +39,12 @@ class Holerite:
         self._itens.append(item)
 
     def itens(self) -> list[ItemHolerite]:
-        """Uma cópia das linhas: proventos primeiro, depois descontos."""
+        """Uma cópia das linhas: proventos, descontos e encargos."""
 
-        # sorted é estável: dentro de cada tipo, a ordem se mantém.
-        return sorted(self._itens, key=lambda i: i.tipo is TipoItem.DESCONTO)
+        # A ordem é a da declaração do Enum. sorted é estável: dentro
+        # de cada tipo, a ordem em que as linhas entraram se mantém.
+        ordem = list(TipoItem)
+        return sorted(self._itens, key=lambda i: ordem.index(i.tipo))
 
     def _soma(self, tipo: TipoItem) -> Decimal:
         """A soma dos itens de um tipo."""
@@ -57,13 +62,21 @@ class Holerite:
 
         return self._soma(TipoItem.DESCONTO)
 
+    def total_encargos(self) -> Decimal:
+        """O que a empresa paga além (o FGTS, por exemplo)."""
+
+        return self._soma(TipoItem.ENCARGO)
+
     def liquido(self) -> Decimal:
-        """O que a pessoa recebe de fato."""
+        """O que a pessoa recebe de fato. Os encargos não entram."""
 
         return self.total_proventos() - self.total_descontos()
 
     def __str__(self) -> str:
-        """'12/2026 · Ana Souza · líquido R$ 3.498,49'."""
+        """'12/2026: Ana Souza, líquido de R$ 3.498,49' (com o tipo
+        entre parênteses, se for o 13º)."""
 
-        return (f"{self.competencia} · {self.nome} · líquido "
+        tipo = "" if self.tipo is TipoFolha.MENSAL \
+            else f" ({self.tipo.value})"
+        return (f"{self.competencia}{tipo}: {self.nome}, líquido de "
                 f"{formatar_moeda(self.liquido())}")

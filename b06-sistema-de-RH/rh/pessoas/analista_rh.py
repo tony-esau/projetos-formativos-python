@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from dataclasses import replace
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -15,8 +16,11 @@ from rh.excecoes import (CandidatoNaoAprovado, CandidaturaInvalida,
                          ReajusteInvalido, SalarioForaDaFaixa)
 from rh.folha.calculadora import CalculadoraFolha
 from rh.folha.competencia import Competencia
-from rh.folha.folha_pagamento import FolhaDePagamento
+from rh.folha.folha_pagamento import FolhaDePagamento, StatusFolha
 from rh.folha.reajuste import SolicitacaoReajuste
+from rh.folha.rescisao import (CalculadoraRescisao, MotivoRescisao,
+                               Rescisao)
+from rh.folha.tipo_folha import TipoFolha
 from rh.folha.vinculo import Vinculo
 from rh.formatacao import formatar_moeda
 from rh.organizacao.cargo import Cargo
@@ -27,6 +31,7 @@ from rh.pessoas.gestor import Gestor
 from rh.ponto.afastamento import Afastamento, TipoAfastamento
 from rh.pessoas.candidato import Candidato
 from rh.ponto.atestado import Atestado
+from rh.ponto.horas_extras import PagamentoDeHoras
 from rh.recrutamento.candidatura import Candidatura, EtapaSeletiva
 from rh.recrutamento.vaga import StatusVaga, Vaga
 from rh.solicitacao import StatusSolicitacao
@@ -92,6 +97,37 @@ class AnalistaRH(Funcionario):
                 TipoEvento.GESTAO_DE_SETOR,
                 f"Setor {gerido.nome} ficou sem gestor: {funcionario.nome} "
                 f"foi desligado(a)", self.matricula)
+
+    def calcular_rescisao(self, funcionario: Funcionario, data: date,
+                          motivo: MotivoRescisao,
+                          aviso_indenizado: bool = True) -> Rescisao:
+        """Calcula a rescisão sem desligar ninguém: é a prévia que o RH
+        confere antes de confirmar."""
+
+        self._empresa.conferir_funcionario(funcionario)
+        return CalculadoraRescisao(self._empresa).calcular(
+            funcionario, data, motivo, aviso_indenizado)
+
+    def rescindir(self, funcionario: Funcionario, data: date,
+                  motivo: MotivoRescisao, aviso_indenizado: bool = True,
+                  agora: datetime | None = None) -> Rescisao:
+        """Calcula a rescisão, desliga a pessoa e guarda o acerto.
+
+        O cálculo vem primeiro: se a data não servir, ninguém é
+        desligado. Depois disso, a folha do mês não paga mais o saldo,
+        que já está na rescisão.
+        """
+
+        calculada = self.calcular_rescisao(funcionario, data, motivo,
+                                           aviso_indenizado)
+        rescisao = replace(calculada, calculada_por=self.matricula,
+                           momento=agora or datetime.now())
+        self.desligar(funcionario, data)
+        funcionario._registrar_rescisao(rescisao)
+        funcionario._registrar_evento(
+            TipoEvento.DESLIGAMENTO, f"Rescisão: {rescisao}", data,
+            self.matricula)
+        return rescisao
 
     def redefinir_senha(self, funcionario: Funcionario):
         """Apaga a senha de quem esqueceu: no próximo acesso, a pessoa
@@ -317,48 +353,104 @@ class AnalistaRH(Funcionario):
     # ---------------- folha de pagamento ----------------
     def gerar_folha(self, competencia: Competencia,
                     calculadora: CalculadoraFolha | None = None,
-                    hoje: date | None = None) -> FolhaDePagamento:
-        """Calcula a folha do mês e a guarda como rascunho.
+                    hoje: date | None = None,
+                    tipo: TipoFolha = TipoFolha.MENSAL,
+                    provisoria: bool = False) -> FolhaDePagamento:
+        """Calcula a folha e a guarda como rascunho.
 
         Pode ser chamada de novo enquanto a folha for rascunho: a nova
-        substitui a anterior.
+        substitui a anterior. Com provisoria=True, um ano ainda sem
+        tabelas usa as do ano anterior, e a folha não pode ser
+        aprovada até ser refeita com as tabelas certas.
         """
 
         hoje = hoje or date.today()
         if competencia > Competencia.de_data(hoje):
             raise CompetenciaInvalida(
                 f"A folha de {competencia} ainda não pode ser gerada.")
-        existente = self._empresa.folha_de(competencia)
+        if tipo.mes is not None and competencia.mes != tipo.mes:
+            raise CompetenciaInvalida(
+                f"A {tipo.value.lower()} é paga no mês {tipo.mes}.")
+        if tipo is TipoFolha.DECIMO_TERCEIRO_2:
+            primeira = self._empresa.folha_de(
+                Competencia(competencia.ano, 11), TipoFolha.DECIMO_TERCEIRO_1)
+            if primeira is not None and \
+                    primeira.status is StatusFolha.RASCUNHO:
+                raise CompetenciaInvalida(
+                    "A 1ª parcela ainda é rascunho: aprove-a antes, para "
+                    "o adiantamento ser descontado certo.")
+        existente = self._empresa.folha_de(competencia, tipo)
         if existente is not None:
             existente.conferir_rascunho()
+        calculadora = calculadora or CalculadoraFolha.para(competencia,
+                                                           provisoria)
         folha = FolhaDePagamento.gerar(self._empresa, competencia,
-                                       calculadora)
+                                       calculadora, tipo)
         folha.gerada_por = self.matricula
         self._empresa.guardar_folha(folha)
         self._empresa.registrar_evento(
             TipoEvento.FOLHA,
-            f"Folha de {competencia} gerada: {len(folha.holerites())} "
-            f"holerite(s), líquido de "
+            f"{folha.nome().capitalize()} gerada: "
+            f"{len(folha.holerites())} holerite(s), líquido de "
             f"{formatar_moeda(folha.total_liquido())}", self.matricula)
         return folha
 
-    def marcar_folha_como_paga(self, competencia: Competencia):
+    def gerar_decimo_terceiro(self, ano: int, parcela: int,
+                              hoje: date | None = None,
+                              provisoria: bool = False
+                              ) -> FolhaDePagamento:
+        """Gera a 1ª (novembro) ou a 2ª (dezembro) parcela do 13º."""
+
+        tipo = {1: TipoFolha.DECIMO_TERCEIRO_1,
+                2: TipoFolha.DECIMO_TERCEIRO_2}.get(parcela)
+        if tipo is None:
+            raise CompetenciaInvalida("O 13º tem só as parcelas 1 e 2.")
+        return self.gerar_folha(Competencia(ano, tipo.mes), hoje=hoje,
+                                tipo=tipo, provisoria=provisoria)
+
+    def marcar_folha_como_paga(self, competencia: Competencia,
+                               tipo: TipoFolha = TipoFolha.MENSAL):
         """Registra que a folha aprovada foi paga."""
 
-        folha = self._folha(competencia)
+        folha = self._folha(competencia, tipo)
         folha.marcar_como_paga(self.matricula)
         self._empresa.registrar_evento(
-            TipoEvento.FOLHA, f"Folha de {competencia} paga",
+            TipoEvento.FOLHA, f"{folha.nome().capitalize()} paga",
             self.matricula)
 
-    def _folha(self, competencia: Competencia) -> FolhaDePagamento:
-        """A folha do mês, ou CompetenciaInvalida se não foi gerada."""
+    def _folha(self, competencia: Competencia,
+               tipo: TipoFolha = TipoFolha.MENSAL) -> FolhaDePagamento:
+        """A folha, ou CompetenciaInvalida se não foi gerada."""
 
-        folha = self._empresa.folha_de(competencia)
+        folha = self._empresa.folha_de(competencia, tipo)
         if folha is None:
             raise CompetenciaInvalida(
-                f"A folha de {competencia} ainda não foi gerada.")
+                f"A folha de {competencia} ({tipo.value.lower()}) ainda "
+                f"não foi gerada.")
         return folha
+
+    # ---------------- horas extras ----------------
+    def pagar_horas_extras(self, funcionario: Funcionario,
+                           horas: timedelta,
+                           competencia: Competencia | None = None,
+                           hoje: date | None = None) -> PagamentoDeHoras:
+        """Transforma horas do banco em pagamento, na folha do mês.
+
+        A folha do mês ainda precisa ser rascunho (ou nem existir): uma
+        folha aprovada não muda mais.
+        """
+
+        self._empresa.conferir_funcionario(funcionario)
+        hoje = hoje or date.today()
+        competencia = competencia or Competencia.de_data(hoje)
+        folha = self._empresa.folha_de(competencia)
+        if folha is not None:
+            folha.conferir_rascunho()
+        pagamento = PagamentoDeHoras(competencia,
+                                     int(horas.total_seconds() // 60),
+                                     hoje, self.matricula)
+        funcionario._pagar_horas(pagamento)
+        return pagamento
 
     def alterar_vinculo(self, funcionario: Funcionario, vinculo: Vinculo):
         """Troca o vínculo (de estágio para CLT, por exemplo)."""

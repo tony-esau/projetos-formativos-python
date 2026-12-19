@@ -19,7 +19,7 @@ def test_um_holerite_por_quem_trabalhou(folha):
     assert [h.matricula for h in folha.holerites()] == [1, 2, 3]
     assert folha.holerite_de(3).nome == "Ana Souza"
     assert folha.holerite_de(99) is None
-    assert str(folha) == "Folha de 03/2026 · Rascunho · 3 holerite(s)"
+    assert str(folha) == "Folha de 03/2026: rascunho, 3 holerite(s)"
 
 
 def test_desligado_antes_do_mes_fica_de_fora(empresa, davi, ana):

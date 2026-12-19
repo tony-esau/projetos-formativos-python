@@ -89,6 +89,7 @@ class Avaliacao:
         return self.data.year
 
     def __str__(self) -> str:
-        """'2026 · 4 (Acima do esperado)'."""
+        """'2026: nota 4 (acima do esperado)'."""
 
-        return f"{self.ano} · {self.nota.value} ({self.nota.descricao})"
+        return (f"{self.ano}: nota {self.nota.value} "
+                f"({self.nota.descricao.lower()})")

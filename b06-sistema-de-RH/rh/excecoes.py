@@ -152,3 +152,7 @@ class CandidaturaInvalida(ErroRH):
 
 class CandidatoNaoAprovado(ErroRH):
     """Só quem foi aprovado no processo seletivo pode ser contratado."""
+
+
+class RescisaoInvalida(ErroRH):
+    """A rescisão não pode ser feita nessa data ou desse jeito."""

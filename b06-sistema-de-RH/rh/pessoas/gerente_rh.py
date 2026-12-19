@@ -6,10 +6,11 @@ from decimal import Decimal
 
 from rh.dinheiro import centavos
 from rh.excecoes import (PapelInvalido, ReajusteInvalido,
-                         SalarioForaDaFaixa)
+                         SalarioForaDaFaixa, TabelaFiscalNaoEncontrada)
 from rh.ferias.solicitacao_ferias import SolicitacaoFerias
 from rh.folha.competencia import Competencia
 from rh.folha.reajuste import SolicitacaoReajuste
+from rh.folha.tipo_folha import TipoFolha
 from rh.folha.vinculo import VinculoCLT
 from rh.formatacao import formatar_moeda
 from rh.organizacao.cargo import Cargo
@@ -58,6 +59,28 @@ class GerenteRH(AnalistaRH, Lider):
         self._registrar_gestao(setor, gestor, anterior, "promoção")
         return gestor
 
+    def promover_a_analista_rh(self, funcionario: Funcionario
+                               ) -> AnalistaRH:
+        """Promove um funcionário comum a analista de RH.
+
+        A pessoa continua no cargo e no setor dela; ganha o papel de RH
+        (admitir, gerar a folha, conduzir seleções...). A mudança de
+        cargo, se houver, segue pelo pedido de reajuste.
+        """
+
+        if type(funcionario) is not Funcionario:
+            raise PapelInvalido(f"{funcionario} não é um funcionário comum")
+        self._empresa.conferir_funcionario(funcionario)
+        analista = AnalistaRH.a_partir_de(funcionario, self._empresa)
+        self._empresa._substituir(funcionario, analista)
+        analista._registrar_evento(TipoEvento.PROMOCAO,
+                                   "Passou a ser analista de RH",
+                                   por=self.matricula)
+        self._empresa.registrar_evento(
+            TipoEvento.PROMOCAO,
+            f"{analista.nome} passou a ser analista de RH", self.matricula)
+        return analista
+
     def definir_gestor(self, setor: Setor, gestor: Gestor):
         """Põe um gestor já existente à frente de um setor."""
 
@@ -80,19 +103,25 @@ class GerenteRH(AnalistaRH, Lider):
             f"{troca} ({motivo})", self.matricula)
 
     # ---------------- folha de pagamento ----------------
-    def aprovar_folha(self, competencia: Competencia):
-        """Aprova a folha do mês. Quem gerou não pode aprovar.
+    def aprovar_folha(self, competencia: Competencia,
+                      tipo: TipoFolha = TipoFolha.MENSAL):
+        """Aprova a folha. Quem gerou não pode aprovar.
 
         É a segregação de funções: a mesma pessoa não deve fazer e
         conferir o próprio trabalho, ainda mais quando há dinheiro.
+        Folha provisória (com tabelas de outro ano) também não passa.
         """
 
-        folha = self._folha(competencia)
+        folha = self._folha(competencia, tipo)
         if folha.gerada_por == self.matricula:
             raise PapelInvalido("Quem gerou a folha não pode aprová-la.")
+        if folha.provisoria:
+            raise TabelaFiscalNaoEncontrada(
+                f"A {folha.nome()} usou as tabelas de {folha.tabela_ano}. "
+                f"Crie as de {competencia.ano} e gere a folha de novo.")
         folha.aprovar(self.matricula)
         self._empresa.registrar_evento(
-            TipoEvento.FOLHA, f"Folha de {competencia} aprovada",
+            TipoEvento.FOLHA, f"{folha.nome().capitalize()} aprovada",
             self.matricula)
 
     # ---------------- reajustes ----------------
