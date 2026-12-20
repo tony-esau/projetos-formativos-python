@@ -22,7 +22,7 @@ def test_ler_texto_opcional(digitar):
 def test_ler_validado_usa_a_funcao_recebida(digitar, capsys):
     digitar("123", "529.982.247-25")
     assert entrada.ler_validado("CPF", validar_cpf) == "52998224725"
-    assert "[erro]" in capsys.readouterr().out
+    assert "não está no formato" in capsys.readouterr().out
 
 
 def test_ler_inteiro_com_limites(digitar):

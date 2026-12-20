@@ -13,7 +13,7 @@ from rh.solicitacao import StatusSolicitacao
 
 @pytest.fixture
 def empresa():
-    return empresa_de_exemplo()
+    return empresa_de_exemplo(completa=False)
 
 
 @pytest.fixture
@@ -61,7 +61,9 @@ def test_mostrar_beneficios(empresa, capsys):
     menu_beneficios.mostrar_beneficios(empresa.buscar_por_matricula(3))
     saida = capsys.readouterr().out
     # Bruno: VT de R$ 264,00; 6% de 4.100 = 246, a empresa paga 18.
-    assert "R$ 246,00" in saida and "R$ 18,00" in saida
+    # Na tabela, o "R$" sai dos valores e vira uma nota embaixo.
+    assert "246,00" in saida and "18,00" in saida
+    assert "Valores em reais (R$)" in saida
 
 
 def test_resumo_na_ficha(empresa):
@@ -77,7 +79,7 @@ def test_pedir_reajuste_sem_mudar_cargo(digitar, empresa, davi):
     menu_rh.solicitar_reajuste(empresa, davi)
     pedido = empresa.reajustes_pendentes()[-1]
     assert (pedido.nome, pedido.novo_salario) == ("Fernanda Alves",
-                                                   Decimal("2800"))
+                                                  Decimal("2800"))
     # O salário só muda quando a gerente aprova.
     assert empresa.buscar_por_matricula(6).salario == Decimal("2600")
 

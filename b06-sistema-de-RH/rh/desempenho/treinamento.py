@@ -30,7 +30,7 @@ class Treinamento:
         object.__setattr__(self, "nome", nome)
 
     def __str__(self) -> str:
-        """'Excel avançado · 20 h · 10/11/2026'."""
+        """'Excel avançado, 20 h, concluído em 10/11/2026'."""
 
-        return (f"{self.nome} · {self.carga_horaria} h · "
+        return (f"{self.nome}, {self.carga_horaria} h, concluído em "
                 f"{formatar_data(self.concluido_em)}")

@@ -18,7 +18,7 @@ def afastamento():
 
 def test_dias_e_texto(afastamento):
     assert afastamento.dias() == 3
-    assert str(afastamento) == "Doença · 07/12/2026 a 09/12/2026 (3 dia(s))"
+    assert str(afastamento) == "Doença, de 07/12/2026 a 09/12/2026 (3 dia(s))"
 
 
 def test_inclui(afastamento):
@@ -51,7 +51,7 @@ def test_atestado_herda_o_ciclo_de_status():
     atestado = Atestado(DIA, 2, "atestado.pdf", date(2026, 12, 8))
     assert atestado.status is StatusSolicitacao.PENDENTE
     assert atestado.fim() == date(2026, 12, 8)
-    assert str(atestado) == ("07/12/2026 a 08/12/2026 (2 dia(s)) · "
-                             "Pendente")
+    assert str(atestado) == ("07/12/2026 a 08/12/2026 (2 dia(s), "
+                             "pendente)")
     atestado.aprovar(por=2)
     assert atestado.status is StatusSolicitacao.APROVADA

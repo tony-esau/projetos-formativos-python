@@ -67,7 +67,8 @@ class TabelasFiscais:
 
     @classmethod
     def do_ano(cls, ano: int, pasta: Path = PASTA_TABELAS) -> TabelasFiscais:
-        """Lê o arquivo do ano. Construtor alternativo, como o do Gestor.
+        """Lê o arquivo do ano. Construtor alternativo, como o
+        a_partir_de do Funcionario.
         """
 
         arquivo = Path(pasta) / f"{ano}.json"
@@ -89,6 +90,25 @@ class TabelasFiscais:
             ReducaoIRRF(**{chave: Decimal(valor)
                            for chave, valor in reducao.items()})
             if reducao else None)
+
+    @classmethod
+    def mais_recente_ate(cls, ano: int,
+                         pasta: Path = PASTA_TABELAS) -> TabelasFiscais:
+        """As tabelas do ano pedido ou, se ainda não existem, as do ano
+        anterior mais próximo.
+
+        Serve para um rascunho PROVISÓRIO no começo do ano, antes de a
+        portaria do INSS sair. Quem chama confere o .ano do resultado.
+        """
+
+        # Os nomes dos arquivos são anos: '2026.json' vira 2026. stem é
+        # o nome sem a extensão.
+        anos = [int(a.stem) for a in Path(pasta).glob("*.json")
+                if a.stem.isdigit() and int(a.stem) <= ano]
+        if not anos:
+            raise TabelaFiscalNaoEncontrada(
+                f"Não há tabelas de INSS e IRRF de {ano} nem de antes.")
+        return cls.do_ano(max(anos), pasta)
 
     def calcular_inss(self, base: Decimal) -> Decimal:
         """O desconto do INSS."""

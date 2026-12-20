@@ -25,8 +25,8 @@ def test_pedido_fica_pendente(empresa, analista, pedido):
     assert pedido.status is StatusSolicitacao.PENDENTE
     assert pedido.solicitado_por == analista.matricula
     assert empresa.reajustes_pendentes() == [pedido]
-    assert str(pedido) == ("Ana Souza: R$ 4.000,00 → R$ 4.400,00 (+10,0%) "
-                           "· Pendente")
+    assert str(pedido) == ("Ana Souza: R$ 4.000,00 → R$ 4.400,00 (+10,0%), "
+                           "pendente")
     assert empresa.registro()[-1].tipo is TipoEvento.REAJUSTE_SOLICITADO
 
 
@@ -135,7 +135,7 @@ def test_coletivo_tudo_ou_nada(gerente, analista, ana):
 
 
 @pytest.mark.parametrize("percentual, justificativa", [("0", "x"),
-                                                        ("5", " ")])
+                                                       ("5", " ")])
 def test_coletivo_invalido(gerente, percentual, justificativa):
     with pytest.raises(ReajusteInvalido):
         gerente.aplicar_reajuste_coletivo(D(percentual), justificativa)

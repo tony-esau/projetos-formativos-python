@@ -45,8 +45,8 @@ def mostrar_desempenho(funcionario: Funcionario,
                 [[formatar_data(t.concluido_em), t.nome,
                   str(t.carga_horaria)]
                  for t in funcionario.treinamentos()])
-    print(f"\nHoras de treinamento em {hoje.year}: "
-          f"{funcionario.horas_de_treinamento(hoje.year)}")
+    tela.texto(f"\nHoras de treinamento em {hoje.year}: "
+               f"{funcionario.horas_de_treinamento(hoje.year)}")
 
 
 def escolher_liderado(lider: Lider) -> Funcionario | None:
@@ -54,7 +54,7 @@ def escolher_liderado(lider: Lider) -> Funcionario | None:
 
     return entrada.escolher_item(
         "Pessoas", lider.liderados(),
-        lambda f: f"{f.nome} · {f.cargo.nome} · {f.setor.nome}")
+        lambda f: f"{f.nome} ({f.cargo.nome}, {f.setor.nome})")
 
 
 def mostrar_escala():
@@ -63,7 +63,7 @@ def mostrar_escala():
     tela.secao("Escala")
     for nota in Nota:
         aviso = " (pede comentário)" if nota.pede_comentario() else ""
-        print(f"  {nota.value}. {nota.descricao}{aviso}")
+        tela.texto(f"  {nota.value}. {nota.descricao}{aviso}")
 
 
 def avaliar(lider: Lider):

@@ -35,7 +35,7 @@ def test_valor_para_csv(valor, tipo, esperado):
 
 def test_nome_de_arquivo_sem_acentos(relatorio):
     assert nome_de_arquivo(relatorio, HOJE) == \
-        "ferias-a-vencer-ti-rh-2026-12-17.csv"
+        "ferias-a-vencer-ti-rh-17-12-2026.csv"
 
 
 def test_salvar_csv(relatorio, tmp_path):

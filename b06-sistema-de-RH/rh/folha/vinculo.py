@@ -15,7 +15,8 @@ from abc import ABC, abstractmethod
 from decimal import Decimal
 
 from rh.dinheiro import centavos
-from rh.folha.item_holerite import ItemHolerite, desconto, provento
+from rh.folha.item_holerite import (ItemHolerite, desconto, encargo,
+                                    provento)
 from rh.folha.tabelas_fiscais import TabelasFiscais
 
 
@@ -29,6 +30,14 @@ class Vinculo(ABC):
     # Quem bate ponto tem as faltas descontadas na folha.
     DESCONTA_FALTAS = True
     DIAS_DO_MES = 30
+    # O que cada vínculo tem por lei. As filhas trocam o que for
+    # diferente. Na Vinculo (a base), vale o mais restrito.
+    FGTS = Decimal("0")
+    PAGA_FERIAS = False
+    TERCO_DE_FERIAS = False
+    PAGA_DECIMO_TERCEIRO = False
+    PAGA_HORAS_EXTRAS = False
+    DESCRICAO_DAS_FERIAS = "Férias"
 
     @abstractmethod
     def tipo(self) -> str:
@@ -54,6 +63,14 @@ class Vinculo(ABC):
                   dependentes: int = 0) -> list[ItemHolerite]:
         """Os tributos que a empresa desconta e repassa ao governo."""
 
+    def encargos(self, remuneracao: Decimal) -> list[ItemHolerite]:
+        """O que a empresa recolhe além do salário: aqui, o FGTS."""
+
+        if self.FGTS == 0 or remuneracao <= 0:
+            return []
+        valor = centavos(Decimal(remuneracao) * self.FGTS)
+        return [encargo(f"FGTS ({self.FGTS * 100:.0f}%)", valor)]
+
     def __eq__(self, outro) -> bool:
         """Dois vínculos são iguais se são da mesma classe.
 
@@ -74,9 +91,19 @@ class Vinculo(ABC):
 
 
 class VinculoCLT(Vinculo):
-    """Empregado com carteira assinada: desconta INSS e IRRF."""
+    """Empregado com carteira assinada: desconta INSS e IRRF.
+
+    Tem tudo o que a CLT garante: FGTS de 8% (Lei 8.036/1990), férias
+    com um terço a mais (Constituição, art. 7º, XVII), 13º salário e
+    horas extras com 50% a mais (art. 7º, XVI).
+    """
 
     CHAVE = "CLT"
+    FGTS = Decimal("0.08")
+    PAGA_FERIAS = True
+    TERCO_DE_FERIAS = True
+    PAGA_DECIMO_TERCEIRO = True
+    PAGA_HORAS_EXTRAS = True
 
     def tipo(self) -> str:
         """'CLT'."""
@@ -99,11 +126,15 @@ class VinculoEstagio(Vinculo):
     """Estagiário (Lei 11.788/2008): recebe bolsa e não paga INSS.
 
     O estagiário não é segurado obrigatório do INSS, mas a bolsa é
-    rendimento tributável: o IRRF continua valendo.
+    rendimento tributável: o IRRF continua valendo. Não tem FGTS nem
+    13º. Tem 30 dias de recesso remunerado por ano, mas sem o terço de
+    férias (Lei 11.788/2008, art. 13).
     """
 
     CHAVE = "ESTAGIO"
     DESCRICAO_DO_PAGAMENTO = "Bolsa-auxílio"
+    PAGA_FERIAS = True
+    DESCRICAO_DAS_FERIAS = "Recesso remunerado"
 
     def tipo(self) -> str:
         """'Estágio'."""

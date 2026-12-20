@@ -161,6 +161,6 @@ class Candidatura:
         self._historico = list(historico)
 
     def __str__(self) -> str:
-        """'Ana Souza · Entrevista'."""
+        """'Ana Souza (entrevista)'."""
 
-        return f"{self._candidato.nome} · {self.etapa.value}"
+        return f"{self._candidato.nome} ({self.etapa.value.lower()})"

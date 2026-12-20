@@ -8,7 +8,7 @@ from interface.exemplo import empresa_de_exemplo
 
 
 def test_enviar_atestado_pela_tela(digitar, capsys):
-    bruno = empresa_de_exemplo().buscar_por_matricula(3)
+    bruno = empresa_de_exemplo(completa=False).buscar_por_matricula(3)
     ontem = date.today() - timedelta(days=1)
     digitar(ontem.strftime("%d/%m/%Y"), "1", "atestado_bruno.pdf")
     menu_afastamentos.enviar_atestado(bruno)
@@ -18,7 +18,7 @@ def test_enviar_atestado_pela_tela(digitar, capsys):
 
 
 def test_validar_pela_tela_com_tipo(digitar):
-    empresa = empresa_de_exemplo()
+    empresa = empresa_de_exemplo(completa=False)
     davi, helena = (empresa.buscar_por_matricula(m) for m in (2, 8))
     tipos = list(TipoAfastamento)
     escolha = tipos.index(TipoAfastamento.ACIDENTE_DE_TRABALHO) + 1
@@ -30,7 +30,7 @@ def test_validar_pela_tela_com_tipo(digitar):
 
 
 def test_recusar_pela_tela(digitar):
-    empresa = empresa_de_exemplo()
+    empresa = empresa_de_exemplo(completa=False)
     davi, helena = (empresa.buscar_por_matricula(m) for m in (2, 8))
     digitar("1", "n", "Sem assinatura do médico")
     menu_afastamentos.validar_atestados(davi)
@@ -39,7 +39,7 @@ def test_recusar_pela_tela(digitar):
 
 
 def test_registrar_afastamento_pela_tela(digitar):
-    empresa = empresa_de_exemplo()
+    empresa = empresa_de_exemplo(completa=False)
     davi, fernanda = (empresa.buscar_por_matricula(m) for m in (2, 6))
     tipo = list(TipoAfastamento).index(TipoAfastamento.OUTRO) + 1
     digitar("6", str(tipo), "01/03/2027", "05/03/2027")
@@ -49,7 +49,7 @@ def test_registrar_afastamento_pela_tela(digitar):
 
 
 def test_mostrar_e_resumo(capsys):
-    helena = empresa_de_exemplo().buscar_por_matricula(8)
+    helena = empresa_de_exemplo(completa=False).buscar_por_matricula(8)
     menu_afastamentos.mostrar_afastamentos(helena)
     saida = capsys.readouterr().out
     assert "atestado_helena.pdf" in saida

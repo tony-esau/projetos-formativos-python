@@ -27,7 +27,7 @@ def test_avaliacao_converte_a_nota_e_limpa_o_comentario():
     assert avaliacao.nota is Nota.ACIMA_DO_ESPERADO
     assert avaliacao.comentario == "Bom trabalho"
     assert avaliacao.ano == 2026
-    assert str(avaliacao) == "2026 · 4 (Acima do esperado)"
+    assert str(avaliacao) == "2026: nota 4 (acima do esperado)"
 
 
 @pytest.mark.parametrize("nota", [0, 6, "4"])

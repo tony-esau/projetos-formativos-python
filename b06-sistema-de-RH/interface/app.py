@@ -7,16 +7,21 @@ que dá certo. Para começar do zero, basta apagar esse arquivo.
 from collections.abc import Callable
 from pathlib import Path
 
+from rh.armazenamento.backup import backup_do_dia
 from rh.armazenamento.json_empresa import carregar, salvar
 from rh.excecoes import ErroRH
+from rh.formatacao import formatar_data_por_extenso
 from rh.organizacao.empresa import Empresa
 from rh.pessoas.analista_rh import AnalistaRH
 from rh.pessoas.funcionario import Funcionario
 from rh.rotinas.agendador import AgendadorRotinas
 
 from interface import entrada, tela
+from interface.backups import DadosRestaurados
 from interface.configuracao import configurar_empresa
+from interface.estilo import pintar
 from interface.exemplo import empresa_de_exemplo
+from interface.menu import Opcao, mostrar_itens
 from interface.menu_funcionario import menu_funcionario
 from interface.menu_rh import menu_rh
 
@@ -30,11 +35,17 @@ def criar_empresa() -> Empresa:
     """Pergunta se usa a empresa de exemplo ou configura uma nova."""
 
     tela.limpar()
-    tela.cabecalho("Sistema de RH")
-    print("Nenhum dado salvo ainda.\n")
-    print("  1. Usar a empresa de exemplo")
-    print("  2. Configurar uma empresa nova")
-    if entrada.ler_inteiro("\nOpção", 1, 2) == 1:
+    tela.tela_inicial()
+    tela.secao("Primeiro uso")
+    tela.texto("Ainda não há dados salvos. Como você quer começar?\n")
+    mostrar_itens([Opcao("Usar a empresa de exemplo (30 pessoas e um ano "
+                         "de dados)", lambda: None),
+                   Opcao("Configurar uma empresa nova", lambda: None)],
+                  "Sair")
+    escolha = entrada.ler_inteiro("\nOpção", 0, 2)
+    if escolha == 0:
+        raise KeyboardInterrupt
+    if escolha == 1:
         return empresa_de_exemplo()
     return configurar_empresa()
 
@@ -52,8 +63,10 @@ def abrir_empresa(arquivo: Path) -> Empresa:
 def primeiro_acesso(usuario: Funcionario) -> bool:
     """Cria a senha de quem ainda não tem. True se deu certo."""
 
-    print(f"\nOlá, {usuario.nome}! Este é o seu primeiro acesso.")
-    print("Crie uma senha com pelo menos 6 caracteres.\n")
+    tela.secao("Primeiro acesso")
+    tela.texto(f"Olá, {usuario.nome}! Crie uma senha com pelo menos 6 "
+               f"caracteres.")
+    tela.info("O que você digita não aparece na tela, por segurança.\n")
     nova = entrada.ler_senha("Senha nova")
     if entrada.ler_senha("Repita a senha") != nova:
         tela.erro("As duas senhas não são iguais.")
@@ -85,9 +98,15 @@ def entrar(empresa: Empresa,
 
     while True:
         tela.limpar()
-        tela.cabecalho(str(empresa))
-        texto = entrada.ler_texto("Matrícula para entrar (Enter sai)",
-                                  obrigatorio=False)
+        ativos = len(empresa.funcionarios_ativos())
+        tela.tela_inicial((
+            pintar(empresa.nome, "negrito"),
+            formatar_data_por_extenso(entrada.hoje()),
+            pintar(f"{ativos} funcionário(s) ativo(s)", "fraco")))
+        tela.secao("Entrar")
+        tela.info("Digite a sua matrícula e, depois, a senha.")
+        tela.info("Enter sem digitar nada fecha o programa.")
+        texto = entrada.ler_texto("\nMatrícula", obrigatorio=False)
         if texto is None:
             return None
         try:
@@ -110,7 +129,8 @@ def entrar(empresa: Empresa,
 
 
 def abrir_menu(empresa: Empresa, usuario: Funcionario,
-               salvar_tudo: Callable[[], None]):
+               salvar_tudo: Callable[[], None],
+               arquivo: Path | None = None):
     """Roda as rotinas e abre o menu certo para quem entrou.
 
     As rotinas rodam a cada entrada, para os avisos estarem sempre em
@@ -118,9 +138,10 @@ def abrir_menu(empresa: Empresa, usuario: Funcionario,
     """
 
     alertas = AgendadorRotinas(empresa).executar(entrada.hoje())
+    usuario.esquecer_avisos_antigos({a.chave for a in alertas})
     avisos = AgendadorRotinas.visiveis_para(usuario, alertas)
     if isinstance(usuario, AnalistaRH):
-        menu_rh(empresa, usuario, salvar_tudo, avisos)
+        menu_rh(empresa, usuario, salvar_tudo, avisos, arquivo)
     else:
         menu_funcionario(usuario, salvar_tudo, avisos, empresa)
 
@@ -130,17 +151,29 @@ def main(arquivo: Path = ARQUIVO_DADOS):
 
     try:
         empresa = abrir_empresa(arquivo)
+        # Na primeira entrada do dia, uma cópia de segurança.
+        backup_do_dia(arquivo)
 
         def salvar_tudo():
-            """Salva a empresa no arquivo (função interna do main)."""
+            """Salva a empresa no arquivo (função interna do main).
+
+            A função lê a variável empresa na hora de salvar: depois de
+            restaurar um backup, ela já aponta para a empresa nova.
+            """
 
             salvar(empresa, arquivo)
 
         while (usuario := entrar(empresa, salvar_tudo)) is not None:
-            abrir_menu(empresa, usuario, salvar_tudo)
+            try:
+                abrir_menu(empresa, usuario, salvar_tudo, arquivo)
+            except DadosRestaurados:
+                empresa = carregar(arquivo)
     except ErroRH as e:
         # Só chega aqui um erro ao abrir o arquivo de dados.
-        tela.erro(f"{e}\nArquivo: {arquivo}")
+        tela.erro(f"{e}\nArquivo:")
+        tela.caminho(str(arquivo))
     except (KeyboardInterrupt, EOFError):
-        print()
-    print("Até logo!")
+        tela.texto()
+    tela.texto()
+    tela.caixa(["Sessão encerrada. Até logo!"],
+               largura_total=min(tela.largura() - 2, 60))

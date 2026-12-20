@@ -1,0 +1,5 @@
+# Para gerar os PDFs (holerite e declaração) e as planilhas do Excel.
+openpyxl>=3.1
+reportlab>=4.0
+# Para rodar os testes.
+pytest>=8.0

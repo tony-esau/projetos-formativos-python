@@ -7,24 +7,34 @@ resto da interface não precisa conferir o que foi digitado.
 import getpass
 from collections.abc import Callable
 from datetime import date, datetime, time
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from typing import TypeVar
 
+from rh.dinheiro import texto_para_decimal
 from rh.excecoes import ErroRH
 from rh.folha.competencia import Competencia
 
 from interface import tela
+from interface.estilo import pintar, simbolo
 
 # T é um tipo qualquer. Em escolher_item, ele diz que a função devolve
 # um item do mesmo tipo dos itens da lista recebida.
 T = TypeVar("T")
 
 
+def prompt(pergunta: str) -> str:
+    """'  › Pergunta: ', mantendo as quebras de linha do começo."""
+
+    quebras = len(pergunta) - len(pergunta.lstrip("\n"))
+    seta = pintar(simbolo("seta"), "negrito", "ciano")
+    return f"{chr(10) * quebras}{tela.MARGEM}{seta} {pergunta.lstrip()}: "
+
+
 def ler_texto(pergunta: str, obrigatorio: bool = True) -> str | None:
     """Lê um texto. Se não for obrigatório, Enter vazio devolve None."""
 
     while True:
-        texto = input(f"{pergunta}: ").strip()
+        texto = input(prompt(pergunta)).strip()
         if texto:
             return texto
         if not obrigatorio:
@@ -69,23 +79,6 @@ def ler_inteiro(pergunta: str, minimo: int | None = None,
             return numero
 
 
-def texto_para_decimal(texto: str) -> Decimal:
-    """'4.500,50', '4500,50' e '4500.50' viram Decimal('4500.50').
-
-    Levanta ValueError se o texto não for um número.
-    """
-
-    texto = texto.replace("R$", "").replace(" ", "")
-    if "," in texto:
-        # Formato brasileiro: o ponto separa milhares e a vírgula, os
-        # centavos.
-        texto = texto.replace(".", "").replace(",", ".")
-    try:
-        return Decimal(texto)
-    except InvalidOperation:
-        raise ValueError(f"{texto!r} não é um valor") from None
-
-
 def ler_decimal(pergunta: str) -> Decimal:
     """Lê um valor em dinheiro, maior que zero."""
 
@@ -127,7 +120,7 @@ def ler_senha(pergunta: str = "Senha") -> str:
 
     # getpass é chamado pelo módulo (getpass.getpass) para os testes
     # conseguirem trocá-lo por respostas prontas.
-    return getpass.getpass(f"{pergunta}: ")
+    return getpass.getpass(prompt(pergunta))
 
 
 def ler_competencia(pergunta: str) -> Competencia:
@@ -168,25 +161,31 @@ def confirmar(pergunta: str) -> bool:
 
 
 def escolher_item(titulo: str, itens: list[T],
-                  descrever: Callable[[T], str] = str) -> T | None:
+                  descrever: Callable[[T], str] = str,
+                  cancelar: str = "Cancelar") -> T | None:
     """Mostra os itens numerados e devolve o escolhido.
 
-    0 cancela e devolve None. descrever transforma cada item no texto
-    mostrado; por padrão, é o próprio str().
+    0 cancela e devolve None; cancelar é o texto da opção 0. descrever
+    transforma cada item no texto mostrado; por padrão, é o próprio
+    str().
     """
 
     if not itens:
         tela.erro(f"Não há nada para escolher em: {titulo.lower()}.")
         return None
     tela.secao(titulo)
+    tamanho = len(str(len(itens)))
     for numero, item in enumerate(itens, start=1):
-        print(f"  {numero}. {descrever(item)}")
-    print("  0. Cancelar")
-    numero = ler_inteiro("Escolha", 0, len(itens))
+        rotulo = pintar(f"{numero:>{tamanho}}", "negrito", "ciano")
+        print(f"{tela.MARGEM}  {rotulo}  {descrever(item)}")
+    rotulo = pintar(f"{0:>{tamanho}}", "negrito", "ciano")
+    print(f"{tela.MARGEM}  {rotulo}  {pintar(cancelar, 'fraco')}")
+    numero = ler_inteiro("\nEscolha", 0, len(itens))
     return None if numero == 0 else itens[numero - 1]
 
 
 def pausar():
     """Espera o Enter, para dar tempo de ler a tela."""
 
-    input("\nEnter para continuar...")
+    input(pintar(f"\n{tela.MARGEM}Pressione Enter para continuar...",
+                 "fraco"))

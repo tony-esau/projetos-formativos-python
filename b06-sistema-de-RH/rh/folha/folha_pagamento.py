@@ -11,6 +11,7 @@ from rh.excecoes import FolhaJaAprovada, TransicaoDeStatusInvalida
 from rh.folha.calculadora import CalculadoraFolha
 from rh.folha.competencia import Competencia
 from rh.folha.holerite import Holerite
+from rh.folha.tipo_folha import TipoFolha
 
 if TYPE_CHECKING:
     from rh.organizacao.empresa import Empresa
@@ -37,10 +38,18 @@ class FolhaDePagamento:
     """
 
     def __init__(self, competencia: Competencia,
-                 holerites: list[Holerite] | None = None):
-        """Cria a folha como rascunho."""
+                 holerites: list[Holerite] | None = None,
+                 tipo: TipoFolha = TipoFolha.MENSAL,
+                 tabela_ano: int | None = None):
+        """Cria a folha como rascunho.
+
+        tabela_ano é o ano das tabelas de INSS e IRRF usadas. Se não é
+        o ano da competência, a folha é provisória.
+        """
 
         self.competencia = competencia
+        self.tipo = tipo
+        self.tabela_ano = tabela_ano or competencia.ano
         self._status = StatusFolha.RASCUNHO
         self._holerites = {h.matricula: h for h in holerites or []}
         # Quem gerou, quem aprovou e quem marcou como paga (matrículas).
@@ -50,19 +59,39 @@ class FolhaDePagamento:
 
     @classmethod
     def gerar(cls, empresa: Empresa, competencia: Competencia,
-              calculadora: CalculadoraFolha | None = None
-              ) -> FolhaDePagamento:
+              calculadora: CalculadoraFolha | None = None,
+              tipo: TipoFolha = TipoFolha.MENSAL) -> FolhaDePagamento:
         """Calcula os holerites de todos que trabalharam no mês.
 
-        Entram também os desligados durante o mês: eles recebem os dias
-        trabalhados.
+        Na folha mensal, entram também os desligados durante o mês:
+        eles recebem os dias trabalhados. Na 2ª parcela do 13º, o que
+        foi pago na 1ª é descontado.
         """
 
         calculadora = calculadora or CalculadoraFolha.para(competencia)
-        holerites = [calculadora.calcular_holerite(f, competencia)
-                     for f in empresa.funcionarios()]
-        # O filtro tira os None: quem não trabalhou no mês.
-        return cls(competencia, [h for h in holerites if h is not None])
+        if tipo is TipoFolha.MENSAL:
+            holerites = [calculadora.calcular_holerite(f, competencia)
+                         for f in empresa.funcionarios()]
+        else:
+            primeira = empresa.folha_de(Competencia(competencia.ano, 11),
+                                        TipoFolha.DECIMO_TERCEIRO_1)
+            holerites = []
+            for f in empresa.funcionarios():
+                pago = primeira.holerite_de(f.matricula) if primeira \
+                    and tipo is TipoFolha.DECIMO_TERCEIRO_2 else None
+                adiantamento = pago.total_proventos() if pago \
+                    else Decimal("0")
+                holerites.append(calculadora.calcular_decimo_terceiro(
+                    f, competencia.ano, tipo, adiantamento))
+        # O filtro tira os None: quem não recebe nada nesta folha.
+        return cls(competencia, [h for h in holerites if h is not None],
+                   tipo, calculadora.tabelas.ano)
+
+    @property
+    def provisoria(self) -> bool:
+        """True se foi calculada com tabelas de outro ano."""
+
+        return self.tabela_ano != self.competencia.ano
 
     @property
     def status(self) -> StatusFolha:
@@ -97,6 +126,17 @@ class FolhaDePagamento:
 
         return self.total_proventos() - self.total_descontos()
 
+    def total_encargos(self) -> Decimal:
+        """O FGTS de todos: o que a empresa recolhe além dos salários."""
+
+        return sum((h.total_encargos() for h in self._holerites.values()),
+                   Decimal("0"))
+
+    def custo_total(self) -> Decimal:
+        """Quanto a folha custa à empresa: os proventos e os encargos."""
+
+        return self.total_proventos() + self.total_encargos()
+
     def total_por_setor(self) -> dict[str, Decimal]:
         """O total bruto (proventos) de cada setor, em ordem de nome.
 
@@ -114,7 +154,7 @@ class FolhaDePagamento:
 
         if self._status is not StatusFolha.RASCUNHO:
             raise FolhaJaAprovada(
-                f"A folha de {self.competencia} já está "
+                f"A {self.nome()} já está "
                 f"{self._status.value.lower()} e não pode ser refeita.")
 
     def aprovar(self, por: int | None = None):
@@ -148,8 +188,20 @@ class FolhaDePagamento:
         self.aprovada_por = aprovada_por
         self.paga_por = paga_por
 
-    def __str__(self) -> str:
-        """'Folha de 12/2026 · Rascunho · 7 holerite(s)'."""
+    def nome(self) -> str:
+        """'folha de 12/2026' ou 'folha de 12/2026 (13º salário, 2ª
+        parcela)'."""
 
-        return (f"Folha de {self.competencia} · {self._status.value} · "
-                f"{len(self._holerites)} holerite(s)")
+        tipo = "" if self.tipo is TipoFolha.MENSAL else f" ({self.tipo.value})"
+        return f"folha de {self.competencia}{tipo}"
+
+    def __str__(self) -> str:
+        """'Folha de 12/2026: rascunho, 7 holerite(s)', mais o tipo e
+        o aviso de provisória quando for o caso."""
+
+        texto = (f"{self.nome().capitalize()}: "
+                 f"{self._status.value.lower()}, "
+                 f"{len(self._holerites)} holerite(s)")
+        if self.provisoria:
+            texto += f", provisória (tabelas de {self.tabela_ano})"
+        return texto

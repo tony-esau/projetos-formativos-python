@@ -55,7 +55,8 @@ def test_descontos_no_holerite_sem_mudar_os_tributos(analista, ana):
     analista.conceder_beneficio(ana, PLANO)
     depois = calculadora.calcular_holerite(ana, Competencia(2026, 3))
     descricoes = [i.descricao for i in depois.itens()]
-    assert descricoes[-2:] == ["Vale-transporte", "Plano de saúde"]
+    assert descricoes[-3:] == ["Vale-transporte", "Plano de saúde",
+                               "FGTS (8%)"]
     # 6% de 4.000 = 240, menor que o custo de 264; mais os 80 do plano.
     assert antes.liquido() - depois.liquido() == D("320")
     inss = [i.valor for i in depois.itens() if i.descricao == "INSS"]

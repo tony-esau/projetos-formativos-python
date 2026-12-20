@@ -145,7 +145,7 @@ def test_tempo_de_casa_para_no_desligamento(ana):
 
 def test_resumo(ana):
     texto = ana.resumo()
-    assert "Ana Souza · matrícula 1 · ativo" in texto
+    assert "Ana Souza, matrícula 1 (ativo)" in texto
     assert "CPF: 529.982.247-25" in texto
     assert "Salário: R$ 4.000,00" in texto
 

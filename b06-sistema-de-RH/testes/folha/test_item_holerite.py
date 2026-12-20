@@ -19,4 +19,4 @@ def test_valor_negativo_nao_existe():
 
 def test_texto():
     assert str(provento("Salário", D("4000"))) == \
-        "Salário · Provento · R$ 4.000,00"
+        "Salário (provento): R$ 4.000,00"

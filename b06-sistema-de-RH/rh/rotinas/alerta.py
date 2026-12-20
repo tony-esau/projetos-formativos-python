@@ -40,6 +40,18 @@ class Alerta:
     matricula: int
     mensagem: str
 
+    @property
+    def chave(self) -> str:
+        """Um texto que identifica o alerta, para lembrar que foi lido."""
+
+        return f"{self.tipo.name}:{self.mensagem}"
+
+    @property
+    def pessoal(self) -> bool:
+        """True se é novidade para a própria pessoa (não pendência)."""
+
+        return self.tipo in PESSOAIS
+
     def __str__(self) -> str:
         """'[Férias vencidas] Ana Souza: ...'."""
 

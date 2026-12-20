@@ -39,41 +39,6 @@ class Gestor(Funcionario, Lider):
         super().__init__(*args, **kwargs)
         self._setor_gerido: Setor | None = None
 
-    @classmethod
-    def a_partir_de(cls, funcionario: Funcionario) -> Gestor:
-        """Cria um Gestor com os dados e o histórico de um Funcionario.
-
-        É um construtor alternativo: recebe a classe (cls) em vez de um
-        objeto (self). O novo objeto toma o lugar do antigo no setor;
-        quem chama precisa trocá-lo também na Empresa (_substituir).
-        """
-
-        funcionario._conferir_ativo()
-        gestor = cls(funcionario.nome, funcionario.cpf,
-                     funcionario.matricula, funcionario.cargo,
-                     funcionario.setor, funcionario.salario,
-                     funcionario.data_admissao, funcionario.email,
-                     funcionario.telefone)
-        # O __init__ já colocou o gestor no setor; agora sai o antigo.
-        funcionario.setor.remover(funcionario)
-        # O histórico, a senha e as férias continuam os mesmos: o objeto
-        # é novo, mas a pessoa é a mesma.
-        gestor._historico = funcionario.historico()
-        gestor._senha = funcionario._senha
-        gestor._ferias = funcionario._ferias
-        gestor._ponto = funcionario._ponto
-        gestor._vinculo = funcionario._vinculo
-        gestor._dependentes_ir = funcionario._dependentes_ir
-        gestor._beneficios = funcionario._beneficios
-        gestor._atestados = funcionario._atestados
-        gestor._afastamentos = funcionario._afastamentos
-        gestor._avaliacoes = funcionario._avaliacoes
-        gestor._metas = funcionario._metas
-        gestor._treinamentos = funcionario._treinamentos
-        # As faltas passam a ser contadas pelo objeto novo.
-        gestor._ferias._trocar_contador(gestor._contar_faltas)
-        return gestor
-
     @property
     def setor_gerido(self) -> Setor | None:
         """O setor que ele gerencia, ou None."""

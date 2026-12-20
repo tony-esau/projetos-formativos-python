@@ -118,4 +118,4 @@ def test_a_vencer_e_vencidos(controle):
 
 def test_solicitacao_em_texto(controle):
     pedido = controle.solicitar(SEGUNDA, 20, HOJE)
-    assert str(pedido) == "04/01/2027 a 23/01/2027 (20 dias) · Pendente"
+    assert str(pedido) == "04/01/2027 a 23/01/2027 (20 dias, pendente)"

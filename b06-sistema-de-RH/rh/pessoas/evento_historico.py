@@ -78,14 +78,14 @@ class EventoHistorico:
     registrado_por: int | None = None
 
     def __str__(self) -> str:
-        """'05/11/2026 · Admissão · Admitida no setor Financeiro'."""
+        """'Admissão em 05/11/2026: Admitida no setor Financeiro'."""
 
-        return (f"{self.data.strftime('%d/%m/%Y')} · {self.tipo.value} · "
+        return (f"{self.tipo.value} em {self.data:%d/%m/%Y}: "
                 f"{self.descricao}")
 
     def momento_do_registro(self) -> str:
-        """'16/12/2026 15:51:07', ou 'horário desconhecido'."""
+        """'16/12/2026 às 15:51:07', ou 'horário desconhecido'."""
 
         if self.registrado_em is None:
             return "horário desconhecido"
-        return self.registrado_em.strftime("%d/%m/%Y %H:%M:%S")
+        return self.registrado_em.strftime("%d/%m/%Y às %H:%M:%S")

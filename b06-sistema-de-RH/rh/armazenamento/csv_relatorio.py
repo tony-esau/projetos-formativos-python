@@ -6,11 +6,10 @@ sem 'R$' nem separador de milhar, para a planilha poder somar.
 """
 
 import csv
-import re
-import unicodedata
 from datetime import date
 from pathlib import Path
 
+from rh.exportacao.arquivos import com_data, preparar
 from rh.formatacao import formatar_decimal
 from rh.relatorios.relatorio import Relatorio, TipoColuna
 
@@ -29,17 +28,9 @@ def valor_para_csv(valor, tipo: TipoColuna) -> str:
 
 
 def nome_de_arquivo(relatorio: Relatorio, hoje: date) -> str:
-    """'Férias a vencer' vira 'ferias-a-vencer-2026-12-17.csv'.
+    """'Férias a vencer' vira 'ferias-a-vencer-17-12-2026.csv'."""
 
-    unicodedata.normalize("NFKD") separa a letra do acento ('é' vira
-    'e' + acento), e o encode para ASCII com 'ignore' joga fora o que
-    sobrou de acento. Depois, tudo que não é letra nem número vira '-'.
-    """
-
-    texto = unicodedata.normalize("NFKD", relatorio.titulo)
-    texto = texto.encode("ascii", "ignore").decode().lower()
-    texto = re.sub(r"[^a-z0-9]+", "-", texto).strip("-")
-    return f"{texto}-{hoje.isoformat()}.csv"
+    return com_data(relatorio.titulo, hoje, "csv")
 
 
 def salvar_csv(relatorio: Relatorio, pasta: Path,
@@ -52,9 +43,8 @@ def salvar_csv(relatorio: Relatorio, pasta: Path,
     que o texto é UTF-8, e assim os acentos aparecem certos.
     """
 
-    pasta = Path(pasta)
-    pasta.mkdir(parents=True, exist_ok=True)
-    caminho = pasta / nome_de_arquivo(relatorio, hoje or date.today())
+    caminho = preparar(pasta, nome_de_arquivo(relatorio,
+                                              hoje or date.today()))
     with open(caminho, "w", newline="", encoding="utf-8-sig") as arquivo:
         escritor = csv.writer(arquivo, delimiter=";")
         escritor.writerow(relatorio.titulos())

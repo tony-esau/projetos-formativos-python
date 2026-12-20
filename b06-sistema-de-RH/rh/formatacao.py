@@ -74,3 +74,16 @@ def formatar_data(dia: date) -> str:
     """date(2026, 12, 17) vira '17/12/2026'."""
 
     return dia.strftime("%d/%m/%Y")
+
+
+MESES = ("janeiro", "fevereiro", "março", "abril", "maio", "junho",
+         "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")
+DIAS_POR_EXTENSO = ("segunda-feira", "terça-feira", "quarta-feira",
+                    "quinta-feira", "sexta-feira", "sábado", "domingo")
+
+
+def formatar_data_por_extenso(dia: date) -> str:
+    """'quinta-feira, 17 de dezembro de 2026'."""
+
+    return (f"{DIAS_POR_EXTENSO[dia.weekday()]}, {dia.day} de "
+            f"{MESES[dia.month - 1]} de {dia.year}")

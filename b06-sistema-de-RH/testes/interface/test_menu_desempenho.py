@@ -3,6 +3,7 @@ from datetime import date, timedelta
 import pytest
 
 from interface import menu_desempenho, menu_funcionario, menu_rh
+from interface.menu import opcoes_de
 from interface.exemplo import empresa_de_exemplo
 from rh.desempenho.meta import StatusMeta
 from rh.excecoes import AvaliacaoInvalida
@@ -12,7 +13,7 @@ HOJE = date.today()
 
 @pytest.fixture
 def empresa():
-    return empresa_de_exemplo()
+    return empresa_de_exemplo(completa=False)
 
 
 @pytest.fixture
@@ -102,8 +103,8 @@ def test_analista_nao_ve_as_opcoes_de_avaliar(digitar, empresa, capsys):
 
 
 def test_gestor_tem_o_submenu_da_equipe(ana, empresa):
-    textos = [o.texto for o in
-              menu_funcionario.opcoes_do_funcionario(ana, empresa=empresa)]
+    textos = [o.texto for o in opcoes_de(
+        menu_funcionario.opcoes_do_funcionario(ana, empresa=empresa))]
     assert "Minha equipe" in textos and "Desempenho e vagas" in textos
     assert "Decidir férias da equipe" not in textos
 
@@ -111,4 +112,4 @@ def test_gestor_tem_o_submenu_da_equipe(ana, empresa):
 def test_submenu_da_equipe(digitar, ana, empresa, capsys):
     digitar("7", "", "0")                  # quem falta avaliar
     menu_funcionario.menu_equipe(ana, empresa)
-    assert "Sem avaliação" in capsys.readouterr().out
+    assert "SEM AVALIAÇÃO" in capsys.readouterr().out

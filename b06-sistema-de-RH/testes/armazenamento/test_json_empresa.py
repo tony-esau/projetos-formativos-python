@@ -1,5 +1,5 @@
 import json
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
@@ -8,6 +8,7 @@ from interface.exemplo import empresa_de_exemplo
 from rh.armazenamento.json_empresa import (carregar, empresa_de_dict,
                                            empresa_para_dict, salvar)
 from rh.excecoes import ArquivoInvalido
+from rh.folha.tipo_folha import TipoFolha
 from rh.folha.vinculo import VinculoCLT, VinculoPJ
 from rh.pessoas.analista_rh import AnalistaRH
 from rh.pessoas.gerente_rh import GerenteRH
@@ -19,7 +20,7 @@ from rh.recrutamento.vaga import StatusVaga
 
 @pytest.fixture
 def empresa():
-    empresa = empresa_de_exemplo()
+    empresa = empresa_de_exemplo(completa=False)
     empresa.buscar_por_matricula(3).definir_senha("segredo1")
     return empresa
 
@@ -103,7 +104,7 @@ def test_salvar_guarda_a_versao_anterior(empresa, tmp_path):
 
 
 def test_arquivo_tem_acentos_legiveis_e_dinheiro_em_texto(empresa,
-                                                         tmp_path):
+                                                          tmp_path):
     arquivo = tmp_path / "empresa.json"
     salvar(empresa, arquivo)
     texto = arquivo.read_text(encoding="utf-8")
@@ -180,8 +181,11 @@ def test_atestado_e_afastamento_voltam_ligados(empresa, tmp_path):
     helena = empresa.buscar_por_matricula(8)
     [(_, atestado)] = davi.atestados_pendentes()
     davi.validar_atestado(helena, atestado)
-    davi.registrar_afastamento(helena, TipoAfastamento.OUTRO,
-                               date(2027, 2, 1), date(2027, 2, 3))
+    # Uma licença daqui a mais de um ano, longe do atestado do exemplo
+    # (que é de algumas semanas atrás), seja qual for o dia de hoje.
+    longe = date.today() + timedelta(days=400)
+    davi.registrar_afastamento(helena, TipoAfastamento.OUTRO, longe,
+                               longe + timedelta(days=2))
     arquivo = tmp_path / "empresa.json"
     salvar(empresa, arquivo)
     volta = carregar(arquivo).buscar_por_matricula(8)
@@ -208,28 +212,31 @@ def test_vinculo_volta(copia):
 
 
 def test_folha_e_holerites_voltam_iguais(empresa, copia):
-    # O exemplo tem a folha do mês passado, já paga.
-    [original] = empresa.folhas()
-    [lida] = copia.folhas()
-    assert lida.competencia == original.competencia
-    assert (lida.status, lida.gerada_por, lida.aprovada_por,
-            lida.paga_por) == (original.status, 2, 1, 2)
-    for antes, depois in zip(original.holerites(), lida.holerites()):
-        assert depois.itens() == antes.itens()
-        assert (depois.nome, depois.setor, depois.vinculo) == (
-            antes.nome, antes.setor, antes.vinculo)
+    # O exemplo tem a folha do mês passado, já paga (e, de novembro em
+    # diante, a 1ª parcela do 13º).
+    assert len(copia.folhas()) == len(empresa.folhas())
+    for original, lida in zip(empresa.folhas(), copia.folhas()):
+        assert (lida.competencia, lida.tipo, lida.tabela_ano) == (
+            original.competencia, original.tipo, original.tabela_ano)
+        assert (lida.status, lida.gerada_por, lida.aprovada_por,
+                lida.paga_por) == (original.status, 2, 1, 2)
+        for antes, depois in zip(original.holerites(), lida.holerites()):
+            assert depois.itens() == antes.itens()
+            assert (depois.nome, depois.setor, depois.vinculo,
+                    depois.tipo) == (antes.nome, antes.setor,
+                                     antes.vinculo, antes.tipo)
 
 
 def test_holerite_e_uma_fotografia(empresa, tmp_path):
     # Mudar o salário depois não muda o holerite gravado.
     davi = empresa.buscar_por_matricula(2)
     bruno = empresa.buscar_por_matricula(3)
-    [folha] = empresa.folhas()
+    [folha] = empresa.folhas(TipoFolha.MENSAL)
     antes = folha.holerite_de(3).total_proventos()
     davi.reajustar_salario(bruno, Decimal("4500"))
     arquivo = tmp_path / "empresa.json"
     salvar(empresa, arquivo)
-    [lida] = carregar(arquivo).folhas()
+    [lida] = carregar(arquivo).folhas(TipoFolha.MENSAL)
     assert lida.holerite_de(3).total_proventos() == antes
 
 
@@ -248,7 +255,7 @@ def test_beneficios_voltam(empresa, copia):
 def test_pedido_de_reajuste_volta_e_pode_ser_aprovado(copia):
     [pedido] = copia.reajustes_pendentes()
     assert (pedido.nome, pedido.novo_salario) == ("Helena Rocha",
-                                                   Decimal("5000"))
+                                                  Decimal("5000"))
     copia.buscar_por_matricula(1).aprovar_reajuste(pedido)
     assert copia.buscar_por_matricula(8).salario == Decimal("5000")
 
@@ -306,6 +313,22 @@ def test_selecao_continua_depois_de_carregar(copia):
     novo = davi.contratar(joao, Decimal("6000"))
     assert novo.nome == "João Pedro Alves"
     assert vaga.status is StatusVaga.PREENCHIDA
+
+
+def test_le_arquivo_da_versao_11(empresa):
+    # A versão 11 não tinha tipo de folha, ano das tabelas, horas
+    # pagas nem avisos lidos: as folhas eram todas mensais.
+    dados = empresa_para_dict(empresa)
+    dados["versao"] = 11
+    dados["folhas"] = [f for f in dados["folhas"] if f["tipo"] == "MENSAL"]
+    for folha in dados["folhas"]:
+        del folha["tipo"], folha["tabela_ano"]
+    for funcionario in dados["funcionarios"]:
+        del funcionario["horas_pagas"], funcionario["avisos_lidos"]
+    velha = empresa_de_dict(dados)
+    [folha] = velha.folhas()
+    assert folha.tipo is TipoFolha.MENSAL and not folha.provisoria
+    assert velha.buscar_por_matricula(8).horas_pagas() == []
 
 
 def test_le_arquivo_da_versao_10(empresa):
@@ -456,6 +479,9 @@ def test_versao_desconhecida(empresa):
     lambda d: d["vagas"][0]["candidaturas"][0].update(historico=[]),
     lambda d: d["vagas"][1]["candidaturas"][0].update(matricula=99),
     lambda d: d["candidatos"][0].update(email=None, telefone=None),
+    lambda d: d["folhas"][0].update(tipo="QUINZENAL"),
+    lambda d: d["funcionarios"][7]["horas_pagas"][0].update(
+        competencia="13/2026"),
 ])
 def test_dados_estragados_viram_arquivo_invalido(empresa, estragar):
     dados = empresa_para_dict(empresa)

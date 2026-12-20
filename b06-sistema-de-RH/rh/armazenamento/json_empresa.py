@@ -27,6 +27,8 @@ from rh.folha.folha_pagamento import FolhaDePagamento, StatusFolha
 from rh.folha.holerite import Holerite
 from rh.folha.item_holerite import ItemHolerite, TipoItem
 from rh.folha.reajuste import SolicitacaoReajuste
+from rh.folha.rescisao import MotivoRescisao, Rescisao
+from rh.folha.tipo_folha import TipoFolha
 from rh.folha.vinculo import VINCULOS
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.empresa import Empresa
@@ -39,6 +41,7 @@ from rh.pessoas.gerente_rh import GerenteRH
 from rh.pessoas.gestor import Gestor
 from rh.ponto.afastamento import Afastamento, TipoAfastamento
 from rh.ponto.atestado import Atestado
+from rh.ponto.horas_extras import PagamentoDeHoras
 from rh.ponto.banco_de_horas import BancoDeHoras
 from rh.ponto.registro_ponto import RegistroPonto, TipoRegistro
 from rh.recrutamento.candidatura import (Candidatura, EtapaSeletiva,
@@ -46,7 +49,7 @@ from rh.recrutamento.candidatura import (Candidatura, EtapaSeletiva,
 from rh.recrutamento.vaga import StatusVaga, Vaga
 from rh.solicitacao import StatusSolicitacao
 
-VERSAO = 11
+VERSAO = 13
 # Arquivos que ainda sabemos ler. Os campos que surgiram depois ficam
 # desconhecidos (None ou vazios) ao ler um arquivo mais antigo:
 # - versão 1: sem o horário dos eventos;
@@ -58,7 +61,10 @@ VERSAO = 11
 # - versão 7: sem dependentes e sem folhas de pagamento;
 # - versão 8: sem benefícios e sem pedidos de reajuste;
 # - versão 9: sem avaliações, metas e treinamentos;
-# - versão 10: sem vagas e sem candidatos.
+# - versão 10: sem vagas e sem candidatos;
+# - versão 11: sem avisos lidos, horas pagas e tipo de folha (todas
+#   eram mensais, calculadas com as tabelas do próprio ano);
+# - versão 12: sem rescisões (os desligados saíram sem o cálculo).
 VERSOES_ACEITAS = set(range(1, VERSAO + 1))
 
 # Do nome gravado no arquivo para a classe. Um dicionário assim evita
@@ -236,11 +242,61 @@ def funcionario_para_dict(funcionario: Funcionario) -> dict:
         "metas": [meta_para_dict(m) for m in funcionario.metas()],
         "treinamentos": [treinamento_para_dict(t)
                          for t in funcionario.treinamentos()],
+        "avisos_lidos": sorted(funcionario.avisos_lidos()),
+        "horas_pagas": [{"competencia": p.competencia.chave(),
+                         "minutos": p.minutos,
+                         "registrado_em": p.registrado_em.isoformat(),
+                         "registrado_por": p.registrado_por}
+                        for p in funcionario.horas_pagas()],
     }
+    if funcionario.rescisao is not None:
+        dados["rescisao"] = rescisao_para_dict(funcionario.rescisao)
     if isinstance(funcionario, Gestor):
         gerido = funcionario.setor_gerido
         dados["setor_gerido"] = gerido.nome if gerido else None
     return dados
+
+
+def itens_para_lista(itens) -> list[dict]:
+    """Os itens de um holerite ou de uma rescisão, como dicionários."""
+
+    return [{"descricao": i.descricao, "tipo": i.tipo.name,
+             "valor": str(i.valor)} for i in itens]
+
+
+def itens_de_lista(lista: list[dict]) -> list[ItemHolerite]:
+    """O caminho de volta de itens_para_lista."""
+
+    return [ItemHolerite(linha["descricao"], TipoItem[linha["tipo"]],
+                         Decimal(linha["valor"])) for linha in lista]
+
+
+def rescisao_para_dict(rescisao: Rescisao) -> dict:
+    """A rescisão como dicionário. Os valores ficam gravados como foram
+    calculados, como num holerite."""
+
+    return {"data": rescisao.data.isoformat(),
+            "motivo": rescisao.motivo.name,
+            "aviso_indenizado": rescisao.aviso_indenizado,
+            "dias_de_aviso": rescisao.dias_de_aviso,
+            "saldo_na_rescisao": rescisao.saldo_na_rescisao,
+            "tabela_ano": rescisao.tabela_ano,
+            "calculada_por": rescisao.calculada_por,
+            "momento": _data_ou_none(rescisao.momento),
+            "itens": itens_para_lista(rescisao.itens)}
+
+
+def rescisao_de_dict(dados: dict) -> Rescisao:
+    """Recria a rescisão gravada, sem recalcular nada."""
+
+    momento = dados.get("momento")
+    return Rescisao(date.fromisoformat(dados["data"]),
+                    MotivoRescisao[dados["motivo"]],
+                    dados["aviso_indenizado"], dados["dias_de_aviso"],
+                    dados["saldo_na_rescisao"],
+                    tuple(itens_de_lista(dados["itens"])),
+                    dados["tabela_ano"], dados.get("calculada_por"),
+                    datetime.fromisoformat(momento) if momento else None)
 
 
 def holerite_para_dict(holerite: Holerite) -> dict:
@@ -249,14 +305,15 @@ def holerite_para_dict(holerite: Holerite) -> dict:
     return {"matricula": holerite.matricula, "nome": holerite.nome,
             "cargo": holerite.cargo, "setor": holerite.setor,
             "vinculo": holerite.vinculo,
-            "itens": [{"descricao": i.descricao, "tipo": i.tipo.name,
-                       "valor": str(i.valor)} for i in holerite.itens()]}
+            "itens": itens_para_lista(holerite.itens())}
 
 
 def folha_para_dict(folha: FolhaDePagamento) -> dict:
     """Uma folha de pagamento como dicionário."""
 
     return {"competencia": folha.competencia.chave(),
+            "tipo": folha.tipo.name,
+            "tabela_ano": folha.tabela_ano,
             "status": folha.status.name,
             "gerada_por": folha.gerada_por,
             "aprovada_por": folha.aprovada_por,
@@ -433,12 +490,20 @@ def funcionario_de_dict(empresa: Empresa, dados: dict) -> Funcionario:
         [beneficio_de_dict(b) for b in dados.get("beneficios", [])],
         [avaliacao_de_dict(a) for a in dados.get("avaliacoes", [])],
         [meta_de_dict(m) for m in dados.get("metas", [])],
-        [treinamento_de_dict(t) for t in dados.get("treinamentos", [])])
+        [treinamento_de_dict(t) for t in dados.get("treinamentos", [])],
+        [PagamentoDeHoras(Competencia.de_texto(p["competencia"]),
+                          p["minutos"],
+                          date.fromisoformat(p["registrado_em"]),
+                          p["registrado_por"])
+         for p in dados.get("horas_pagas", [])])
+    funcionario.marcar_como_lidos(set(dados.get("avisos_lidos", [])))
     for pedido in dados.get("ferias", []):
         ferias_de_dict(funcionario, pedido)
     if "ponto" in dados:
         ponto_de_dict(funcionario, dados["ponto"])
     afastamentos_de_dict(funcionario, dados)
+    if dados.get("rescisao"):
+        funcionario._registrar_rescisao(rescisao_de_dict(dados["rescisao"]))
     empresa.adicionar_funcionario(funcionario)
     return funcionario
 
@@ -451,16 +516,17 @@ def folha_de_dict(dados: dict) -> FolhaDePagamento:
     """
 
     competencia = Competencia.de_texto(dados["competencia"])
+    tipo = TipoFolha[dados.get("tipo", "MENSAL")]
     holerites = []
     for item in dados["holerites"]:
         holerite = Holerite(competencia, item["matricula"], item["nome"],
-                            item["cargo"], item["setor"], item["vinculo"])
-        for linha in item["itens"]:
-            holerite.adicionar(ItemHolerite(linha["descricao"],
-                                            TipoItem[linha["tipo"]],
-                                            Decimal(linha["valor"])))
+                            item["cargo"], item["setor"], item["vinculo"],
+                            tipo)
+        for linha in itens_de_lista(item["itens"]):
+            holerite.adicionar(linha)
         holerites.append(holerite)
-    folha = FolhaDePagamento(competencia, holerites)
+    folha = FolhaDePagamento(competencia, holerites, tipo,
+                             dados.get("tabela_ano"))
     folha._restaurar_status(StatusFolha[dados["status"]],
                             dados["gerada_por"], dados["aprovada_por"],
                             dados["paga_por"])

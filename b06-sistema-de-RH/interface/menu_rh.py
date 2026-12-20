@@ -1,10 +1,14 @@
 """Os menus do RH: funcionários, setores e cargos, e gerência."""
 
 from collections.abc import Callable
-from datetime import datetime
+from datetime import datetime, timedelta
+from pathlib import Path
 
 from rh.excecoes import CpfDuplicado
-from rh.formatacao import formatar_cpf, formatar_moeda
+from rh.folha.competencia import Competencia
+from rh.folha.folha_pagamento import StatusFolha
+from rh.folha.rescisao import MotivoRescisao, Rescisao
+from rh.formatacao import formatar_cpf, formatar_horas, formatar_moeda
 from rh.organizacao.cargo import Cargo
 from rh.organizacao.empresa import Empresa
 from rh.organizacao.setor import Setor
@@ -14,18 +18,22 @@ from rh.pessoas.gerente_rh import GerenteRH
 from rh.pessoas.gestor import Gestor
 from rh.validacao import validar_cpf, validar_email, validar_telefone
 
-from interface import entrada, tela
-from interface.menu import Opcao, rodar_menu
+from interface import backups, entrada, importacao, tela
+from interface.documentos import declaracao_de_vinculo, termo_de_rescisao
+from interface.menu import Opcao, Secao, rodar_menu
 from interface.menu_afastamentos import escolher_tipo, validar_atestados
 from interface.menu_avisos import mostrar_avisos, texto_da_opcao
 from interface.menu_beneficios import ler_beneficio, mostrar_beneficios
 from interface.menu_desempenho import mostrar_desempenho, opcoes_de_lider
 from interface.menu_ferias import decidir_ferias
 from interface.menu_folha import (aprovar_folha, escolher_vinculo,
-                                  gerar_folha, marcar_como_paga,
-                                  simular_liquido, ver_folha)
+                                  gerar_decimo_terceiro, gerar_folha,
+                                  holerites_em_pdf, marcar_como_paga,
+                                  mostrar_itens, simular_liquido,
+                                  ver_folha)
 from interface.menu_funcionario import (mostrar_eventos, mostrar_ficha,
-                                        opcoes_do_funcionario)
+                                        opcoes_do_funcionario,
+                                        subtitulo_do_dia)
 from interface.menu_recrutamento import menu_recrutamento
 from interface.menu_relatorios import menu_relatorios
 
@@ -34,14 +42,29 @@ from interface.menu_relatorios import menu_relatorios
 def escolher_funcionario(empresa: Empresa,
                          titulo: str = "Funcionários ativos"
                          ) -> Funcionario | None:
-    """Lista os ativos e devolve o escolhido pela matrícula, ou None."""
+    """Lista os ativos e devolve o escolhido, ou None.
+
+    Aceita a matrícula ou um pedaço do nome. Se o nome bater com mais
+    de uma pessoa, mostra só essas para escolher.
+    """
 
     listar_funcionarios(empresa.funcionarios_ativos())
-    matricula = entrada.ler_inteiro(f"\n{titulo}: matrícula (0 cancela)",
-                                    minimo=0)
-    if matricula == 0:
-        return None
-    return empresa.buscar_por_matricula(matricula)
+    while True:
+        texto = entrada.ler_texto(
+            f"\n{titulo}: matrícula ou parte do nome (0 cancela)")
+        if texto == "0":
+            return None
+        if texto.isdigit():
+            return empresa.buscar_por_matricula(int(texto))
+        achados = empresa.buscar_por_nome(texto)
+        if len(achados) == 1:
+            return achados[0]
+        if achados:
+            return entrada.escolher_item(
+                "Mais de uma pessoa", achados,
+                lambda f: f"{f.nome}, matrícula {f.matricula} "
+                          f"({f.setor.nome})")
+        tela.erro(f"Ninguém ativo tem \"{texto}\" no nome.")
 
 
 def escolher_setor(empresa: Empresa) -> Setor | None:
@@ -59,8 +82,8 @@ def escolher_cargo(empresa: Empresa) -> Cargo | None:
 def ler_salario_do_cargo(cargo: Cargo):
     """Lê um salário até ele caber na faixa do cargo."""
 
-    print(f"Faixa do cargo: {formatar_moeda(cargo.salario_minimo)} a "
-          f"{formatar_moeda(cargo.salario_maximo)}")
+    tela.texto(f"Faixa do cargo: {formatar_moeda(cargo.salario_minimo)} a "
+               f"{formatar_moeda(cargo.salario_maximo)}")
     while True:
         salario = entrada.ler_decimal("Salário")
         if cargo.aceita_salario(salario):
@@ -76,7 +99,7 @@ def listar_funcionarios(funcionarios: list[Funcionario]):
                f.setor.nome, "ativo" if f.ativo else "desligado"]
               for f in funcionarios]
     tela.tabela([("Matr.", 5), ("Nome", 20), ("Papel", 14),
-                 ("Cargo", 16), ("Setor", 12), ("Situação", 9)], linhas)
+                 ("Cargo", 25), ("Setor", 12), ("Situação", 9)], linhas)
 
 
 def listar_setores(empresa: Empresa):
@@ -103,8 +126,20 @@ def ver_ficha(empresa: Empresa):
     listar_funcionarios(empresa.funcionarios())
     matricula = entrada.ler_inteiro("\nMatrícula (0 cancela)", minimo=0)
     if matricula:
-        print()
+        tela.texto()
         mostrar_ficha(empresa.buscar_por_matricula(matricula), empresa)
+
+
+def emitir_declaracao(empresa: Empresa, usuario: AnalistaRH):
+    """Gera a declaração de vínculo de qualquer funcionário, assinada
+    por quem está usando o sistema.
+    """
+
+    listar_funcionarios(empresa.funcionarios())
+    matricula = entrada.ler_inteiro("\nMatrícula (0 cancela)", minimo=0)
+    if matricula:
+        declaracao_de_vinculo(empresa.buscar_por_matricula(matricula),
+                              empresa, usuario)
 
 
 def admitir(empresa: Empresa, usuario: AnalistaRH):
@@ -136,8 +171,31 @@ def admitir(empresa: Empresa, usuario: AnalistaRH):
                  f"{novo.matricula}.")
 
 
+def mostrar_rescisao(rescisao: Rescisao):
+    """O resumo da saída e a tabela das verbas, como num holerite."""
+
+    tela.secao(rescisao.motivo.value)
+    aviso = (f"{rescisao.dias_de_aviso} dias, indenizado (o contrato vai "
+             f"até {rescisao.data_projetada:%d/%m/%Y})"
+             if rescisao.aviso_indenizado else "não indenizado")
+    tela.ficha([("Saída", f"{rescisao.data:%d/%m/%Y}"),
+                ("Aviso prévio", aviso)])
+    tela.texto()
+    mostrar_itens(list(rescisao.itens))
+    if not rescisao.saldo_na_rescisao:
+        tela.info(f"O saldo de {rescisao.data:%m/%Y} já foi pago na folha "
+                  f"do mês e não entra aqui.")
+    if rescisao.tabela_ano != rescisao.data.year:
+        tela.aviso(f"INSS e IRRF calculados com as tabelas de "
+                   f"{rescisao.tabela_ano}.")
+
+
 def desligar(empresa: Empresa, usuario: AnalistaRH):
-    """Escolhe um funcionário e o desliga, depois de confirmar."""
+    """Desliga alguém com o cálculo da rescisão.
+
+    Primeiro mostra a prévia, sem mudar nada; o desligamento só
+    acontece depois da confirmação.
+    """
 
     funcionario = escolher_funcionario(empresa)
     if funcionario is None:
@@ -145,10 +203,46 @@ def desligar(empresa: Empresa, usuario: AnalistaRH):
     if funcionario is usuario:
         tela.erro("Você não pode desligar a si mesmo(a).")
         return
-    data = entrada.ler_data("Data do desligamento")
-    if entrada.confirmar(f"Desligar {funcionario.nome}?"):
-        usuario.desligar(funcionario, data)
-        tela.sucesso(f"{funcionario.nome} foi desligado(a).")
+    data = entrada.ler_data("Último dia de trabalho")
+    motivo = entrada.escolher_item("Motivo da saída", list(MotivoRescisao),
+                                   lambda m: m.value)
+    if motivo is None:
+        return
+    indenizado = False
+    if motivo.tem_aviso_indenizado and funcionario.vinculo.CHAVE == "CLT":
+        indenizado = entrada.confirmar(
+            "\nO aviso prévio vai ser indenizado (a pessoa não trabalha "
+            "os dias do aviso)?")
+    tela.texto()
+    mostrar_rescisao(usuario.calcular_rescisao(funcionario, data, motivo,
+                                               indenizado))
+    if not entrada.confirmar(f"\nDesligar {funcionario.nome} com esta "
+                             f"rescisão?"):
+        return
+    rescisao = usuario.rescindir(funcionario, data, motivo, indenizado)
+    tela.sucesso(f"{funcionario.nome} foi desligado(a). {rescisao}.")
+    folha = empresa.folha_de(Competencia.de_data(data))
+    if folha is not None and folha.status is StatusFolha.RASCUNHO:
+        tela.aviso(f"A folha de {folha.competencia} é rascunho: refaça-a, "
+                   f"porque o saldo do mês agora está na rescisão.")
+    if entrada.confirmar("Gerar o termo de rescisão em PDF?"):
+        termo_de_rescisao(funcionario, empresa)
+
+
+def ver_rescisao(empresa: Empresa):
+    """Mostra a rescisão de quem saiu e oferece o termo em PDF."""
+
+    com_rescisao = [f for f in empresa.funcionarios()
+                    if f.rescisao is not None]
+    funcionario = entrada.escolher_item(
+        "Rescisões", com_rescisao,
+        lambda f: f"{f.nome}, matrícula {f.matricula}: {f.rescisao}")
+    if funcionario is None:
+        return
+    tela.texto()
+    mostrar_rescisao(funcionario.rescisao)
+    if entrada.confirmar("\nGerar o termo de rescisão em PDF?"):
+        termo_de_rescisao(funcionario, empresa)
 
 
 def alterar_vinculo(empresa: Empresa, usuario: AnalistaRH):
@@ -157,7 +251,7 @@ def alterar_vinculo(empresa: Empresa, usuario: AnalistaRH):
     funcionario = escolher_funcionario(empresa)
     if funcionario is None:
         return
-    print(f"\nVínculo atual: {funcionario.vinculo}")
+    tela.texto(f"\nVínculo atual: {funcionario.vinculo}")
     vinculo = escolher_vinculo()
     if vinculo is None:
         return
@@ -171,7 +265,7 @@ def definir_dependentes(empresa: Empresa, usuario: AnalistaRH):
     funcionario = escolher_funcionario(empresa)
     if funcionario is None:
         return
-    print(f"\nDependentes hoje: {funcionario.dependentes_ir}")
+    tela.texto(f"\nDependentes hoje: {funcionario.dependentes_ir}")
     quantidade = entrada.ler_inteiro("Quantos dependentes", 0, 20)
     usuario.definir_dependentes(funcionario, quantidade)
     tela.sucesso(f"{funcionario.nome}: {quantidade} dependente(s).")
@@ -182,7 +276,7 @@ def simular(empresa: Empresa):
 
     funcionario = escolher_funcionario(empresa)
     if funcionario is not None:
-        print()
+        tela.texto()
         simular_liquido(funcionario)
 
 
@@ -218,7 +312,7 @@ def ver_beneficios(empresa: Empresa):
 
     funcionario = escolher_funcionario(empresa)
     if funcionario is not None:
-        print()
+        tela.texto()
         mostrar_beneficios(funcionario)
 
 
@@ -229,8 +323,8 @@ def solicitar_reajuste(empresa: Empresa, usuario: AnalistaRH):
     funcionario = escolher_funcionario(empresa)
     if funcionario is None:
         return
-    print(f"\nHoje: {funcionario.cargo.nome}, "
-          f"{formatar_moeda(funcionario.salario)}")
+    tela.texto(f"\nHoje: {funcionario.cargo.nome}, "
+               f"{formatar_moeda(funcionario.salario)}")
     cargo = None
     if entrada.confirmar("Muda de cargo também?"):
         cargo = escolher_cargo(empresa)
@@ -250,7 +344,7 @@ def decidir_reajustes(empresa: Empresa, usuario: GerenteRH):
                                    empresa.reajustes_pendentes())
     if pedido is None:
         return
-    print(f"\nJustificativa: {pedido.justificativa}")
+    tela.texto(f"\nJustificativa: {pedido.justificativa}")
     if entrada.confirmar("Aprovar?"):
         usuario.aprovar_reajuste(pedido)
         tela.sucesso("Reajuste aprovado e aplicado.")
@@ -339,6 +433,27 @@ def lancar_batida(empresa: Empresa, usuario: AnalistaRH):
                  f"{funcionario.nome}.")
 
 
+def pagar_horas_extras(empresa: Empresa, usuario: AnalistaRH):
+    """Transforma horas do banco em pagamento na folha de um mês."""
+
+    funcionario = escolher_funcionario(empresa)
+    if funcionario is None:
+        return
+    saldo = funcionario.saldo_banco_de_horas()
+    tela.texto(f"\nBanco de horas de {funcionario.nome}: "
+               f"{formatar_horas(saldo, sinal=True)}")
+    tela.texto("Cada hora vale o salário / 220, mais 50%.")
+    hora = entrada.ler_hora("Quantas horas pagar")
+    horas = timedelta(hours=hora.hour, minutes=hora.minute)
+    competencia = entrada.ler_competencia("Na folha do mês")
+    pagamento = usuario.pagar_horas_extras(funcionario, horas, competencia,
+                                           entrada.hoje())
+    tela.sucesso(f"{pagamento.descricao()}: "
+                 f"{formatar_moeda(pagamento.valor(funcionario.salario))}"
+                 f" na folha de {competencia}. Gere (ou refaça) essa "
+                 f"folha para o valor entrar.")
+
+
 def registrar_afastamento(empresa: Empresa, usuario: AnalistaRH):
     """Registra um afastamento sem atestado, como uma licença."""
 
@@ -387,6 +502,23 @@ def promover(empresa: Empresa, usuario: GerenteRH):
     tela.sucesso(f"{gestor.nome} agora é gestor(a) do setor {setor.nome}.")
 
 
+def promover_a_analista(empresa: Empresa, usuario: GerenteRH):
+    """Dá o papel de analista de RH a um funcionário comum."""
+
+    comuns = [f for f in empresa.funcionarios_ativos()
+              if type(f) is Funcionario]
+    funcionario = entrada.escolher_item(
+        "Funcionários comuns", comuns,
+        lambda f: f"{f.nome} ({f.cargo.nome}, {f.setor.nome})")
+    if funcionario is None:
+        return
+    if entrada.confirmar(f"{funcionario.nome} vai poder admitir, desligar "
+                         f"e gerar a folha. Confirmar?"):
+        analista = usuario.promover_a_analista_rh(funcionario)
+        tela.sucesso(f"{analista.nome} agora é analista de RH. O menu "
+                     f"muda na próxima entrada.")
+
+
 def definir_gestor(empresa: Empresa, usuario: GerenteRH):
     """Põe um gestor que já existe à frente de um setor."""
 
@@ -423,15 +555,27 @@ def menu_funcionarios(empresa: Empresa, usuario: AnalistaRH,
     """O submenu do cadastro: admitir, desligar, transferir."""
 
     rodar_menu("Funcionários", [
+        Secao("Consultar"),
         Opcao("Listar ativos",
               lambda: listar_funcionarios(empresa.funcionarios_ativos())),
         Opcao("Listar todos, com os desligados",
               lambda: listar_funcionarios(empresa.funcionarios())),
         Opcao("Ver ficha e histórico", lambda: ver_ficha(empresa)),
+        Opcao("Ver a rescisão de quem saiu",
+              lambda: ver_rescisao(empresa)),
+        Opcao("Emitir declaração de vínculo (PDF)",
+              lambda: emitir_declaracao(empresa, usuario)),
+        Secao("Movimentar"),
         Opcao("Admitir", lambda: admitir(empresa, usuario)),
-        Opcao("Desligar", lambda: desligar(empresa, usuario)),
+        Opcao("Admitir várias pessoas de uma planilha",
+              lambda: importacao.importar_planilha(empresa, usuario)),
+        Opcao("Baixar o modelo da planilha",
+              lambda: importacao.baixar_modelo(empresa)),
+        Opcao("Desligar, com o cálculo da rescisão",
+              lambda: desligar(empresa, usuario)),
         Opcao("Transferir de setor",
               lambda: transferir(empresa, usuario)),
+        Secao("Acesso"),
         Opcao("Redefinir senha",
               lambda: redefinir_senha(empresa, usuario)),
     ], depois=salvar)
@@ -441,11 +585,15 @@ def menu_ponto(empresa: Empresa, usuario: AnalistaRH, salvar: Salvar):
     """O submenu de ponto, atestados e afastamentos."""
 
     rodar_menu("Ponto e afastamentos", [
+        Secao("Atestados e afastamentos"),
         Opcao("Validar atestados", lambda: validar_atestados(usuario)),
         Opcao("Registrar afastamento",
               lambda: registrar_afastamento(empresa, usuario)),
+        Secao("Ponto e banco de horas"),
         Opcao("Lançar batida esquecida",
               lambda: lancar_batida(empresa, usuario)),
+        Opcao("Pagar horas do banco como hora extra",
+              lambda: pagar_horas_extras(empresa, usuario)),
     ], depois=salvar)
 
 
@@ -453,17 +601,21 @@ def menu_remuneracao(empresa: Empresa, usuario: AnalistaRH,
                      salvar: Salvar):
     """O submenu do que muda o salário: reajuste, vínculo, benefícios."""
 
-    rodar_menu("Remuneração", [
+    rodar_menu("Salários e benefícios", [
+        Secao("Salário e contrato"),
         Opcao("Pedir reajuste ou mudança de cargo",
               lambda: solicitar_reajuste(empresa, usuario)),
-        Opcao("Alterar vínculo", lambda: alterar_vinculo(empresa, usuario)),
+        Opcao("Alterar vínculo (CLT, estágio, PJ)",
+              lambda: alterar_vinculo(empresa, usuario)),
         Opcao("Definir dependentes (IRRF)",
               lambda: definir_dependentes(empresa, usuario)),
+        Secao("Benefícios"),
         Opcao("Ver benefícios", lambda: ver_beneficios(empresa)),
         Opcao("Conceder benefício",
               lambda: conceder_beneficio(empresa, usuario)),
         Opcao("Retirar benefício",
               lambda: retirar_beneficio(empresa, usuario)),
+        Secao("Simulação"),
         Opcao("Simular salário líquido", lambda: simular(empresa)),
     ], depois=salvar)
 
@@ -473,25 +625,32 @@ def menu_desempenho(empresa: Empresa, usuario: AnalistaRH,
     """O submenu de desempenho. A gerente de RH também avalia quem
     não tem gestor (e os próprios gestores)."""
 
-    opcoes = [
+    itens = [
+        Secao("Consultar e registrar"),
         Opcao("Ver o desempenho de um funcionário",
               lambda: ver_desempenho(empresa)),
         Opcao("Registrar treinamento",
               lambda: registrar_treinamento(empresa, usuario)),
     ]
     if isinstance(usuario, GerenteRH):
-        opcoes += opcoes_de_lider(usuario, empresa,
-                                  "sem gestor ou gestor")
-    rodar_menu("Desempenho", opcoes, depois=salvar)
+        itens.append(Secao("Avaliações e metas"))
+        itens += opcoes_de_lider(usuario, empresa, "sem gestor ou gestor")
+    rodar_menu("Desempenho", itens, depois=salvar)
 
 
 def menu_folha(empresa: Empresa, usuario: AnalistaRH, salvar: Salvar):
     """O submenu da folha de pagamento."""
 
     rodar_menu("Folha de pagamento", [
+        Secao("Gerar"),
         Opcao("Gerar ou refazer a folha de um mês",
-              lambda: gerar_folha(usuario)),
+              lambda: gerar_folha(usuario, empresa)),
+        Opcao("Gerar ou refazer o 13º salário",
+              lambda: gerar_decimo_terceiro(usuario, empresa)),
+        Secao("Acompanhar"),
         Opcao("Ver uma folha e os holerites", lambda: ver_folha(empresa)),
+        Opcao("Imprimir os holerites de uma folha (PDF)",
+              lambda: holerites_em_pdf(empresa)),
         Opcao("Marcar uma folha como paga",
               lambda: marcar_como_paga(empresa, usuario)),
     ], depois=salvar)
@@ -502,24 +661,41 @@ def menu_organizacao(empresa: Empresa, usuario: AnalistaRH,
     """O submenu de setores e cargos."""
 
     rodar_menu("Setores e cargos", [
+        Secao("Consultar"),
         Opcao("Listar setores", lambda: listar_setores(empresa)),
         Opcao("Listar cargos", lambda: listar_cargos(empresa)),
+        Secao("Cadastrar"),
         Opcao("Cadastrar setor", lambda: cadastrar_setor(usuario)),
         Opcao("Cadastrar cargo", lambda: cadastrar_cargo(usuario)),
+        Secao("Auditoria"),
         Opcao("Ver registro de mudanças da empresa",
               lambda: ver_registro_da_empresa(empresa)),
     ], depois=salvar)
 
 
-def menu_gerencia(empresa: Empresa, usuario: GerenteRH, salvar: Salvar):
-    """O submenu de decisões, que só o GerenteRH vê."""
+def menu_gerencia(empresa: Empresa, usuario: GerenteRH, salvar: Salvar,
+                  arquivo: Path | None = None):
+    """O submenu de decisões, que só o GerenteRH vê.
 
+    Com o arquivo dos dados, aparecem também os backups.
+    """
+
+    dados = [] if arquivo is None else [
+        Secao("Dados"),
+        Opcao("Ver os backups", lambda: backups.mostrar_backups(arquivo)),
+        Opcao("Fazer um backup agora", lambda: backups.fazer_agora(arquivo)),
+        Opcao("Restaurar um backup", lambda: backups.restaurar(arquivo)),
+    ]
     rodar_menu("Gerência", [
+        Secao("Pessoas e cargos"),
         Opcao("Promover a gestor", lambda: promover(empresa, usuario)),
+        Opcao("Promover a analista de RH",
+              lambda: promover_a_analista(empresa, usuario)),
         Opcao("Definir gestor de um setor",
               lambda: definir_gestor(empresa, usuario)),
         Opcao("Definir faixa salarial de um cargo",
               lambda: definir_faixa(empresa, usuario)),
+        Secao("Aprovações"),
         Opcao("Decidir férias de quem não tem gestor",
               lambda: decidir_ferias(usuario)),
         Opcao("Aprovar a folha de um mês",
@@ -528,35 +704,19 @@ def menu_gerencia(empresa: Empresa, usuario: GerenteRH, salvar: Salvar):
               lambda: decidir_reajustes(empresa, usuario)),
         Opcao("Reajuste coletivo (dissídio)",
               lambda: reajuste_coletivo(empresa, usuario)),
+        *dados,
     ], depois=salvar)
 
 
 def menu_rh(empresa: Empresa, usuario: AnalistaRH, salvar: Salvar,
-            avisos: list | None = None):
-    """O menu principal do RH. O GerenteRH vê a opção Gerência.
+            avisos: list | None = None, arquivo: Path | None = None):
+    """O menu principal do RH, em grupos. O GerenteRH vê a Gerência.
 
     salvar é chamada depois de cada ação que deu certo.
     """
 
     avisos = avisos or []
-    opcoes = [
-        Opcao(texto_da_opcao(avisos), lambda: mostrar_avisos(avisos)),
-        Opcao("Funcionários",
-              lambda: menu_funcionarios(empresa, usuario, salvar),
-              submenu=True),
-        Opcao("Ponto e afastamentos",
-              lambda: menu_ponto(empresa, usuario, salvar), submenu=True),
-        Opcao("Remuneração",
-              lambda: menu_remuneracao(empresa, usuario, salvar),
-              submenu=True),
-        Opcao("Folha de pagamento",
-              lambda: menu_folha(empresa, usuario, salvar), submenu=True),
-        Opcao("Desempenho",
-              lambda: menu_desempenho(empresa, usuario, salvar),
-              submenu=True),
-        Opcao("Recrutamento",
-              lambda: menu_recrutamento(empresa, usuario, salvar),
-              submenu=True),
+    empresa_ = [
         Opcao("Setores e cargos",
               lambda: menu_organizacao(empresa, usuario, salvar),
               submenu=True),
@@ -564,14 +724,41 @@ def menu_rh(empresa: Empresa, usuario: AnalistaRH, salvar: Salvar,
               submenu=True),
     ]
     if isinstance(usuario, GerenteRH):
-        opcoes.append(Opcao("Gerência",
-                            lambda: menu_gerencia(empresa, usuario, salvar),
-                            submenu=True))
-    opcoes.append(Opcao(
-        "Meus dados",
-        lambda: rodar_menu("Meus dados",
-                           opcoes_do_funcionario(usuario, empresa=empresa,
-                                                 salvar=salvar),
-                           depois=salvar),
-        submenu=True))
-    rodar_menu(f"{usuario.nome} · {usuario.papel()}", opcoes, "Sair")
+        empresa_.append(Opcao("Gerência",
+                              lambda: menu_gerencia(empresa, usuario,
+                                                    salvar, arquivo),
+                              submenu=True))
+    itens = [
+        Opcao(texto_da_opcao(avisos),
+              lambda: mostrar_avisos(avisos, usuario)),
+        Secao("Pessoas"),
+        Opcao("Funcionários",
+              lambda: menu_funcionarios(empresa, usuario, salvar),
+              submenu=True),
+        Opcao("Ponto e afastamentos",
+              lambda: menu_ponto(empresa, usuario, salvar), submenu=True),
+        Opcao("Desempenho",
+              lambda: menu_desempenho(empresa, usuario, salvar),
+              submenu=True),
+        Opcao("Recrutamento",
+              lambda: menu_recrutamento(empresa, usuario, salvar),
+              submenu=True),
+        Secao("Remuneração"),
+        Opcao("Salários e benefícios",
+              lambda: menu_remuneracao(empresa, usuario, salvar),
+              submenu=True),
+        Opcao("Folha de pagamento",
+              lambda: menu_folha(empresa, usuario, salvar), submenu=True),
+        Secao("Empresa"),
+        *empresa_,
+        Secao("Você"),
+        Opcao("Minha área (ponto, férias, holerites...)",
+              lambda: rodar_menu("Minha área",
+                                 opcoes_do_funcionario(
+                                     usuario, empresa=empresa,
+                                     salvar=salvar),
+                                 depois=salvar),
+              submenu=True),
+    ]
+    rodar_menu(f"{usuario.nome}, {usuario.papel()}", itens, "Sair",
+               subtitulo=subtitulo_do_dia(empresa), rotulo="Início")

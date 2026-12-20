@@ -11,8 +11,8 @@ from interface import entrada, tela
 def enviar_atestado(funcionario: Funcionario):
     """Pergunta as datas e o nome do arquivo e envia o atestado."""
 
-    print("Informe só as datas e o arquivo. O diagnóstico não é pedido:")
-    print("é um dado de saúde, e o RH não precisa dele.\n")
+    tela.texto("Informe só as datas e o arquivo. O diagnóstico não é pedido:")
+    tela.texto("é um dado de saúde, e o RH não precisa dele.\n")
     inicio = entrada.ler_data("Primeiro dia do atestado")
     dias = entrada.ler_inteiro("Quantos dias", 1, 365)
     arquivo = entrada.ler_texto("Nome do arquivo (ex.: atestado.pdf)")
@@ -25,17 +25,17 @@ def mostrar_afastamentos(funcionario: Funcionario):
 
     tela.secao("Atestados")
     for atestado in funcionario.atestados():
-        motivo = (f" · motivo: {atestado.motivo_recusa}"
+        motivo = (f", motivo: {atestado.motivo_recusa}"
                   if atestado.motivo_recusa else "")
-        print(f"  {atestado} · {atestado.arquivo}{motivo}")
+        tela.texto(f"  {atestado}, arquivo {atestado.arquivo}{motivo}")
     if not funcionario.atestados():
-        print("  (nenhum)")
+        tela.texto("  (nenhum)")
     tela.secao("Afastamentos")
     for afastamento in funcionario.afastamentos():
-        origem = " · com atestado" if afastamento.atestado else ""
-        print(f"  {afastamento}{origem}")
+        origem = ", com atestado" if afastamento.atestado else ""
+        tela.texto(f"  {afastamento}{origem}")
     if not funcionario.afastamentos():
-        print("  (nenhum)")
+        tela.texto("  (nenhum)")
 
 
 def resumo_afastamentos(funcionario: Funcionario) -> str:
@@ -45,8 +45,8 @@ def resumo_afastamentos(funcionario: Funcionario) -> str:
                     if a.status is StatusSolicitacao.PENDENTE)
     situacao = ("afastado(a) hoje" if funcionario.afastado_em(entrada.hoje())
                 else "trabalhando")
-    return (f"Afastamentos: {situacao} · {len(funcionario.afastamentos())} "
-            f"registrado(s) · {pendentes} atestado(s) pendente(s)")
+    return (f"Afastamentos: {situacao}, {len(funcionario.afastamentos())} "
+            f"registrado(s), {pendentes} atestado(s) pendente(s)")
 
 
 def escolher_tipo() -> TipoAfastamento | None:
@@ -63,7 +63,7 @@ def validar_atestados(analista: AnalistaRH):
 
     escolha = entrada.escolher_item(
         "Atestados esperando validação", analista.atestados_pendentes(),
-        lambda par: f"{par[0].nome}: {par[1]} · {par[1].arquivo}")
+        lambda par: f"{par[0].nome}: {par[1]}, arquivo {par[1].arquivo}")
     if escolha is None:
         return
     funcionario, atestado = escolha

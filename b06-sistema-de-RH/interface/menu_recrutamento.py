@@ -10,7 +10,7 @@ from rh.recrutamento.candidatura import (PROXIMAS, Candidatura,
 from rh.recrutamento.vaga import StatusVaga, Vaga
 
 from interface import entrada, tela
-from interface.menu import Opcao, rodar_menu
+from interface.menu import Opcao, Secao, rodar_menu
 from interface.menu_folha import escolher_vinculo
 
 ABERTA = StatusVaga.ABERTA
@@ -31,18 +31,18 @@ def mostrar_vaga(vaga: Vaga):
     """A vaga, a descrição e cada candidatura com as etapas."""
 
     tela.secao(str(vaga))
-    print(vaga.descricao)
+    tela.texto(vaga.descricao)
     if vaga.motivo:
-        print(f"Motivo do cancelamento: {vaga.motivo}")
+        tela.texto(f"Motivo do cancelamento: {vaga.motivo}")
     for candidatura in vaga.candidaturas():
         tipo = "funcionário" if candidatura.interna else "de fora"
-        print(f"\n  {candidatura.candidato.nome} ({tipo})")
+        tela.texto(f"\n  {candidatura.candidato.nome} ({tipo})")
         for registro in candidatura.historico():
-            obs = f" · {registro.observacao}" if registro.observacao else ""
-            print(f"    {formatar_data(registro.data)}  "
-                  f"{registro.etapa.value}{obs}")
+            obs = f": {registro.observacao}" if registro.observacao else ""
+            tela.texto(f"    {formatar_data(registro.data)}  "
+                       f"{registro.etapa.value}{obs}")
     if not vaga.candidaturas():
-        print("\n(nenhuma candidatura ainda)")
+        tela.texto("\n(nenhuma candidatura ainda)")
 
 
 # ---------------- escolher ----------------
@@ -73,7 +73,7 @@ def abrir_vaga_pedida(empresa: Empresa, usuario: AnalistaRH):
 
     vaga = escolher_vaga(empresa.vagas(StatusVaga.SOLICITADA))
     if vaga is not None:
-        print(f"\n{vaga.descricao}")
+        tela.texto(f"\n{vaga.descricao}")
         if entrada.confirmar("Abrir esta vaga?"):
             usuario.abrir_vaga(vaga, entrada.hoje())
             tela.sucesso(f"{vaga}")
@@ -128,7 +128,7 @@ def inscrever_candidato(empresa: Empresa, usuario: AnalistaRH):
         return
     candidato = entrada.escolher_item(
         "Candidatos", empresa.candidatos(),
-        lambda c: f"{c.nome} · {c.email or c.telefone}")
+        lambda c: f"{c.nome} ({c.email or c.telefone})")
     if candidato is not None:
         usuario.inscrever(candidato, vaga, entrada.hoje())
         tela.sucesso(f"{candidato.nome} inscrito(a) na vaga {vaga.codigo}.")
@@ -179,12 +179,13 @@ def contratar(empresa: Empresa, usuario: AnalistaRH):
     if candidatura is None:
         return
     cargo = vaga.cargo
-    print(f"\nFaixa de {cargo.nome}: {formatar_moeda(cargo.salario_minimo)}"
-          f" a {formatar_moeda(cargo.salario_maximo)}")
+    tela.texto(f"\nFaixa de {cargo.nome}: "
+               f"{formatar_moeda(cargo.salario_minimo)} a "
+               f"{formatar_moeda(cargo.salario_maximo)}")
     salario = entrada.ler_decimal("Salário")
     if candidatura.interna:
-        print("\nFuncionário: a mudança de cargo ou de salário vai como "
-              "pedido de reajuste para a gerência aprovar.")
+        tela.texto("\nFuncionário: a mudança de cargo ou de salário vai como "
+                   "pedido de reajuste para a gerência aprovar.")
         funcionario = usuario.contratar(candidatura, salario,
                                         entrada.hoje())
     else:
@@ -201,6 +202,7 @@ def menu_recrutamento(empresa: Empresa, usuario: AnalistaRH, salvar):
     """O submenu de recrutamento do RH."""
 
     rodar_menu("Recrutamento", [
+        Secao("Vagas"),
         Opcao("Ver todas as vagas",
               lambda: mostrar_vagas(empresa.vagas())),
         Opcao("Ver as candidaturas de uma vaga", lambda: ver_vaga(empresa)),
@@ -209,6 +211,7 @@ def menu_recrutamento(empresa: Empresa, usuario: AnalistaRH, salvar):
         Opcao("Criar e abrir uma vaga",
               lambda: criar_vaga(empresa, usuario)),
         Opcao("Cancelar uma vaga", lambda: cancelar_vaga(empresa, usuario)),
+        Secao("Candidatos e seleção"),
         Opcao("Cadastrar candidato de fora",
               lambda: cadastrar_candidato(usuario)),
         Opcao("Inscrever candidato numa vaga",
@@ -260,7 +263,7 @@ def vagas_abertas(empresa: Empresa):
     vagas = empresa.vagas(ABERTA)
     mostrar_vagas(vagas)
     for vaga in vagas:
-        print(f"\n{vaga.codigo}. {vaga.descricao}")
+        tela.texto(f"\n{vaga.codigo}. {vaga.descricao}")
 
 
 def candidatar(empresa: Empresa, funcionario: Funcionario):
@@ -280,9 +283,9 @@ def minhas_candidaturas(empresa: Empresa, funcionario: Funcionario
     candidaturas = [c for v in empresa.vagas()
                     if (c := v.candidatura_de(funcionario.cpf)) is not None
                     and c.candidato is funcionario]
-    tela.tabela([("Vaga", 32), ("Etapa", 14), ("Desde", 10)],
-                [[str(c.vaga.codigo) + " · " + c.vaga.cargo.nome
-                  + " · " + c.vaga.setor.nome, c.etapa.value,
+    tela.tabela([("Vaga", 44), ("Etapa", 14), ("Desde", 10)],
+                [[f"Vaga {c.vaga.codigo}: {c.vaga.cargo.nome}, setor "
+                  f"{c.vaga.setor.nome}", c.etapa.value,
                   formatar_data(c.ultima_mudanca)] for c in candidaturas])
     return candidaturas
 
@@ -310,4 +313,3 @@ def opcoes_de_vagas(empresa: Empresa,
                   lambda: minhas_candidaturas(empresa, funcionario)),
             Opcao("Desistir de uma candidatura",
                   lambda: desistir(empresa, funcionario))]
-

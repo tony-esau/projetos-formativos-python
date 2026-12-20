@@ -17,8 +17,8 @@ def bater_ponto(funcionario: Funcionario):
 
     registro = funcionario.bater_ponto()
     tela.sucesso(f"{registro} registrada.")
-    print("\nBatidas de hoje: " + ", ".join(
-        str(r) for r in funcionario.registros_ponto(entrada.hoje())))
+    tela.texto("\nBatidas de hoje: " + ", ".join(
+             str(r) for r in funcionario.registros_ponto(entrada.hoje())))
 
 
 def linhas_do_ponto(funcionario: Funcionario, fim: date,
@@ -50,15 +50,15 @@ def mostrar_ponto(funcionario: Funcionario):
     tela.tabela([("Dia", 10), ("Batidas", 24), ("Horas", 13)],
                 linhas_do_ponto(funcionario, ontem))
     hoje = funcionario.registros_ponto(entrada.hoje())
-    print("\nHoje: " + (", ".join(str(r) for r in hoje) or "sem batidas"))
-    print(resumo_ponto(funcionario))
+    tela.texto("\nHoje: " + (", ".join(str(r) for r in hoje) or "sem batidas"))
+    tela.texto(resumo_ponto(funcionario))
 
 
 def resumo_ponto(funcionario: Funcionario) -> str:
     """Uma linha com o saldo do banco de horas e as faltas."""
 
     saldo = formatar_horas(funcionario.saldo_banco_de_horas(), sinal=True)
-    return (f"Ponto: banco de horas {saldo} · "
+    return (f"Ponto: banco de horas {saldo}, "
             f"{len(funcionario.faltas())} falta(s) sem justificativa")
 
 

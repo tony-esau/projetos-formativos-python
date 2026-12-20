@@ -28,7 +28,7 @@ def test_comeca_inscrita(candidatura, joao):
     assert not candidatura.interna
     assert candidatura.em_andamento()
     assert candidatura.data_inscricao == DIA
-    assert str(candidatura) == "João Alves · Inscrita"
+    assert str(candidatura) == "João Alves (inscrita)"
 
 
 def test_caminho_completo(candidatura):

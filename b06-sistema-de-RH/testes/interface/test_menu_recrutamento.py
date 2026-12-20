@@ -1,6 +1,7 @@
 import pytest
 
 from interface import menu_funcionario, menu_recrutamento, menu_rh
+from interface.menu import opcoes_de
 from interface.exemplo import empresa_de_exemplo
 from rh.recrutamento.candidatura import EtapaSeletiva as E
 from rh.recrutamento.vaga import StatusVaga
@@ -8,7 +9,7 @@ from rh.recrutamento.vaga import StatusVaga
 
 @pytest.fixture
 def empresa():
-    return empresa_de_exemplo()
+    return empresa_de_exemplo(completa=False)
 
 
 @pytest.fixture
@@ -21,7 +22,7 @@ def test_ver_vaga_com_o_historico(digitar, empresa, capsys):
     menu_recrutamento.ver_vaga(empresa)
     saida = capsys.readouterr().out
     assert "João Pedro Alves (de fora)" in saida
-    assert "Reprovada · Ainda sem experiência com Python" in saida
+    assert "Reprovada: Ainda sem experiência com Python" in saida
 
 
 def test_abrir_vaga_pedida(digitar, empresa, davi):
@@ -91,7 +92,7 @@ def test_funcionario_ve_candidata_e_desiste(digitar, empresa, capsys):
     digitar("2")                          # a vaga 2, interna
     menu_recrutamento.candidatar(empresa, bruno)
     menu_recrutamento.minhas_candidaturas(empresa, bruno)
-    assert "2 · Coordenador · Vendas" in capsys.readouterr().out
+    assert "Vaga 2: Coordenador, setor Vendas" in capsys.readouterr().out
     digitar("1", "s")
     menu_recrutamento.desistir(empresa, bruno)
     assert empresa.buscar_vaga(2).candidatura_de(bruno.cpf).etapa is \
@@ -102,8 +103,9 @@ def test_menus_tem_o_recrutamento(digitar, empresa, davi, capsys):
     digitar("0")
     menu_rh.menu_rh(empresa, davi, lambda: None)
     assert "Recrutamento" in capsys.readouterr().out
-    textos = [o.texto for o in menu_funcionario.opcoes_do_funcionario(
-        empresa.buscar_por_matricula(3), empresa=empresa)]
+    textos = [o.texto for o in opcoes_de(
+        menu_funcionario.opcoes_do_funcionario(
+            empresa.buscar_por_matricula(3), empresa=empresa))]
     assert "Desempenho e vagas" in textos
 
 
@@ -120,4 +122,3 @@ def test_contratar_sem_aprovados(digitar, empresa, davi, capsys):
     digitar("1")
     menu_recrutamento.contratar(empresa, davi)
     assert "Não há nada" in capsys.readouterr().out
-

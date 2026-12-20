@@ -21,7 +21,7 @@ def test_erro_rh_vira_mensagem(digitar, capsys):
 
     digitar("1", "", "0")
     rodar_menu("Teste", [Opcao("Falhar", falhar)])
-    assert "[erro] regra quebrada" in capsys.readouterr().out
+    assert "regra quebrada" in capsys.readouterr().out
 
 
 def test_submenu_nao_pausa(digitar):
@@ -35,7 +35,7 @@ def test_submenu_nao_pausa(digitar):
 def test_texto_de_sair(digitar, capsys):
     digitar("0")
     rodar_menu("Teste", [], sair="Sair")
-    assert "0. Sair" in capsys.readouterr().out
+    assert "0  Sair" in capsys.readouterr().out
 
 
 def test_depois_so_roda_quando_a_acao_da_certo(digitar):

@@ -109,7 +109,7 @@ class Meta:
         self._concluida_por = concluida_por
 
     def __str__(self) -> str:
-        """'Publicar o relatório (até 31/03/2027) · Em andamento'."""
+        """'Publicar o relatório (até 31/03/2027, em andamento)'."""
 
-        return (f"{self._descricao} (até {formatar_data(self._prazo)}) · "
-                f"{self._status.value}")
+        return (f"{self._descricao} (até {formatar_data(self._prazo)}, "
+                f"{self._status.value.lower()})")

@@ -5,11 +5,13 @@ description = "Sistema de RH no terminal, feito para praticar orientação a obj
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Tony Esaú de Oliveira" }]
+# Só para os PDFs e as planilhas; o resto do sistema roda sem elas.
+dependencies = ["openpyxl>=3.1", "reportlab>=4.0"]
 
 [project.optional-dependencies]
 testes = ["pytest"]
 
 [tool.pytest.ini_options]
-# Deixa os testes em tests/ importarem o pacote rh, que fica na raiz.
+# Deixa os testes em testes/ importarem o pacote rh, que fica na raiz.
 pythonpath = ["."]
 testpaths = ["testes"]
