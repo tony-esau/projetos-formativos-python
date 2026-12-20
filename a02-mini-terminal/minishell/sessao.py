@@ -13,6 +13,7 @@ from pathlib import Path
 from minishell.registro import ErroComando
 
 NOME_FAVORITOS = "favoritos.json"
+NOME_APELIDOS = "apelidos.json"
 
 
 @dataclass
@@ -77,20 +78,36 @@ class Sessao:
             return False
         return resposta.strip().lower() in {"s", "sim"}
 
-    def ler_favoritos(self) -> dict[str, str]:
-        """Lê os favoritos salvos, no formato {nome: caminho}."""
-        arquivo = self.pasta_dados / NOME_FAVORITOS
+    def ler_json(self, nome_arquivo: str) -> dict:
+        """Lê um arquivo JSON da pasta de dados ({} se não existir)."""
+        arquivo = self.pasta_dados / nome_arquivo
         if not arquivo.is_file():
             return {}
         with open(arquivo, encoding="utf-8") as entrada:
             return json.load(entrada)
 
-    def gravar_favoritos(self, favoritos: dict[str, str]) -> None:
-        """Grava os favoritos em JSON, na pasta de dados."""
+    def gravar_json(self, nome_arquivo: str, dados: dict) -> None:
+        """Grava um dicionário em JSON na pasta de dados."""
         self.pasta_dados.mkdir(parents=True, exist_ok=True)
-        arquivo = self.pasta_dados / NOME_FAVORITOS
+        arquivo = self.pasta_dados / nome_arquivo
         with open(arquivo, "w", encoding="utf-8") as saida:
-            json.dump(favoritos, saida, ensure_ascii=False, indent=2)
+            json.dump(dados, saida, ensure_ascii=False, indent=2)
+
+    def ler_favoritos(self) -> dict[str, str]:
+        """Lê os favoritos salvos, no formato {nome: caminho}."""
+        return self.ler_json(NOME_FAVORITOS)
+
+    def gravar_favoritos(self, favoritos: dict[str, str]) -> None:
+        """Grava os favoritos."""
+        self.gravar_json(NOME_FAVORITOS, favoritos)
+
+    def ler_apelidos(self) -> dict[str, str]:
+        """Lê os apelidos salvos, no formato {nome: comando}."""
+        return self.ler_json(NOME_APELIDOS)
+
+    def gravar_apelidos(self, apelidos: dict[str, str]) -> None:
+        """Grava os apelidos."""
+        self.gravar_json(NOME_APELIDOS, apelidos)
 
     def favorito(self, nome: str) -> Path:
         """Devolve a pasta de um favorito, ou gera erro se não existir."""

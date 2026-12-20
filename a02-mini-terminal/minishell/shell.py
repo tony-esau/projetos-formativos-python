@@ -1,13 +1,20 @@
 """Laço principal do terminal: prompt, leitura da linha e histórico."""
 
 import getpass
-import re
-import shlex
 import sys
+from contextlib import nullcontext, redirect_stdout
+from enum import Enum
 from pathlib import Path
 
 import minishell.comandos  # noqa: F401  (registra os comandos)
 from minishell.comandos.sistema import executar_externo
+from minishell.linha import (
+    dividir,
+    expandir_apelido,
+    expandir_historico,
+    separar_encadeamento,
+    separar_redirecionamento,
+)
 from minishell.registro import ErroComando, SairDoShell, buscar_comando
 from minishell.sessao import Sessao
 
@@ -16,41 +23,16 @@ NOME_HISTORICO = "historico.txt"
 # Quantas linhas do histórico são carregadas ao abrir o terminal.
 LIMITE_HISTORICO = 1000
 
-
-def dividir(linha: str) -> list[str]:
-    """Quebra a linha em partes, respeitando aspas.
-
-    'ler "meu arquivo.txt"' vira ['ler', 'meu arquivo.txt']. As barras
-    invertidas são mantidas, para que caminhos do Windows como
-    C:\\Users funcionem, e o # não é tratado como comentário.
-    """
-    analisador = shlex.shlex(linha, posix=True)
-    analisador.whitespace_split = True
-    analisador.escape = ""
-    analisador.commenters = ""
-    try:
-        return list(analisador)
-    except ValueError as erro:
-        raise ErroComando("Há aspas abertas sem fechar.") from erro
+# Reexportadas para quem importava daqui.
+__all__ = ["Shell", "dividir", "expandir_historico", "main"]
 
 
-def expandir_historico(linha: str, historico: list[str]) -> str:
-    """Troca "!!" pelo último comando e "!N" pelo comando de número N.
+class Resultado(Enum):
+    """Como terminou a execução de um comando."""
 
-    O que vier depois é mantido: "!! -d" repete o último comando
-    acrescentando "-d".
-    """
-    if linha.startswith("!!"):
-        if not historico:
-            raise ErroComando("O histórico está vazio.")
-        return historico[-1] + linha[2:]
-    numero = re.match(r"!(\d+)", linha)
-    if numero:
-        indice = int(numero.group(1))
-        if not 1 <= indice <= len(historico):
-            raise ErroComando(f"Não há comando {indice} no histórico.")
-        return historico[indice - 1] + linha[numero.end():]
-    return linha
+    SUCESSO = "sucesso"
+    FALHA = "falha"
+    SAIR = "sair"
 
 
 class Shell:
@@ -93,20 +75,63 @@ class Shell:
             return True
         try:
             expandida = expandir_historico(linha, self.sessao.historico)
-            if expandida != linha:
-                print(expandida)
-            self.registrar_no_historico(expandida)
-            partes = dividir(expandida)
-            if not partes:
-                return True
-            nome, args = partes[0], partes[1:]
-            comando_ = buscar_comando(nome)
-            if comando_ is None:
-                executar_externo(self.sessao, expandida, nome)
+        except ErroComando as erro:
+            mostrar_erro(str(erro))
+            return True
+        if expandida != linha:
+            print(expandida)
+        self.registrar_no_historico(expandida)
+        try:
+            resultado = self.executar_cadeia(expandida)
+        except KeyboardInterrupt:
+            print()
+            mostrar_erro("Comando cancelado.")
+            return True
+        return resultado is not Resultado.SAIR
+
+    def executar_cadeia(
+        self, linha: str, usar_apelidos: bool = True
+    ) -> Resultado:
+        """Executa os comandos ligados por "&&", parando no primeiro erro.
+
+        Cada parte pode ser um apelido. Um apelido é expandido uma vez só,
+        para que um apelido que cita outro não entre em laço infinito.
+        """
+        try:
+            segmentos = separar_encadeamento(linha)
+        except ErroComando as erro:
+            mostrar_erro(str(erro))
+            return Resultado.FALHA
+        resultado = Resultado.SUCESSO
+        for segmento in segmentos:
+            apelidos = self.sessao.ler_apelidos() if usar_apelidos else {}
+            expandido = expandir_apelido(segmento, apelidos)
+            if expandido != segmento:
+                resultado = self.executar_cadeia(expandido, False)
             else:
-                comando_.funcao(self.sessao, args)
+                resultado = self.executar_segmento(segmento)
+            if resultado is not Resultado.SUCESSO:
+                break
+        return resultado
+
+    def executar_segmento(self, segmento: str) -> Resultado:
+        """Executa um único comando, com ou sem redirecionamento (>).
+
+        Todos os erros viram mensagem; o resultado diz se deu certo.
+        """
+        try:
+            comando, arquivo, modo = separar_redirecionamento(segmento)
+            partes = dividir(comando)
+            if not partes:
+                return Resultado.SUCESSO
+            if arquivo is None:
+                saida = nullcontext(None)
+            else:
+                saida = self.abrir_saida(arquivo, modo)
+            with saida as destino:
+                return self.rodar_comando(comando, partes, destino)
         except SairDoShell:
-            return False
+            return Resultado.SAIR
         except ErroComando as erro:
             mostrar_erro(str(erro))
         except FileNotFoundError as erro:
@@ -115,12 +140,38 @@ class Shell:
             mostrar_erro(f"Sem permissão para acessar: {erro.filename}")
         except OSError as erro:
             mostrar_erro(erro.strerror or str(erro))
-        except KeyboardInterrupt:
-            print()
-            mostrar_erro("Comando cancelado.")
         except Exception as erro:  # noqa: BLE001
             mostrar_erro(f"Erro inesperado: {erro}")
-        return True
+        return Resultado.FALHA
+
+    def abrir_saida(self, texto: str, modo: str):
+        """Abre o arquivo que vai receber a saída do comando."""
+        caminho = self.sessao.caminho(texto)
+        if not caminho.parent.is_dir():
+            raise ErroComando(f"A pasta não existe: {caminho.parent}")
+        if caminho.is_dir():
+            raise ErroComando(f"É uma pasta, não um arquivo: {caminho}")
+        return open(caminho, modo, encoding="utf-8")
+
+    def rodar_comando(
+        self, comando: str, partes: list[str], destino
+    ) -> Resultado:
+        """Roda um comando interno ou do sistema, escrevendo em destino.
+
+        Se destino for None, a saída vai para a tela.
+        """
+        nome, args = partes[0], partes[1:]
+        comando_ = buscar_comando(nome)
+        if comando_ is None:
+            codigo = executar_externo(self.sessao, comando, nome, destino)
+            return Resultado.SUCESSO if codigo == 0 else Resultado.FALHA
+        redirecionar = (
+            redirect_stdout(destino) if destino is not None
+            else nullcontext()
+        )
+        with redirecionar:
+            comando_.funcao(self.sessao, args)
+        return Resultado.SUCESSO
 
     def rodar(self) -> None:
         """Laço principal: mostra o prompt até o usuário sair.

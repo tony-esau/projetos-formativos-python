@@ -172,7 +172,9 @@ def arvore(sessao: Sessao, args: list[str]) -> None:
     contagem = {"pastas": 0, "arquivos": 0}
     print(f"{sessao.formatar(pasta)}/")
     desenhar_arvore(pasta, "", profundidade, contagem)
-    print(f"\n{contagem['pastas']} pastas, {contagem['arquivos']} arquivos")
+    pastas, arquivos = contagem["pastas"], contagem["arquivos"]
+    print(f"\n{pastas} {'pasta' if pastas == 1 else 'pastas'}, "
+          f"{arquivos} {'arquivo' if arquivos == 1 else 'arquivos'}")
 
 
 def montar_padrao(texto: str) -> str:
@@ -218,4 +220,5 @@ def buscar(sessao: Sessao, args: list[str]) -> None:
     if encontrados == 0:
         print("Nada encontrado.")
     else:
-        print(f"{encontrados} encontrados.")
+        print(f"{encontrados} "
+              f"{'encontrado' if encontrados == 1 else 'encontrados'}.")

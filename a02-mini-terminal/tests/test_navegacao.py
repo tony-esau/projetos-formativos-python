@@ -159,7 +159,8 @@ def test_buscar(shell: Shell, capsys, busca: str, esperados: list) -> None:
     saida = capsys.readouterr().out
     for esperado in esperados:
         assert f"  {esperado}\n" in saida
-    assert f"{len(esperados)} encontrados." in saida
+    palavra = "encontrado" if len(esperados) == 1 else "encontrados"
+    assert f"{len(esperados)} {palavra}." in saida
 
 
 def test_buscar_sem_resultado(shell: Shell, capsys) -> None:

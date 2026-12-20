@@ -121,13 +121,13 @@ def listar(sessao: Sessao, args: list[str]) -> None:
     for item in itens:
         info = item.stat()
         if item.is_dir():
-            tipo, tamanho = "pasta", "-"
+            tipo, tamanho = "pasta  ", "-"
         else:
-            tipo, tamanho = "arq. ", formatar_tamanho(info.st_size)
+            tipo, tamanho = "arquivo", formatar_tamanho(info.st_size)
         nome = item.name + ("/" if item.is_dir() else "")
         data = formatar_data(info.st_mtime)
         print(f"  {tipo}  {tamanho:>10}  {data}  {nome}")
-    print(f"\n{len(itens)} itens")
+    print(f"\n{len(itens)} {'item' if len(itens) == 1 else 'itens'}")
 
 
 # ----------------------------------------------------------------- ler
@@ -480,7 +480,10 @@ def procurar(sessao: Sessao, args: list[str]) -> None:
     if encontrados == 0:
         print("Nada encontrado.")
     else:
-        print(f"{encontrados} linhas encontradas.")
+        if encontrados == 1:
+            print("1 linha encontrada.")
+        else:
+            print(f"{encontrados} linhas encontradas.")
 
 
 def listar_arquivos_de_texto(pasta: Path, pular: Path) -> list[Path]:

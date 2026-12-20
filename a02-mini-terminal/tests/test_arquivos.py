@@ -303,7 +303,7 @@ def test_procurar(shell: Shell, capsys) -> None:
     shell.executar_linha('procurar "LINHA 2"')
     saida = capsys.readouterr().out
     assert "projetos/meu arquivo.txt:2: linha 2" in saida
-    assert "1 linhas encontradas." in saida
+    assert "1 linha encontrada." in saida
 
 
 def test_procurar_pula_binarios_e_pastas_ignoradas(
