@@ -7,11 +7,36 @@ do Python.
 
 > Projeto em andamento.
 
-## Como vai funcionar
+## Como executar
+
+Dentro da pasta `a01-backup-incremental`:
 
     python -m backup executar ORIGEM DESTINO
     python -m backup listar DESTINO
     python -m backup restaurar DESTINO VERSAO PASTA_SAIDA
+
+No lugar de `VERSAO`, use o nome da pasta da versão
+(`AAAA-MM-DD_HHMMSS`) ou `ultima` para a mais recente. A ajuda de cada
+subcomando aparece com `python -m backup COMANDO --help`.
+
+## Exemplo
+
+    > python -m backup executar Documentos D:\backup
+    Backup concluído: versão 2026-12-20_093115
+      Copiados:    2 arquivos (8 B)
+      Inalterados: 0
+      Removidos:   0
+
+    > python -m backup executar Documentos D:\backup
+    Nada mudou desde o último backup. Nenhuma versão criada.
+
+    > python -m backup listar D:\backup
+    Versões em D:\backup:
+      2026-12-20_093115  20/12/2026 09:31:15  2 arquivos, 2 copiados (8 B), 0 removidos
+      2026-12-20_093116  20/12/2026 09:31:16  2 arquivos, 1 copiado (5 B), 0 removidos
+
+    > python -m backup restaurar D:\backup ultima Restaurado
+    Versão 2026-12-20_093116 restaurada em Restaurado: 2 arquivos.
 
 ## Como funciona
 
