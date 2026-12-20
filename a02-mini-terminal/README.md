@@ -23,6 +23,19 @@ Dentro da pasta `a02-mini-terminal`:
 | `desmarcar NOME` | remove um favorito |
 | `arvore [PASTA] [-n N]` | mostra a árvore de pastas, até N níveis |
 | `buscar NOME [PASTA]` | procura arquivos e pastas pelo nome |
+| `listar [-d] [PASTA]` | lista a pasta; `-d` mostra tamanho e data |
+| `ler ARQUIVO` | mostra o conteúdo de arquivos de texto |
+| `criar ARQUIVO` | cria arquivos vazios |
+| `criarpasta PASTA` | cria pastas, com as intermediárias |
+| `copiar ORIGEM DESTINO` | copia arquivos e pastas |
+| `mover ORIGEM DESTINO` | move ou renomeia |
+| `apagar [-r] ITEM` | move para a lixeira, pedindo confirmação |
+| `lixeira` | mostra o que está na lixeira |
+| `recuperar NUMERO` | traz um item da lixeira de volta |
+| `esvaziar` | apaga de vez o que está na lixeira |
+| `info ITEM` | caminho, tipo, tamanho e datas |
+| `hash ARQUIVO [md5\|sha1]` | calcula o hash (SHA-256 por padrão) |
+| `procurar TEXTO [PASTA]` | procura um texto dentro dos arquivos |
 | `historico [N]` | mostra os comandos digitados |
 | `!!` e `!N` | repetem o último comando ou o de número N |
 | `ajuda [COMANDO]` | lista os comandos ou explica um deles |
@@ -50,8 +63,14 @@ recebem essa pasta pelo `cwd` do `subprocess`.
 permissão, aspas sem fechar e até erros inesperados viram uma mensagem,
 e o terminal continua. Ctrl+C cancela a linha ou o comando atual.
 
-**Dados.** O histórico e os favoritos ficam na pasta `.mini`, dentro da
-pasta do usuário.
+**Lixeira.** O `apagar` não apaga de verdade: ele move o item para a
+lixeira do terminal e guarda num índice de onde ele saiu. O
+`recuperar` devolve o item ao lugar original, sem sobrescrever nada que
+esteja lá, e só o `esvaziar` apaga de vez. Tudo isso pede confirmação,
+e só "s" ou "sim" contam como sim.
+
+**Dados.** O histórico, os favoritos e a lixeira ficam na pasta
+`.mini`, dentro da pasta do usuário.
 
 ## Testes
 

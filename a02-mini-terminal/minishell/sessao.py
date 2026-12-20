@@ -64,6 +64,19 @@ class Sessao:
             return "~"
         return f"~/{relativo.as_posix()}"
 
+    def confirmar(self, pergunta: str) -> bool:
+        """Pergunta sim ou não. Só "s" ou "sim" contam como sim.
+
+        Enter, qualquer outra resposta, Ctrl+C ou fim da entrada contam
+        como não, para que nada seja apagado por engano.
+        """
+        try:
+            resposta = self.perguntar(f"{pergunta} [s/N] ")
+        except (KeyboardInterrupt, EOFError):
+            print()
+            return False
+        return resposta.strip().lower() in {"s", "sim"}
+
     def ler_favoritos(self) -> dict[str, str]:
         """Lê os favoritos salvos, no formato {nome: caminho}."""
         arquivo = self.pasta_dados / NOME_FAVORITOS
