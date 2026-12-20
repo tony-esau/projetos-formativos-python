@@ -143,9 +143,21 @@ def comando_executar(origem: Path, destino: Path, compactar: bool) -> None:
           f" ({tamanho})")
     print(f"  Inalterados: {resultado.inalterados}")
     print(f"  Removidos:   {len(resultado.removidos)}")
+    print(f"  Renomeados:  {len(resultado.renomeados)}")
     if compactar:
         caminho_zip = compactar_versao(destino, resultado.versao)
         print(f"  Compactado:  {caminho_zip}")
+
+
+def texto_renomeados(manifesto: dict) -> str:
+    """Texto com os renomeados da versão, vazio se não houver.
+
+    Manifestos antigos, sem o campo "renomeados", também funcionam.
+    """
+    quantidade = len(manifesto.get("renomeados", []))
+    if quantidade == 0:
+        return ""
+    return f", {plural(quantidade, 'renomeado', 'renomeados')}"
 
 
 def comando_listar(destino: Path) -> None:
@@ -171,6 +183,7 @@ def comando_listar(destino: Path) -> None:
             f"{plural(len(guardados), 'copiado', 'copiados')} "
             f"({tamanho}), "
             f"{plural(len(manifesto['removidos']), 'removido', 'removidos')}"
+            f"{texto_renomeados(manifesto)}"
         )
 
 

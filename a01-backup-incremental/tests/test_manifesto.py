@@ -154,3 +154,69 @@ def test_destino_inexistente_ou_vazio(tmp_path: Path) -> None:
     """Sem versões, a lista é vazia e não há último manifesto."""
     assert listar_versoes(tmp_path / "nao_existe") == []
     assert ultimo_manifesto(tmp_path) is None
+
+
+def test_comparar_detecta_renomeado(origem: Path) -> None:
+    """Mesmo hash em outro caminho vira renomeação, não novo e removido."""
+    anterior = montar_retrato(origem)
+    (origem / "notas.txt").rename(origem / "documentos" / "notas.txt")
+
+    diferencas = comparar(anterior, montar_retrato(origem))
+
+    assert diferencas.renomeados == [
+        ("notas.txt", "documentos/notas.txt")
+    ]
+    assert diferencas.novos == []
+    assert diferencas.removidos == []
+    assert diferencas.para_copiar() == []
+    assert diferencas.houve_mudanca()
+
+
+def test_renomeado_e_alterado_vira_novo_e_removido(origem: Path) -> None:
+    """Se o conteúdo também mudou, não há como saber que é o mesmo."""
+    anterior = montar_retrato(origem)
+    (origem / "notas.txt").unlink()
+    (origem / "outras.txt").write_text("outro texto", encoding="utf-8")
+
+    diferencas = comparar(anterior, montar_retrato(origem))
+
+    assert diferencas.renomeados == []
+    assert diferencas.novos == ["outras.txt"]
+    assert diferencas.removidos == ["notas.txt"]
+
+
+def test_cada_removido_forma_um_par_so(tmp_path: Path) -> None:
+    """Duas cópias novas de um removido: só uma conta como renomeação."""
+    anterior = {"a.txt": {"hash": "h1"}}
+    atual = {"b.txt": {"hash": "h1"}, "c.txt": {"hash": "h1"}}
+
+    diferencas = comparar(anterior, atual)
+
+    assert diferencas.renomeados == [("a.txt", "b.txt")]
+    assert diferencas.novos == ["c.txt"]
+
+
+def test_manifesto_de_renomeado_aponta_para_o_nome_antigo(
+    origem: Path,
+) -> None:
+    """O renomeado continua guardado com o caminho e a versão antigos."""
+    retrato1 = montar_retrato(origem)
+    manifesto1 = montar_manifesto(
+        "v1", retrato1, None, comparar({}, retrato1), MOMENTO
+    )
+    (origem / "notas.txt").rename(origem / "nota-final.txt")
+    retrato2 = montar_retrato(origem)
+    diferencas = comparar(retrato1, retrato2)
+
+    manifesto2 = montar_manifesto(
+        "v2", retrato2, manifesto1, diferencas, MOMENTO
+    )
+
+    entrada = manifesto2["arquivos"]["nota-final.txt"]
+    assert entrada["versao"] == "v1"
+    assert entrada["guardado_como"] == "notas.txt"
+    assert manifesto2["renomeados"] == [
+        {"de": "notas.txt", "para": "nota-final.txt"}
+    ]
+    inalterado = manifesto2["arquivos"]["documentos/dados.bin"]
+    assert "guardado_como" not in inalterado

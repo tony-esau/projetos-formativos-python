@@ -95,6 +95,13 @@ leitura, ou bloqueado por outro programa, não interrompe o backup: ele
 versão anterior, continua apontando para ela, em vez de ser tratado
 como removido.
 
+**Arquivos renomeados ou movidos.** Se um arquivo some de um caminho e
+aparece em outro com o mesmo hash, ele é registrado como renomeado, e
+não como removido mais um novo. O conteúdo não é copiado de novo: no
+manifesto, o campo `guardado_como` diz com qual caminho ele continua
+guardado na versão antiga. Renomear uma pasta inteira de fotos, por
+exemplo, gera uma versão sem nenhuma cópia.
+
 **Restauração.** O manifesto da versão escolhida diz onde está cada
 arquivo. Cada um é copiado da versão em que foi guardado e, depois de
 copiado, tem o hash conferido. Se o hash não bater, o programa avisa
@@ -108,7 +115,8 @@ que o arquivo está corrompido no backup.
 Os testes cobrem o cálculo do hash, a comparação de manifestos, o
 backup inicial, a execução sem mudanças, alteração, remoção,
 restauração de cada versão com conferência dos hashes, o
-`.backupignore`, a compactação, o log e a linha de comando.
+`.backupignore`, a detecção de renomeações, a compactação, o log e a
+linha de comando.
 
 ## O que aprendi
 
@@ -116,5 +124,6 @@ restauração de cada versão com conferência dos hashes, o
 
 ## Próximos passos
 
-- Detectar arquivos renomeados (mesmo hash, caminho diferente) e
-  registrar como renomeação, em vez de copiar de novo.
+- Aproveitar também arquivos duplicados: um arquivo novo com o mesmo
+  hash de outro que já está no backup poderia apontar para a cópia
+  existente, em vez de ser copiado de novo.

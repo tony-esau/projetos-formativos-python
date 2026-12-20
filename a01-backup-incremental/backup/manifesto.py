@@ -16,10 +16,22 @@ Formato do manifesto.json:
           "tamanho": 120,
           "modificado_em": "19/12/2026 18:02:11",
           "versao": "2026-12-20_091500"
+        },
+        "fotos/praia.jpg": {
+          "hash": "77c1...",
+          "tamanho": 5400,
+          "modificado_em": "10/12/2026 14:30:00",
+          "versao": "2026-12-18_143000",
+          "guardado_como": "praia.jpg"
         }
       },
-      "removidos": ["antigo.txt"]
+      "removidos": ["antigo.txt"],
+      "renomeados": [{"de": "praia.jpg", "para": "fotos/praia.jpg"}]
     }
+
+O campo "guardado_como" só aparece quando o arquivo foi renomeado ou
+movido: o conteúdo continua guardado com o caminho antigo, na versão
+indicada, e não é copiado de novo.
 """
 
 import json
@@ -37,6 +49,9 @@ FORMATO_DATA = "%d/%m/%Y %H:%M:%S"
 # (hash, tamanho e data de modificação).
 Retrato = dict[str, dict]
 
+# Campos que vêm da origem e são repetidos em cada entrada do manifesto.
+CAMPOS_DO_RETRATO = ("hash", "tamanho", "modificado_em")
+
 
 @dataclass
 class Diferencas:
@@ -46,10 +61,17 @@ class Diferencas:
     alterados: list[str] = field(default_factory=list)
     inalterados: list[str] = field(default_factory=list)
     removidos: list[str] = field(default_factory=list)
+    # Pares (caminho antigo, caminho novo) de arquivos com o mesmo
+    # conteúdo que mudaram de nome ou de pasta.
+    renomeados: list[tuple[str, str]] = field(default_factory=list)
 
     def para_copiar(self) -> list[str]:
         """Devolve os arquivos que precisam ser copiados nesta versão."""
         return sorted(self.novos + self.alterados)
+
+    def houve_mudanca(self) -> bool:
+        """Diz se há algo para registrar numa nova versão."""
+        return bool(self.para_copiar() or self.removidos or self.renomeados)
 
 
 def formatar_data(momento: datetime) -> str:
@@ -102,19 +124,53 @@ def comparar(anterior: Retrato, atual: Retrato) -> Diferencas:
 
     Novo: está no atual e não está no anterior. Alterado: está nos dois
     com hashes diferentes. Removido: está no anterior e não está no
-    atual. Os caminhos de cada lista saem em ordem alfabética.
+    atual. Renomeado: um arquivo que sumiu de um caminho e apareceu em
+    outro com o mesmo hash. Os caminhos saem em ordem alfabética.
     """
     caminhos_anteriores = anterior.keys()
     caminhos_atuais = atual.keys()
     diferencas = Diferencas()
-    diferencas.novos = sorted(caminhos_atuais - caminhos_anteriores)
-    diferencas.removidos = sorted(caminhos_anteriores - caminhos_atuais)
+    novos = sorted(caminhos_atuais - caminhos_anteriores)
+    removidos = sorted(caminhos_anteriores - caminhos_atuais)
+    diferencas.renomeados = detectar_renomeados(
+        novos, removidos, anterior, atual
+    )
+    antigos_renomeados = {antigo for antigo, _ in diferencas.renomeados}
+    novos_renomeados = {novo for _, novo in diferencas.renomeados}
+    diferencas.novos = [c for c in novos if c not in novos_renomeados]
+    diferencas.removidos = [
+        c for c in removidos if c not in antigos_renomeados
+    ]
     for caminho in sorted(caminhos_atuais & caminhos_anteriores):
         if atual[caminho]["hash"] != anterior[caminho]["hash"]:
             diferencas.alterados.append(caminho)
         else:
             diferencas.inalterados.append(caminho)
     return diferencas
+
+
+def detectar_renomeados(
+    novos: list[str],
+    removidos: list[str],
+    anterior: Retrato,
+    atual: Retrato,
+) -> list[tuple[str, str]]:
+    """Forma pares (antigo, novo) de arquivos com o mesmo hash.
+
+    Cada arquivo removido só pode formar par com um arquivo novo. Se
+    houver dois removidos com o mesmo conteúdo, eles são usados em ordem
+    alfabética.
+    """
+    removidos_por_hash: dict[str, list[str]] = {}
+    for caminho in removidos:
+        hash_ = anterior[caminho]["hash"]
+        removidos_por_hash.setdefault(hash_, []).append(caminho)
+    pares = []
+    for caminho in novos:
+        candidatos = removidos_por_hash.get(atual[caminho]["hash"])
+        if candidatos:
+            pares.append((candidatos.pop(0), caminho))
+    return pares
 
 
 def montar_manifesto(
@@ -127,22 +183,48 @@ def montar_manifesto(
     """Monta o manifesto da nova versão.
 
     Arquivos novos e alterados ficam guardados na própria versão nova.
-    Arquivos inalterados continuam apontando para a versão em que o
-    conteúdo já estava guardado, conforme o manifesto anterior.
+    Arquivos inalterados continuam apontando para onde o conteúdo já
+    estava guardado, conforme o manifesto anterior. Arquivos renomeados
+    apontam para onde estava guardado o arquivo com o nome antigo.
     """
     arquivos_anteriores = anterior["arquivos"] if anterior else {}
+    nome_antigo = {novo: antigo for antigo, novo in diferencas.renomeados}
     arquivos = {}
     for caminho, dados in retrato.items():
+        entrada = {campo: dados[campo] for campo in CAMPOS_DO_RETRATO}
         if caminho in diferencas.inalterados:
-            onde_esta = arquivos_anteriores[caminho]["versao"]
+            entrada.update(onde_esta_guardado(caminho, arquivos_anteriores))
+        elif caminho in nome_antigo:
+            entrada.update(
+                onde_esta_guardado(nome_antigo[caminho], arquivos_anteriores)
+            )
         else:
-            onde_esta = versao
-        arquivos[caminho] = {**dados, "versao": onde_esta}
+            entrada["versao"] = versao
+        if entrada.get("guardado_como") == caminho:
+            del entrada["guardado_como"]
+        arquivos[caminho] = entrada
     return {
         "versao": versao,
         "criado_em": formatar_data(criado_em),
         "arquivos": arquivos,
         "removidos": list(diferencas.removidos),
+        "renomeados": [
+            {"de": antigo, "para": novo}
+            for antigo, novo in diferencas.renomeados
+        ],
+    }
+
+
+def onde_esta_guardado(caminho: str, arquivos_anteriores: dict) -> dict:
+    """Devolve a versão e o caminho em que o conteúdo está guardado.
+
+    O caminho guardado é o próprio caminho, a não ser que o arquivo já
+    tenha sido renomeado antes (campo "guardado_como").
+    """
+    dados = arquivos_anteriores[caminho]
+    return {
+        "versao": dados["versao"],
+        "guardado_como": dados.get("guardado_como", caminho),
     }
 
 

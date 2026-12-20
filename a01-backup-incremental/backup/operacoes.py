@@ -41,6 +41,7 @@ class ResultadoBackup:
     versao: str | None
     copiados: list[str] = field(default_factory=list)
     removidos: list[str] = field(default_factory=list)
+    renomeados: list[tuple[str, str]] = field(default_factory=list)
     inalterados: int = 0
     bytes_copiados: int = 0
     falhas: dict[str, str] = field(default_factory=dict)
@@ -89,9 +90,7 @@ def manter_falhas_da_versao_anterior(
     """
     for caminho in falhas:
         if caminho in arquivos_anteriores:
-            dados = dict(arquivos_anteriores[caminho])
-            dados.pop("versao", None)
-            retrato[caminho] = dados
+            retrato[caminho] = dict(arquivos_anteriores[caminho])
 
 
 def executar_backup(
@@ -124,10 +123,11 @@ def executar_backup(
     resultado = ResultadoBackup(
         versao=None,
         removidos=diferencas.removidos,
+        renomeados=diferencas.renomeados,
         inalterados=len(diferencas.inalterados),
         falhas=falhas,
     )
-    if not diferencas.para_copiar() and not diferencas.removidos:
+    if not diferencas.houve_mudanca():
         log.info("Nada mudou. Nenhuma versão criada.")
         return resultado
 
@@ -149,11 +149,12 @@ def executar_backup(
     resultado.versao = versao
     log.info(
         "Versão %s criada: %d copiados, %d inalterados, %d removidos, "
-        "%d não lidos",
+        "%d renomeados, %d não lidos",
         versao,
         len(resultado.copiados),
         resultado.inalterados,
         len(resultado.removidos),
+        len(resultado.renomeados),
         len(falhas),
     )
     return resultado
@@ -162,9 +163,11 @@ def executar_backup(
 def arquivo_guardado(destino: Path, caminho: str, dados: dict) -> Path:
     """Devolve onde está guardado o conteúdo de um arquivo do manifesto.
 
-    Gera ErroBackup se o arquivo tiver sumido da pasta do backup.
+    Se o arquivo foi renomeado, o conteúdo continua guardado com o
+    caminho antigo (campo "guardado_como"). Gera ErroBackup se o arquivo
+    tiver sumido da pasta do backup.
     """
-    guardado = destino / dados["versao"] / caminho
+    guardado = destino / dados["versao"] / dados.get("guardado_como", caminho)
     if not guardado.is_file():
         raise ErroBackup(
             f"Arquivo ausente no backup: {caminho} "

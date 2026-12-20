@@ -262,3 +262,44 @@ def test_log_registra_a_execucao(
         executar_backup(origem, destino, momento(0))
     assert "Início do backup" in caplog.text
     assert "3 copiados" in caplog.text
+
+
+def test_renomear_nao_copia_de_novo(origem: Path, destino: Path) -> None:
+    """Renomear um arquivo cria uma versão sem nenhuma cópia."""
+    executar_backup(origem, destino, momento(0))
+    (origem / "notas.txt").rename(origem / "nota-final.txt")
+
+    resultado = executar_backup(origem, destino, momento(1))
+
+    assert resultado.versao is not None
+    assert resultado.copiados == []
+    assert resultado.renomeados == [("notas.txt", "nota-final.txt")]
+    assert arquivos_guardados(destino / resultado.versao) == []
+
+
+def test_renomear_varias_vezes_e_restaurar(
+    origem: Path, destino: Path, tmp_path: Path
+) -> None:
+    """Renomeações em sequência continuam restaurando os hashes certos."""
+    executar_backup(origem, destino, momento(0))
+    (origem / "notas.txt").rename(origem / "b.txt")
+    executar_backup(origem, destino, momento(1))
+    (origem / "b.txt").rename(origem / "documentos" / "c.txt")
+    (origem / "documentos" / "relatório.txt").write_text(
+        "relatório revisado", encoding="utf-8"
+    )
+    estado3 = hashes_da_pasta(origem)
+    versao3 = executar_backup(origem, destino, momento(2)).versao
+
+    manifesto = ler_manifesto(destino / versao3)
+    entrada = manifesto["arquivos"]["documentos/c.txt"]
+    assert entrada["versao"] == "2026-12-20_090000"
+    assert entrada["guardado_como"] == "notas.txt"
+
+    saida = tmp_path / "saida"
+    restaurar(destino, versao3, saida)
+    assert hashes_da_pasta(saida) == estado3
+
+    caminho_zip = compactar_versao(destino, versao3)
+    with zipfile.ZipFile(caminho_zip) as arquivo_zip:
+        assert arquivo_zip.read("documentos/c.txt") == b"primeira nota"
