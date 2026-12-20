@@ -22,7 +22,7 @@ Todos os projetos usam **apenas Python puro** (linguagem e biblioteca padrão). 
 | B03 | [Agenda de contatos](b03-agenda-json/) | Arquivos | JSON, validação, backup de arquivo corrompido | ✅ Concluído |
 | B04 | [Controle de gastos](b04-controle-gastos/) | Arquivos | CSV, relatório mensal, orçamento por categoria | ✅ Concluído |
 | B05 | [Jogo da velha](b05-jogo-da-velha/) | Jogos | recursão, minimax, poda alfa-beta | ✅ Concluído |
-| B06 | Sistema de RH para empresas | Orientação a objetos | herança, `@property`, exceções próprias | 🔲 A fazer |
+| B06 | Sistema de RH para empresas | Orientação a objetos | herança, `@property`, exceções próprias | ✅ Concluído |
 
 > Legenda: ✅ Concluído · ⏳ Em andamento · 🔲 A fazer
 
