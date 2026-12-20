@@ -26,6 +26,17 @@ guardado. Arquivos que não mudaram continuam apontando para a versão
 antiga, então não são copiados de novo. Os arquivos removidos ficam
 registrados numa lista à parte.
 
+**Backup.** A cada execução, o retrato atual da origem é comparado com
+o último manifesto. Só os arquivos novos ou alterados são copiados para
+uma pasta nova, com nome no formato `AAAA-MM-DD_HHMMSS`. Se nada mudou,
+nenhuma versão é criada. O manifesto é gravado por último: se o backup
+for interrompido, a pasta fica sem manifesto e não conta como versão.
+
+**Restauração.** O manifesto da versão escolhida diz onde está cada
+arquivo. Cada um é copiado da versão em que foi guardado e, depois de
+copiado, tem o hash conferido. Se o hash não bater, o programa avisa
+que o arquivo está corrompido no backup.
+
 ## Testes
 
     pip install -r requirements-dev.txt
