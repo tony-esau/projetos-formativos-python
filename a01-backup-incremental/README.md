@@ -5,13 +5,11 @@ os arquivos que mudaram desde o último backup, guarda cada versão e
 consegue restaurar qualquer uma delas. Usa apenas a biblioteca padrão
 do Python.
 
-> Projeto em andamento.
-
 ## Como executar
 
 Dentro da pasta `a01-backup-incremental`:
 
-    python -m backup executar ORIGEM DESTINO
+    python -m backup executar ORIGEM DESTINO [--compactar]
     python -m backup listar DESTINO
     python -m backup restaurar DESTINO VERSAO PASTA_SAIDA
 
@@ -38,11 +36,45 @@ subcomando aparece com `python -m backup COMANDO --help`.
     > python -m backup restaurar D:\backup ultima Restaurado
     Versão 2026-12-20_093116 restaurada em Restaurado: 2 arquivos.
 
+## Ignorando arquivos
+
+Crie um `.backupignore` na pasta de origem, com um padrão por linha:
+
+    # arquivos temporários
+    *.tmp
+    # pastas inteiras
+    .venv/
+    __pycache__/
+    # um caminho específico
+    docs/rascunhos/*
+
+- Padrão terminado em `/` vale para pastas com aquele nome, em qualquer
+  lugar.
+- Padrão com `/` no meio é comparado com o caminho inteiro, a partir da
+  origem.
+- Os demais são comparados com o nome do arquivo, em qualquer pasta.
+- Linhas vazias e linhas começando com `#` são ignoradas.
+
+## Compactação
+
+Com `--compactar`, além da pasta da versão, o programa gera no destino
+um `AAAA-MM-DD_HHMMSS.zip` com o estado **completo** da origem naquele
+momento (não só os arquivos copiados na versão) e o manifesto. Esse
+.zip pode ser aberto em qualquer computador, sem depender das outras
+versões.
+
+## Log
+
+Cada execução e cada restauração ficam registradas em `backup.log`,
+dentro do destino: início, quantos arquivos foram copiados, arquivos
+que não puderam ser lidos e erros.
+
 ## Como funciona
 
 **Hash.** Cada arquivo é identificado pelo seu hash SHA-256, calculado
 lendo o arquivo em blocos de 64 KB. Assim, arquivos grandes não são
-carregados inteiros na memória. Se o hash mudou, o arquivo mudou.
+carregados inteiros na memória: um arquivo de 1 GB é processado usando
+cerca de 20 MB. Se o hash mudou, o arquivo mudou.
 
 **Manifesto.** Cada versão tem um `manifesto.json` com o retrato
 completo da origem naquele momento: todos os arquivos que existiam, com
@@ -57,6 +89,12 @@ uma pasta nova, com nome no formato `AAAA-MM-DD_HHMMSS`. Se nada mudou,
 nenhuma versão é criada. O manifesto é gravado por último: se o backup
 for interrompido, a pasta fica sem manifesto e não conta como versão.
 
+**Arquivos que não podem ser lidos.** Um arquivo sem permissão de
+leitura, ou bloqueado por outro programa, não interrompe o backup: ele
+é avisado na tela e registrado no log. Se ele já tinha uma cópia numa
+versão anterior, continua apontando para ela, em vez de ser tratado
+como removido.
+
 **Restauração.** O manifesto da versão escolhida diz onde está cada
 arquivo. Cada um é copiado da versão em que foi guardado e, depois de
 copiado, tem o hash conferido. Se o hash não bater, o programa avisa
@@ -66,3 +104,17 @@ que o arquivo está corrompido no backup.
 
     pip install -r requirements-dev.txt
     pytest
+
+Os testes cobrem o cálculo do hash, a comparação de manifestos, o
+backup inicial, a execução sem mudanças, alteração, remoção,
+restauração de cada versão com conferência dos hashes, o
+`.backupignore`, a compactação, o log e a linha de comando.
+
+## O que aprendi
+
+- ...
+
+## Próximos passos
+
+- Detectar arquivos renomeados (mesmo hash, caminho diferente) e
+  registrar como renomeação, em vez de copiar de novo.

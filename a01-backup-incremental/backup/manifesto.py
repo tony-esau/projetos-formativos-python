@@ -60,6 +60,7 @@ def formatar_data(momento: datetime) -> str:
 def montar_retrato(
     origem: Path,
     ignorar: Callable[[str], bool] | None = None,
+    falhas: dict[str, str] | None = None,
 ) -> Retrato:
     """Percorre a origem e devolve o retrato de todos os arquivos.
 
@@ -67,6 +68,10 @@ def montar_retrato(
     que o manifesto seja o mesmo no Windows e no Linux. A função
     ignorar, se for passada, recebe o caminho relativo e devolve True
     para os arquivos que devem ficar de fora.
+
+    Um arquivo que não pode ser lido (sem permissão, por exemplo) fica
+    fora do retrato. Se o dicionário falhas for passado, ele recebe o
+    caminho desse arquivo e a mensagem do erro.
     """
     retrato: Retrato = {}
     for caminho in sorted(origem.rglob("*")):
@@ -75,10 +80,17 @@ def montar_retrato(
         relativo = caminho.relative_to(origem).as_posix()
         if ignorar is not None and ignorar(relativo):
             continue
-        info = caminho.stat()
+        try:
+            info = caminho.stat()
+            hash_ = hash_arquivo(caminho)
+        except OSError as erro:
+            if falhas is None:
+                raise
+            falhas[relativo] = str(erro)
+            continue
         modificado = datetime.fromtimestamp(info.st_mtime)
         retrato[relativo] = {
-            "hash": hash_arquivo(caminho),
+            "hash": hash_,
             "tamanho": info.st_size,
             "modificado_em": formatar_data(modificado),
         }

@@ -1,14 +1,28 @@
 """Interface de linha de comando, com os subcomandos do backup."""
 
 import argparse
+import logging
 import sys
 from pathlib import Path
 
+from backup.ignorar import criar_filtro, ler_padroes
 from backup.manifesto import ler_manifesto, listar_versoes
-from backup.operacoes import ErroBackup, executar_backup, restaurar
+from backup.operacoes import (
+    ErroBackup,
+    compactar_versao,
+    executar_backup,
+    restaurar,
+    validar_pastas,
+)
 
 # Palavra aceita no lugar do nome da versão para restaurar a mais nova.
 ULTIMA = "ultima"
+
+NOME_LOG = "backup.log"
+FORMATO_LOG = "%(asctime)s %(levelname)s %(message)s"
+FORMATO_DATA_LOG = "%d/%m/%Y %H:%M:%S"
+
+log = logging.getLogger("backup")
 
 
 def formatar_tamanho(quantidade: int) -> str:
@@ -51,6 +65,11 @@ def criar_parser() -> argparse.ArgumentParser:
     executar.add_argument(
         "destino", type=Path, help="pasta onde ficam as versões"
     )
+    executar.add_argument(
+        "--compactar",
+        action="store_true",
+        help="gera também um .zip com o estado completo da versão",
+    )
 
     listar = subparsers.add_parser(
         "listar",
@@ -79,11 +98,43 @@ def criar_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def comando_executar(origem: Path, destino: Path) -> None:
+def configurar_log(destino: Path) -> logging.Handler:
+    """Passa a registrar o log em backup.log, dentro do destino.
+
+    Devolve o handler, para que ele seja fechado no fim do comando.
+    """
+    destino.mkdir(parents=True, exist_ok=True)
+    handler = logging.FileHandler(destino / NOME_LOG, encoding="utf-8")
+    handler.setFormatter(
+        logging.Formatter(FORMATO_LOG, datefmt=FORMATO_DATA_LOG)
+    )
+    log.addHandler(handler)
+    log.setLevel(logging.INFO)
+    return handler
+
+
+def avisar_falhas(falhas: dict[str, str]) -> None:
+    """Mostra os arquivos que não puderam ser lidos, se houver."""
+    if not falhas:
+        return
+    if len(falhas) == 1:
+        aviso = "1 arquivo não pôde ser lido"
+    else:
+        aviso = f"{len(falhas)} arquivos não puderam ser lidos"
+    print(f"Atenção: {aviso} (detalhes em {NOME_LOG}):", file=sys.stderr)
+    for caminho in falhas:
+        print(f"  {caminho}", file=sys.stderr)
+
+
+def comando_executar(origem: Path, destino: Path, compactar: bool) -> None:
     """Roda o backup e mostra o resumo do que foi feito."""
-    resultado = executar_backup(origem, destino)
+    ignorar = criar_filtro(ler_padroes(origem))
+    resultado = executar_backup(origem, destino, ignorar=ignorar)
+    avisar_falhas(resultado.falhas)
     if resultado.versao is None:
         print("Nada mudou desde o último backup. Nenhuma versão criada.")
+        if compactar:
+            print("Nenhum .zip foi gerado, porque não há versão nova.")
         return
     copiados = len(resultado.copiados)
     tamanho = formatar_tamanho(resultado.bytes_copiados)
@@ -92,6 +143,9 @@ def comando_executar(origem: Path, destino: Path) -> None:
           f" ({tamanho})")
     print(f"  Inalterados: {resultado.inalterados}")
     print(f"  Removidos:   {len(resultado.removidos)}")
+    if compactar:
+        caminho_zip = compactar_versao(destino, resultado.versao)
+        print(f"  Compactado:  {caminho_zip}")
 
 
 def comando_listar(destino: Path) -> None:
@@ -140,20 +194,32 @@ def main(argv: list[str] | None = None) -> int:
     Erros esperados viram uma mensagem curta, sem traceback.
     """
     args = criar_parser().parse_args(argv)
+    handler = None
     try:
         if args.comando == "executar":
-            comando_executar(args.origem, args.destino)
+            validar_pastas(args.origem, args.destino)
+            handler = configurar_log(args.destino)
+            comando_executar(args.origem, args.destino, args.compactar)
         elif args.comando == "listar":
             comando_listar(args.destino)
         elif args.comando == "restaurar":
+            if args.destino.is_dir():
+                handler = configurar_log(args.destino)
             comando_restaurar(args.destino, args.versao, args.saida)
     except ErroBackup as erro:
+        log.error("%s", erro)
         print(f"Erro: {erro}", file=sys.stderr)
         return 1
     except OSError as erro:
+        log.error("Erro ao acessar arquivos: %s", erro)
         print(f"Erro ao acessar arquivos: {erro}", file=sys.stderr)
         return 1
     except KeyboardInterrupt:
+        log.error("Operação interrompida pelo usuário.")
         print("\nOperação interrompida pelo usuário.", file=sys.stderr)
         return 130
+    finally:
+        if handler is not None:
+            log.removeHandler(handler)
+            handler.close()
     return 0

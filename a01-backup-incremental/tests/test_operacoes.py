@@ -1,17 +1,25 @@
 """Testes do backup incremental e da restauração."""
 
+import logging
+import zipfile
 from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
 
+from backup import manifesto as manifesto_mod
 from backup.manifesto import (
     NOME_MANIFESTO,
     ler_manifesto,
     listar_versoes,
     montar_retrato,
 )
-from backup.operacoes import ErroBackup, executar_backup, restaurar
+from backup.operacoes import (
+    ErroBackup,
+    compactar_versao,
+    executar_backup,
+    restaurar,
+)
 
 INICIO = datetime(2026, 12, 20, 9, 0, 0)
 
@@ -179,3 +187,78 @@ def test_versao_repetida(origem: Path, destino: Path) -> None:
 
     with pytest.raises(ErroBackup, match="já existe"):
         executar_backup(origem, destino, momento(0))
+
+
+def test_arquivo_ilegivel_vira_falha(
+    origem: Path, destino: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Um arquivo que não pode ser lido é registrado e não para o backup."""
+    hash_original = manifesto_mod.hash_arquivo
+
+    def hash_que_falha(caminho: Path) -> str:
+        """Simula falta de permissão para ler o notas.txt."""
+        if caminho.name == "notas.txt":
+            raise PermissionError("Permissão negada")
+        return hash_original(caminho)
+
+    monkeypatch.setattr(manifesto_mod, "hash_arquivo", hash_que_falha)
+    resultado = executar_backup(origem, destino, momento(0))
+
+    assert "notas.txt" in resultado.falhas
+    assert "notas.txt" not in resultado.copiados
+    assert len(resultado.copiados) == 2
+
+
+def test_ilegivel_com_backup_anterior_nao_vira_removido(
+    origem: Path, destino: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Se já havia cópia, o arquivo ilegível continua na versão antiga."""
+    versao1 = executar_backup(origem, destino, momento(0)).versao
+    (origem / "novo.txt").write_text("novo", encoding="utf-8")
+    hash_original = manifesto_mod.hash_arquivo
+
+    def hash_que_falha(caminho: Path) -> str:
+        """Simula que o notas.txt ficou bloqueado por outro programa."""
+        if caminho.name == "notas.txt":
+            raise PermissionError("Arquivo em uso")
+        return hash_original(caminho)
+
+    monkeypatch.setattr(manifesto_mod, "hash_arquivo", hash_que_falha)
+    resultado = executar_backup(origem, destino, momento(1))
+
+    assert resultado.removidos == []
+    manifesto = ler_manifesto(destino / resultado.versao)
+    assert manifesto["arquivos"]["notas.txt"]["versao"] == versao1
+
+
+def test_compactar_versao_tem_o_estado_completo(
+    origem: Path, destino: Path
+) -> None:
+    """O .zip da segunda versão traz todos os arquivos daquele momento."""
+    executar_backup(origem, destino, momento(0))
+    (origem / "notas.txt").write_text("nota mudada", encoding="utf-8")
+    versao2 = executar_backup(origem, destino, momento(1)).versao
+
+    caminho_zip = compactar_versao(destino, versao2)
+
+    assert caminho_zip == destino / f"{versao2}.zip"
+    with zipfile.ZipFile(caminho_zip) as arquivo_zip:
+        nomes = sorted(arquivo_zip.namelist())
+        assert nomes == sorted(
+            list(montar_retrato(origem)) + [NOME_MANIFESTO]
+        )
+        assert arquivo_zip.read("notas.txt") == b"nota mudada"
+    assert listar_versoes(destino) == [
+        "2026-12-20_090000",
+        versao2,
+    ]
+
+
+def test_log_registra_a_execucao(
+    origem: Path, destino: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    """O backup registra o início e o resumo da versão criada."""
+    with caplog.at_level(logging.INFO, logger="backup"):
+        executar_backup(origem, destino, momento(0))
+    assert "Início do backup" in caplog.text
+    assert "3 copiados" in caplog.text

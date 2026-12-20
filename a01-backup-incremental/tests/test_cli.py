@@ -99,3 +99,42 @@ def test_restaurar_ultima_sem_versoes(
     )
     assert codigo == 1
     assert "Nenhuma versão" in capsys.readouterr().err
+
+
+def test_backupignore_e_compactar(
+    origem: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """O .backupignore é respeitado e --compactar gera o .zip."""
+    (origem / ".backupignore").write_text("*.bin\n", encoding="utf-8")
+    destino = tmp_path / "destino"
+
+    codigo = main(["executar", str(origem), str(destino), "--compactar"])
+
+    assert codigo == 0
+    saida = capsys.readouterr().out
+    assert "Compactado:" in saida
+    versao = listar_versoes(destino)[0]
+    assert (destino / f"{versao}.zip").is_file()
+    assert not (destino / versao / "documentos" / "dados.bin").exists()
+
+
+def test_log_fica_no_destino(
+    origem: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Cada execução fica registrada no backup.log do destino."""
+    destino = tmp_path / "destino"
+    main(["executar", str(origem), str(destino)])
+    main(["executar", str(origem), str(destino)])
+
+    texto = (destino / "backup.log").read_text(encoding="utf-8")
+    assert texto.count("Início do backup") == 2
+    assert "Nada mudou" in texto
+
+
+def test_destino_dentro_da_origem_nao_cria_pasta(
+    origem: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """O erro aparece antes de criar qualquer coisa dentro da origem."""
+    codigo = main(["executar", str(origem), str(origem / "backups")])
+    assert codigo == 1
+    assert not (origem / "backups").exists()

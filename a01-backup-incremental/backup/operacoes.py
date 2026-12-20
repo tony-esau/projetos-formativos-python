@@ -1,6 +1,8 @@
-"""Operações principais: executar um backup e restaurar uma versão."""
+"""Operações principais: executar um backup, restaurar e compactar."""
 
+import logging
 import shutil
+import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -8,6 +10,7 @@ from pathlib import Path
 
 from backup.hashing import hash_arquivo
 from backup.manifesto import (
+    NOME_MANIFESTO,
     comparar,
     gravar_manifesto,
     ler_manifesto,
@@ -20,6 +23,8 @@ from backup.manifesto import (
 # Formato do nome da pasta de cada versão. Com ano, mês e dia nessa
 # ordem, a ordem alfabética das pastas é a ordem cronológica.
 FORMATO_VERSAO = "%Y-%m-%d_%H%M%S"
+
+log = logging.getLogger("backup")
 
 
 class ErroBackup(Exception):
@@ -38,6 +43,7 @@ class ResultadoBackup:
     removidos: list[str] = field(default_factory=list)
     inalterados: int = 0
     bytes_copiados: int = 0
+    falhas: dict[str, str] = field(default_factory=dict)
 
 
 def nome_da_versao(momento: datetime) -> str:
@@ -72,6 +78,22 @@ def copiar_arquivo(origem: Path, destino: Path) -> None:
     shutil.copy2(origem, destino)
 
 
+def manter_falhas_da_versao_anterior(
+    retrato: dict, falhas: dict[str, str], arquivos_anteriores: dict
+) -> None:
+    """Mantém no retrato os arquivos ilegíveis que já tinham backup.
+
+    Sem isso, um arquivo que não pôde ser lido agora (bloqueado por
+    outro programa, por exemplo) seria tratado como removido. Com isso,
+    ele continua apontando para a cópia da versão anterior.
+    """
+    for caminho in falhas:
+        if caminho in arquivos_anteriores:
+            dados = dict(arquivos_anteriores[caminho])
+            dados.pop("versao", None)
+            retrato[caminho] = dados
+
+
 def executar_backup(
     origem: Path,
     destino: Path,
@@ -88,18 +110,25 @@ def executar_backup(
     """
     validar_pastas(origem, destino)
     momento = momento or datetime.now()
+    log.info("Início do backup: origem=%s destino=%s", origem, destino)
 
     anterior = ultimo_manifesto(destino)
     arquivos_anteriores = anterior["arquivos"] if anterior else {}
-    retrato = montar_retrato(origem, ignorar)
+    falhas: dict[str, str] = {}
+    retrato = montar_retrato(origem, ignorar, falhas)
+    for caminho, mensagem in falhas.items():
+        log.warning("Arquivo não lido: %s (%s)", caminho, mensagem)
+    manter_falhas_da_versao_anterior(retrato, falhas, arquivos_anteriores)
     diferencas = comparar(arquivos_anteriores, retrato)
 
     resultado = ResultadoBackup(
         versao=None,
         removidos=diferencas.removidos,
         inalterados=len(diferencas.inalterados),
+        falhas=falhas,
     )
     if not diferencas.para_copiar() and not diferencas.removidos:
+        log.info("Nada mudou. Nenhuma versão criada.")
         return resultado
 
     versao = nome_da_versao(momento)
@@ -118,7 +147,30 @@ def executar_backup(
     )
     gravar_manifesto(pasta_versao, manifesto)
     resultado.versao = versao
+    log.info(
+        "Versão %s criada: %d copiados, %d inalterados, %d removidos, "
+        "%d não lidos",
+        versao,
+        len(resultado.copiados),
+        resultado.inalterados,
+        len(resultado.removidos),
+        len(falhas),
+    )
     return resultado
+
+
+def arquivo_guardado(destino: Path, caminho: str, dados: dict) -> Path:
+    """Devolve onde está guardado o conteúdo de um arquivo do manifesto.
+
+    Gera ErroBackup se o arquivo tiver sumido da pasta do backup.
+    """
+    guardado = destino / dados["versao"] / caminho
+    if not guardado.is_file():
+        raise ErroBackup(
+            f"Arquivo ausente no backup: {caminho} "
+            f"(versão {dados['versao']})"
+        )
+    return guardado
 
 
 def restaurar(destino: Path, versao: str, saida: Path) -> int:
@@ -133,16 +185,12 @@ def restaurar(destino: Path, versao: str, saida: Path) -> int:
     if saida.exists() and any(saida.iterdir()):
         raise ErroBackup(f"A pasta de saída não está vazia: {saida}")
 
+    log.info("Início da restauração: versão=%s saída=%s", versao, saida)
     manifesto = ler_manifesto(destino / versao)
     saida.mkdir(parents=True, exist_ok=True)
 
     for caminho, dados in manifesto["arquivos"].items():
-        guardado = destino / dados["versao"] / caminho
-        if not guardado.is_file():
-            raise ErroBackup(
-                f"Arquivo ausente no backup: {caminho} "
-                f"(versão {dados['versao']})"
-            )
+        guardado = arquivo_guardado(destino, caminho, dados)
         restaurado = saida / caminho
         copiar_arquivo(guardado, restaurado)
         if hash_arquivo(restaurado) != dados["hash"]:
@@ -150,4 +198,28 @@ def restaurar(destino: Path, versao: str, saida: Path) -> int:
                 f"O arquivo {caminho} está corrompido no backup "
                 "(o hash não confere)."
             )
-    return len(manifesto["arquivos"])
+    quantidade = len(manifesto["arquivos"])
+    log.info("Versão %s restaurada: %d arquivos", versao, quantidade)
+    return quantidade
+
+
+def compactar_versao(destino: Path, versao: str) -> Path:
+    """Gera um .zip com o estado completo de uma versão.
+
+    O .zip fica no destino, ao lado da pasta da versão, e contém todos
+    os arquivos daquele momento (não só os copiados nela), mais o
+    manifesto. Assim, ele pode ser aberto em qualquer computador, sem
+    depender das outras versões. Os arquivos são gravados no .zip um de
+    cada vez, sem carregar arquivos grandes inteiros na memória.
+    """
+    manifesto = ler_manifesto(destino / versao)
+    caminho_zip = destino / f"{versao}.zip"
+    with zipfile.ZipFile(
+        caminho_zip, "w", compression=zipfile.ZIP_DEFLATED
+    ) as arquivo_zip:
+        for caminho, dados in manifesto["arquivos"].items():
+            guardado = arquivo_guardado(destino, caminho, dados)
+            arquivo_zip.write(guardado, arcname=caminho)
+        arquivo_zip.write(destino / versao / NOME_MANIFESTO, NOME_MANIFESTO)
+    log.info("Versão %s compactada em %s", versao, caminho_zip)
+    return caminho_zip
